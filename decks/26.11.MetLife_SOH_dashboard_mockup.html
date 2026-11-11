@@ -1,86 +1,139 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore an interactive simulation of a connected Statement of Health operations workspace."><title>SOH · Operations Hub</title><style>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore an interactive simulation of a connected Statement of Health operations workspace."><meta name="robots" content="noindex, nofollow"><title>SOH · Operations Hub</title><style>
 :root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#72727a;--line:#e7e7eb;--blue:#0071e3;--nav:236px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #0071e3;outline-offset:4px}aside{position:fixed;inset:0 auto 0 0;width:var(--nav);padding:35px 21px 22px;background:#fbfbfc;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:10px;padding:0 10px}.brandmark{background:#1d1d1f;color:#fff;display:grid;place-items:center;width:33px;height:33px;border-radius:10px;font-size:15px;font-weight:650;letter-spacing:-2px;padding-right:2px}.brand strong{font-size:17px;letter-spacing:-.6px}.brand small{font-size:10px;display:block;letter-spacing:1.5px;color:#86868b;margin-top:3px}.workspace{margin:35px 4px 28px;padding:14px;border:1px solid var(--line);background:white;border-radius:13px;display:flex;align-items:center;gap:10px}.workspace .ml{width:30px;height:30px;border-radius:8px;background:#e8f2fe;color:#0068c7;font-weight:700;display:grid;place-items:center}.workspace strong{font-size:12px}.workspace small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.navlabel{font-size:10px;font-weight:600;letter-spacing:1.5px;color:#9999a0;margin:0 13px 12px}nav{display:grid;gap:6px}nav button{border:0;background:transparent;color:#74747d;text-align:left;border-radius:10px;padding:12px 13px;display:flex;align-items:center;gap:11px;font-size:12px;font-weight:550;transition:.2s}nav button:hover{background:#f0f0f3}nav button.active{background:#e8f1fc;color:var(--blue)}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.aside-bottom{margin-top:auto}.demo-tag{border:1px solid var(--line);border-radius:10px;padding:12px;margin:25px 4px 18px;font-size:11px;color:var(--muted);line-height:1.6}.demo-tag b{color:#55555e;font-weight:550}.dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:#e8a63c;margin-right:6px}.credit{font-size:10px;color:#9999a0;margin-left:13px}.credit b{color:#65656d;font-weight:550}main{margin-left:var(--nav);padding:0 52px 40px;max-width:1700px}.topbar{height:79px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#8a8a91;font-size:11px}.breadcrumb b{font-weight:500;color:#515159}.breadcrumb span{margin:0 10px;color:#b3b3ba}.topright{display:flex;gap:17px;align-items:center}.avatar{background:#e7e8ed;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;font-size:10px;color:#60616b}.topright .status{color:#89898f;font-size:10px}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:44px 0 30px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:600;color:#86868b;text-transform:uppercase;margin-bottom:12px}h1{font-size:39px;letter-spacing:-1.65px;line-height:1.15;font-weight:650;margin:0 0 12px}.subtitle{font-size:13px;line-height:1.6;color:var(--muted);margin:0}select{border:1px solid #dedee4;border-radius:9px;background:#fff;padding:9px 11px;color:#5c5c65;font-size:11px;cursor:pointer}.askbox{border:1px solid #dedee5;background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 3px 12px #1d1d1f03}.asklabel{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:#51515c}.spark{color:var(--blue)}.questionform{display:flex;gap:10px;align-items:center;margin-top:12px}.questionform input{border:0;outline:none;background:transparent;flex:1;min-width:0;font-size:16px;letter-spacing:-.2px;color:#30303a;padding:6px 0}.questionform input::placeholder{color:#a0a0aa}.questionform:focus-within{outline:2px solid #c2dcfb;outline-offset:5px;border-radius:4px}.submit{border:0;border-radius:9px;background:#0071e3;color:#fff;width:34px;height:34px;display:grid;place-items:center}.askfoot{display:flex;justify-content:space-between;gap:15px;margin-top:14px;padding-top:13px;border-top:1px solid #f0f0f3;font-size:10px;color:#93939d}.askfoot span:first-child{display:flex;align-items:center;gap:6px}.askfoot svg{width:12px;height:12px}.sectionline{display:flex;align-items:center;justify-content:space-between;margin:33px 0 18px}.sectionline h2{font-size:16px;letter-spacing:-.3px;margin:0;font-weight:600}.sectionline span{font-size:10px;color:#91919b}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{padding:25px;background:#fff;border:1px solid #e8e8ed;border-radius:19px;display:flex;flex-direction:column;min-height:278px;transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-3px);border-color:#cedbee;box-shadow:0 9px 28px #17243a08}.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.icon-tile{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:#0071e3}.icon-tile.green{background:#edf6f1;color:#368764}.icon-tile.purple{background:#f2eefb;color:#8866bd}.icon-tile.orange{background:#fdf3e8;color:#bd874b}.cat{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#9b9ba4}.question{border:0;background:transparent;color:var(--ink);padding:0;text-align:left;font-size:20px;font-weight:600;letter-spacing:-.55px;line-height:1.3}.card p{font-size:12px;color:#85858f;line-height:1.7;margin:10px 0 18px;max-width:46ch}.card p strong{color:#53535c;font-weight:550}.cardbottom{margin-top:auto}.investigate{background:none;padding:0;border:0;color:var(--blue);font-size:11px;display:flex;gap:7px;align-items:center}.investigate svg{width:13px;height:13px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip{font-size:10px;color:#767680;border:1px solid #e8e8ee;background:#fafafb;padding:7px 9px;border-radius:7px;transition:.2s}.chip:hover{background:#eaf3ff;border-color:#c0d9fa;color:var(--blue)}.bottomnote{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#a0a0aa;margin-top:27px;padding-bottom:10px}.bottomnote span:first-child{max-width:65ch;line-height:1.7}.modalback{position:fixed;inset:0;background:#27293735;backdrop-filter:blur(5px);z-index:20;display:flex;align-items:center;justify-content:center;padding:25px;animation:fade .2s}.modalback[hidden]{display:none}.answerpanel{width:740px;max-width:100%;max-height:90vh;overflow:auto;border-radius:24px;background:#fff;box-shadow:0 30px 100px #14162225;padding:30px 34px;position:relative}.answerhead{display:flex;align-items:center;justify-content:space-between;color:#898992;font-size:10px}.answerbrand{display:flex;align-items:center;gap:8px;color:#4d4d58;font-size:12px;font-weight:600}.close{border:0;background:#f3f3f5;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:#85858e}.close svg{width:14px;height:14px}.userq{background:#f5f5f7;border-radius:13px;padding:14px 17px;margin:23px 0;color:#4c4c57;font-size:13px;line-height:1.5}.thinking[hidden]{display:none}.thinking{color:#93939d;font-size:12px;display:flex;align-items:center;gap:8px}.pulse{width:7px;height:7px;border-radius:50%;background:#0071e3;animation:pulse 1s infinite}.answerpanel h2{font-size:25px;letter-spacing:-.75px;margin:20px 0 13px;line-height:1.25}.response{color:#73737d;font-size:14px;line-height:1.85;min-height:65px}.letter{animation:letterin .45s both}.answerdetails{animation:rise .4s both}.answerdetails[hidden]{display:none}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:21px 0}.metric{border:1px solid #eaeaf0;border-radius:12px;padding:15px 12px;background:#fcfcfd}.metric b{font-size:25px;letter-spacing:-1px;display:block;font-weight:600}.metric span{font-size:10px;color:#8a8a94;display:block;margin-top:7px}.evidence{background:#f7f8fa;border-radius:12px;padding:17px;margin-top:15px}.evidence h3{font-size:11px;font-weight:600;margin:0 0 16px}.barrow{display:grid;grid-template-columns:115px 1fr 35px;gap:12px;align-items:center;font-size:11px;color:#81818b;margin-top:13px}.bartrack{height:6px;background:#e7eaf0;border-radius:6px;overflow:hidden}.barfill{height:100%;background:#68a6eb;border-radius:6px;animation:barin .65s both}.barrow:first-of-type .barfill{background:#0071e3}.barrow b{font-weight:550;text-align:right;color:#686875}.source{font-size:10px;line-height:1.65;color:#9b9ba5;margin:17px 0}.answeroptions{border-top:1px solid #eeeef2;padding-top:17px}.answeroptions h3{font-size:11px;font-weight:500;color:#898994;margin:0 0 12px}.answeroptions .chip{font-size:11px;padding:9px 12px;background:white;color:#0071e3;border-color:#dce7f7}.skip{font-size:10px;color:#0071e3;border:0;background:none;padding:0;margin-left:auto}.followform{display:flex;gap:8px;border:1px solid #e5e5eb;border-radius:10px;padding:8px 11px;margin-top:21px}.followform input{border:0;outline:none;min-width:0;flex:1;font-size:12px;background:transparent}.followform:focus-within{outline:2px solid #c2dcfb}.followform button{border:0;background:#f1f6fd;border-radius:6px;color:#0071e3;padding:4px 9px}.mobilebrand{display:none}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes letterin{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:blur(0)}}@keyframes barin{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}@keyframes pulse{50%{opacity:.25}}@media(min-width:1500px){main{padding-left:70px;padding-right:70px}.cards{gap:22px}.card{min-height:290px;padding:30px}.pagehead{margin-top:52px}}@media(max-width:1050px){:root{--nav:202px}aside{padding-left:13px;padding-right:13px}main{padding-left:28px;padding-right:28px}h1{font-size:33px}.question{font-size:18px}.card{padding:21px}.cat{font-size:8px}}@media(max-width:760px){:root{--nav:0px}aside{position:static;width:auto;padding:18px 20px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand small,.workspace,.navlabel,.aside-bottom{display:none}nav{display:flex;overflow:auto;gap:4px;margin-top:19px}nav button{white-space:nowrap;font-size:10px;padding:10px 12px}nav svg{display:none}main{padding:0 20px 25px}.topbar{height:49px}.topright .status{display:none}.pagehead{margin:28px 0 22px;align-items:start}h1{font-size:31px}.subtitle{font-size:12px}.eyebrow{font-size:9px}.pagehead select{font-size:9px;padding:7px}.cards{grid-template-columns:1fr}.askbox{padding:19px}.questionform input{font-size:13px}.askfoot{font-size:9px}.askfoot span:last-child{display:none}.card{min-height:260px}.sectionline span{display:none}.bottomnote span:last-child{display:none}.answerpanel{padding:23px;max-height:92vh;border-radius:19px}.modalback{padding:12px}.answerpanel h2{font-size:22px}.metrics{gap:6px}.metric{padding:12px 9px}.metric b{font-size:23px}.barrow{grid-template-columns:95px 1fr 30px;gap:8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 [hidden]{display:none!important}
-.triage{margin-bottom:32px}
-.triage-intro,.triage-card,.triage-brief{background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px}
-.triage-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
-.triage-intro h2,.triage-brief h2{margin:0 0 8px;font-size:19px;letter-spacing:-.4px}
-.triage-intro p,.triage-brief p{margin:0;color:#666671;font-size:13px;line-height:1.65}
-.triage-replay{border:1px solid #d8e6f7;border-radius:9px;background:#f1f7ff;color:#0064cb;padding:8px 12px;white-space:nowrap;font-size:12px}
-.triage-replay:disabled{opacity:.5;cursor:default}
-.triage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.triage-card{min-height:280px;padding:19px;overflow-wrap:anywhere}
-.triage-card[data-phase="waiting"]{background:#fafafb;border-style:dashed}
-.triage-card[data-phase="assigned"]{border-color:#a6c9f5;background:#f9fcff;animation:triage-assigned .8s ease both}
-.triage-card h3{font-size:16px;line-height:1.35;margin:12px 0 9px;letter-spacing:-.25px}
-.triage-id{color:#696974;font-size:11px;letter-spacing:.6px;font-weight:650}
-.triage-badge{display:inline-block;margin:7px 0 0;border-radius:999px;background:#f0f0f3;color:#52525f;padding:5px 9px;font-size:10px}
-.triage-badge[data-state="Assigned"]{background:#e0efff;color:#0056b2}
-.triage-badge[data-state="Received"]{background:#edf4ff;color:#005dbb}
-.triage-badge[data-state="Triaging"]{background:#fff0dc;color:#845315}
-.triage-badge[data-state="Monitored"]{background:#e9f7ef;color:#246446}
-.triage-meta{color:#54545e;font-size:11px;line-height:1.6;margin:12px 0 0}
-.triage-desc{color:#666671;font-size:12px;line-height:1.6;margin:0}
-.triage-code{background:#f4f5f8;border-radius:9px;padding:10px;font-size:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.triage-arrive{animation:rise .35s both}
-.triage-brief{margin-top:18px}
-.triage-live{min-height:19px;margin:0 0 14px;color:#555562;font-size:12px}
-.triage-json{font-size:12px;color:#0064cb;margin-top:12px}
+.support-channels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.support-channels button{border:1px solid var(--line);background:#fff;color:#515159;padding:9px 14px;border-radius:10px;font-size:13px}
+.support-channels button[aria-pressed="true"]{color:#0064c4;background:#e8f1fc;border-color:#b9d5f7}
+.support-message{background:#f5f7fa;padding:12px 14px;border-radius:10px}
+.support-fields{display:grid;grid-template-columns:minmax(100px,auto) 1fr;gap:8px 14px;font-size:13px;margin:14px 0}
+.support-fields dt{color:var(--muted)}
+.support-fields dd{margin:0;overflow-wrap:anywhere}
+.support-note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 0}
+@media(max-height:690px) and (min-width:801px){body>aside{overflow-y:auto}}
+</style>
+<style>
 
-.triage-workbench{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-.triage-workbench .triage-card{min-height:265px}
-.triage-panel-header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.triage-panel-header h2{font-size:16px;margin:0}
-.triage-feed .triage-code{background:#f2f6fb;color:#244161;min-height:192px;margin-bottom:0;font-size:11px}
-.triage-trace{margin:14px 0 0;padding-left:20px;color:#53535f;font-size:12px;line-height:1.6}
-.triage-trace li{padding-left:4px;margin:8px 0;overflow-wrap:anywhere}
-.triage-trace li::marker{color:#0071e3;font-weight:650}
-@media(max-width:760px){.triage-workbench{grid-template-columns:1fr}}
-.triage-json summary{cursor:pointer;width:fit-content}
-@keyframes triage-assigned{0%{background:#e1efff;box-shadow:0 0 0 5px #0071e325;transform:translateY(-3px)}100%{background:#f9fcff;box-shadow:none;transform:none}}
-@media(max-width:1100px){.triage-grid{grid-template-columns:1fr}.triage-card{min-height:155px}}
-@media(max-width:550px){.triage-intro{align-items:flex-start;padding:16px}}
+:is(#api-operations,#ai-support){--surface:#fff;--text:#1d2530;--dark:#121d2b;--bluebg:#eaf2ff;--green:#168265;--greenbg:#e8f6f0;--red:#bb4c43;--redbg:#fff1ef;--amber:#a57120;--amberbg:#fff4df;--shadow:0 16px 36px rgba(26,41,62,.07)}:is(#api-operations,#ai-support) button,:is(#api-operations,#ai-support) input{font:inherit}:is(#api-operations,#ai-support) button{cursor:pointer}:is(#api-operations,#ai-support) button:focus-visible,:is(#api-operations,#ai-support) input:focus-visible{outline:3px solid #8caef5;outline-offset:2px}:is(#api-operations,#ai-support) a{color:inherit;text-decoration:none}:is(#api-operations,#ai-support) .head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}:is(#api-operations,#ai-support) .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:750;margin:0 0 8px}:is(#api-operations,#ai-support) h1{font-size:31px;letter-spacing:-1.15px;line-height:1.2;margin:0;font-weight:730}:is(#api-operations,#ai-support) h2{font-size:18px;letter-spacing:-.4px;margin:0}:is(#api-operations,#ai-support) h3{font-size:15px;margin:0}:is(#api-operations,#ai-support) .subhead{font-size:14px;color:var(--muted);margin:10px 0 0}:is(#api-operations,#ai-support) .btn{border:1px solid #dfe5ec;background:white;border-radius:9px;padding:10px 15px;color:var(--text);font-weight:600;white-space:nowrap}:is(#api-operations,#ai-support) .btn:hover{border-color:#aebcce;background:#f9fbfd}:is(#api-operations,#ai-support) .btn.primary{color:white;background:var(--dark);border-color:var(--dark)}:is(#api-operations,#ai-support) .btn.primary:hover{background:#293f57}:is(#api-operations,#ai-support) .btn.small{padding:7px 11px;font-size:12px}:is(#api-operations,#ai-support) .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}:is(#api-operations,#ai-support) .stat{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 21px}:is(#api-operations,#ai-support) .stat-label{font-size:13px;color:var(--muted);font-weight:550}:is(#api-operations,#ai-support) .stat-value{font-size:30px;font-weight:750;letter-spacing:-1.2px;margin:10px 0 4px}:is(#api-operations,#ai-support) .stat-foot{font-size:12px;color:var(--muted)}:is(#api-operations,#ai-support) .stat-value.alert{color:var(--red)}:is(#api-operations,#ai-support) .split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:18px}:is(#api-operations,#ai-support) .panel{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}:is(#api-operations,#ai-support) .panel-head{display:flex;justify-content:space-between;align-items:center;padding:21px 22px;border-bottom:1px solid var(--line);gap:12px}:is(#api-operations,#ai-support) .panel-body{padding:22px}:is(#api-operations,#ai-support) .panel-head .hint{font-size:12px;color:var(--muted)}:is(#api-operations,#ai-support) .chart{display:flex;align-items:end;gap:9px;height:168px;padding:15px 0 0;border-bottom:1px solid #dfe4eb}:is(#api-operations,#ai-support) .bar-wrap{flex:1;height:100%;display:flex;align-items:flex-end;gap:2px;position:relative}:is(#api-operations,#ai-support) .bar{width:100%;border-radius:4px 4px 0 0;min-height:5px;background:#d9e7fb}:is(#api-operations,#ai-support) .bar.err{background:#d58d82}:is(#api-operations,#ai-support) .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;padding-top:12px}:is(#api-operations,#ai-support) .legend{display:flex;gap:18px;color:var(--muted);font-size:12px;margin-top:18px}:is(#api-operations,#ai-support) .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:#d9e7fb}:is(#api-operations,#ai-support) .legend i.err{background:#d58d82}:is(#api-operations,#ai-support) .health-row{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}:is(#api-operations,#ai-support) .health-row:last-child{border:0}:is(#api-operations,#ai-support) .health-row strong{font-size:13px;font-weight:650}:is(#api-operations,#ai-support) .health-row .value{font-weight:650}:is(#api-operations,#ai-support) .health-row .muted{display:block;font-size:12px;color:var(--muted);margin-top:4px}:is(#api-operations,#ai-support) .section{margin-top:26px}:is(#api-operations,#ai-support) .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}:is(#api-operations,#ai-support) .tablebox{overflow-x:auto}:is(#api-operations,#ai-support) .data-table{width:100%;border-collapse:collapse;text-align:left}:is(#api-operations,#ai-support) .data-table th{font-size:12px;color:var(--muted);font-weight:650;padding:14px 20px;background:#fbfcfd;border-bottom:1px solid var(--line);white-space:nowrap}:is(#api-operations,#ai-support) .data-table td{padding:17px 20px;border-bottom:1px solid var(--line);vertical-align:middle}:is(#api-operations,#ai-support) .data-table tr:last-child td{border-bottom:0}:is(#api-operations,#ai-support) .data-table tbody tr{cursor:pointer}:is(#api-operations,#ai-support) .data-table tbody tr:hover{background:#f9fbfd}:is(#api-operations,#ai-support) .cell-title{font-weight:670}:is(#api-operations,#ai-support) .cell-sub{color:var(--muted);font-size:12px;margin-top:3px}:is(#api-operations,#ai-support) .tag{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:650;white-space:nowrap}:is(#api-operations,#ai-support) .tag.green{background:var(--greenbg);color:var(--green)}:is(#api-operations,#ai-support) .tag.red{background:var(--redbg);color:var(--red)}:is(#api-operations,#ai-support) .tag.amber{background:var(--amberbg);color:var(--amber)}:is(#api-operations,#ai-support) .tag.blue{background:var(--bluebg);color:var(--blue)}:is(#api-operations,#ai-support) .tag.neutral{background:#eff2f6;color:#5c697a}:is(#api-operations,#ai-support) .dot{height:6px;width:6px;border-radius:50%;background:currentColor}:is(#api-operations,#ai-support) .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}:is(#api-operations,#ai-support) .search{width:min(360px,100%);border:1px solid #e0e5ec;border-radius:9px;background:white;padding:11px 13px;outline:none}:is(#api-operations,#ai-support) .filter{border:1px solid #dfe5ec;border-radius:9px;background:#fff;padding:10px 12px;color:#526173}:is(#api-operations,#ai-support) .filter.active{background:#eaf1fe;color:#265bb5;border-color:#bbcef5}:is(#api-operations,#ai-support) .count{color:var(--muted);font-size:13px;margin-left:auto}:is(#api-operations,#ai-support) .detail-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:18px}:is(#api-operations,#ai-support) .detail-section{padding:22px;border-bottom:1px solid var(--line)}:is(#api-operations,#ai-support) .detail-section:last-child{border:0}:is(#api-operations,#ai-support) .detail-title{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}:is(#api-operations,#ai-support) .big-cause{font-size:17px;line-height:1.5;letter-spacing:-.25px;margin:0}:is(#api-operations,#ai-support) .evidence{display:grid;gap:9px;margin-top:14px}:is(#api-operations,#ai-support) .evidence-item{padding:11px 13px;background:#f6f8fb;border-radius:7px;font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}:is(#api-operations,#ai-support) .kv{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line)}:is(#api-operations,#ai-support) .kv:last-child{border:0}:is(#api-operations,#ai-support) .kv .k{color:var(--muted)}:is(#api-operations,#ai-support) .kv .v{text-align:right;font-weight:650}:is(#api-operations,#ai-support) .actionbox{background:#f3f8f6;border:1px solid #dcece6;border-radius:11px;padding:18px}:is(#api-operations,#ai-support) .actionbox.suspect{background:#fff8f4;border-color:#f4e5da}:is(#api-operations,#ai-support) .actionbox p{margin:10px 0 16px}:is(#api-operations,#ai-support) .timeline{display:grid;gap:0}:is(#api-operations,#ai-support) .timeline-item{padding:0 0 20px 25px;border-left:1px solid #dce3eb;position:relative;margin-left:6px}:is(#api-operations,#ai-support) .timeline-item:last-child{border-left-color:transparent;padding-bottom:0}:is(#api-operations,#ai-support) .timeline-item:before{content:'';position:absolute;left:-5px;top:5px;width:9px;height:9px;background:#93a8bf;border-radius:50%}:is(#api-operations,#ai-support) .timeline-item strong{display:block;font-size:13px}:is(#api-operations,#ai-support) .timeline-item p{color:var(--muted);margin:3px 0 0;font-size:13px}:is(#api-operations,#ai-support) .code{background:#14202e;color:#d5e3ee;border-radius:10px;padding:18px;white-space:pre-wrap;overflow:auto;word-break:break-word;max-height:390px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}:is(#api-operations,#ai-support) .tabs{display:flex;gap:23px;border-bottom:1px solid var(--line);padding:0 22px}:is(#api-operations,#ai-support) .tab{background:none;border:0;color:var(--muted);padding:15px 0;font-weight:650;border-bottom:2px solid transparent}:is(#api-operations,#ai-support) .tab.active{color:var(--text);border-bottom-color:var(--blue)}:is(#api-operations,#ai-support) .breadcrumb{border:0;background:none;color:var(--muted);padding:0;font-weight:600;margin-bottom:17px}:is(#api-operations,#ai-support) .breadcrumb:hover{color:var(--blue)}:is(#api-operations,#ai-support) .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}:is(#api-operations,#ai-support) .recipe{padding:21px;cursor:pointer}:is(#api-operations,#ai-support) .recipe:hover{border-color:#b9c9da;box-shadow:var(--shadow)}:is(#api-operations,#ai-support) .recipe h3{font-size:17px;letter-spacing:-.3px;margin:12px 0 7px}:is(#api-operations,#ai-support) .recipe p{color:var(--muted);margin:0 0 21px;min-height:58px}:is(#api-operations,#ai-support) .recipe-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:var(--muted)}:is(#api-operations,#ai-support) .review-header{display:flex;justify-content:space-between;align-items:center;gap:12px}:is(#api-operations,#ai-support) .report{padding:20px 22px;border-bottom:1px solid var(--line);cursor:pointer}:is(#api-operations,#ai-support) .report:hover{background:#fbfcfe}:is(#api-operations,#ai-support) .report:last-child{border:0}:is(#api-operations,#ai-support) .report-title{font-weight:690;font-size:15px;margin:8px 0}:is(#api-operations,#ai-support) .report-desc{color:#657488;font-size:13px;max-width:720px;margin:0 0 14px}:is(#api-operations,#ai-support) .report-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}:is(#api-operations,#ai-support) .settings-card{max-width:740px;padding:24px}:is(#api-operations,#ai-support) .mode-options{display:grid;gap:10px}:is(#api-operations,#ai-support) .mode{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer}:is(#api-operations,#ai-support) .mode.selected{background:#f2f7ff;border-color:#9ab8e8}:is(#api-operations,#ai-support) .mode input{accent-color:#2869d5;width:17px;height:17px}:is(#api-operations,#ai-support) .mode strong{display:block}:is(#api-operations,#ai-support) .mode small{display:block;color:var(--muted);margin-top:2px;font-size:12px}:is(#api-operations,#ai-support) .notice{padding:15px 17px;border:1px solid #dce8f8;background:#f1f6fd;border-radius:10px;color:#47607e;margin-top:22px}:is(#api-operations,#ai-support) .empty{padding:35px;text-align:center;color:var(--muted)}:is(#api-operations,#ai-support) .backrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}:is(#api-operations,#ai-support) .linklike{background:none;border:0;color:var(--blue);font-weight:680;padding:0}:is(#api-operations,#ai-support) .case-meta{display:flex;align-items:center;gap:9px;margin-top:14px;flex-wrap:wrap}:is(#api-operations,#ai-support) .flow-status{padding:14px;border-radius:9px;background:#f7f9fb;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}:is(#api-operations,#ai-support) .flow-status span{color:var(--muted);font-size:12px}:is(#api-operations,#ai-support) .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}:is(#api-operations,#ai-support) .tabsmall{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}:is(#api-operations,#ai-support) .smallcard{border:1px solid var(--line);padding:17px;border-radius:10px}:is(#api-operations,#ai-support) .smallcard + .smallcard{margin-top:12px}@media(max-width:1080px){:is(#api-operations,#ai-support) .statgrid{grid-template-columns:repeat(2,1fr)}:is(#api-operations,#ai-support) .split,:is(#api-operations,#ai-support) .detail-grid{grid-template-columns:1fr}:is(#api-operations,#ai-support) .recipes{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){:is(#api-operations,#ai-support) .head{align-items:flex-start}:is(#api-operations,#ai-support) .head .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px}:is(#api-operations,#ai-support) .head{flex-wrap:wrap}:is(#api-operations,#ai-support) .head>div:first-child{min-width:0}:is(#api-operations,#ai-support) .head .btn.primary{flex-shrink:0}:is(#api-operations,#ai-support) h1{font-size:25px}:is(#api-operations,#ai-support) .stat{padding:16px}:is(#api-operations,#ai-support) .stat-value{font-size:25px}:is(#api-operations,#ai-support) .statgrid{gap:9px}:is(#api-operations,#ai-support) .recipes{grid-template-columns:1fr}:is(#api-operations,#ai-support) .data-table th,:is(#api-operations,#ai-support) .data-table td{padding:14px}:is(#api-operations,#ai-support) .panel-head{padding:17px}:is(#api-operations,#ai-support) .panel-body,:is(#api-operations,#ai-support) .detail-section{padding:16px}}
+
+/* Resolution-first case view */
+:is(#api-operations,#ai-support) .case-tab-panel{border-radius:13px 13px 0 0;border-bottom:0}:is(#api-operations,#ai-support) .case-tab-panel .tabs{gap:30px}:is(#api-operations,#ai-support) .resolution-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(285px,1fr);gap:16px;margin-top:16px}:is(#api-operations,#ai-support) .resolution-top{display:flex;align-items:start;justify-content:space-between;gap:16px}:is(#api-operations,#ai-support) .resolution-heading{font-size:23px;line-height:1.3;letter-spacing:-.65px}:is(#api-operations,#ai-support) .resolution-lead{font-size:15px;margin:17px 0 14px;line-height:1.6}:is(#api-operations,#ai-support) .resolution-result{font-weight:600;color:#506177;background:#f3f6fa;padding:11px 13px;border-radius:8px}:is(#api-operations,#ai-support) .resolution-row{padding:12px 0;border-bottom:1px solid var(--line)}:is(#api-operations,#ai-support) .resolution-row:first-of-type{padding-top:0}:is(#api-operations,#ai-support) .resolution-row:last-of-type{border:0}:is(#api-operations,#ai-support) .resolution-row strong{font-size:13px}:is(#api-operations,#ai-support) .resolution-row p{color:#526173;margin:4px 0 0;line-height:1.6}:is(#api-operations,#ai-support) .protocol-ref{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}:is(#api-operations,#ai-support) .protocol-ref .linklike{font-size:13px}:is(#api-operations,#ai-support) .resolution-layout aside .detail-section{padding:20px}:is(#api-operations,#ai-support) .resolution-layout .timeline-item{padding-bottom:19px}@media(max-width:960px){:is(#api-operations,#ai-support) .resolution-layout{grid-template-columns:1fr}}
+
+/* Light navigation and focused review states */
+:is(#api-operations,#ai-support) .stat-link{display:block;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+:is(#api-operations,#ai-support) .stat-link:hover{background:#fafcff;border-color:#bdcfe6}
+:is(#api-operations,#ai-support) .stat-link .stat-foot{color:#245fa6;font-weight:600}
+
+/* Review queue, dashboard controls and decision recording */
+:is(#api-operations,#ai-support) .review-stat{background:#fff;border-color:#bac7d6;border-width:1.5px}
+:is(#api-operations,#ai-support) .review-stat:hover{background:#fff;border-color:#839bb8}
+ :is(#api-operations,#ai-support) .date-range{display:flex;align-items:center;gap:10px}
+:is(#api-operations,#ai-support) .month-control{position:relative;display:inline-flex;align-items:center;gap:12px;border:1px solid #d8e0e9;background:#fff;border-radius:10px;padding:9px 13px;min-height:43px;cursor:pointer}
+:is(#api-operations,#ai-support) .month-control:hover{border-color:#91a8c3}
+:is(#api-operations,#ai-support) .month-control .calendar-icon{font-size:17px;color:#5c718b}
+:is(#api-operations,#ai-support) .month-control .month-name{font-size:13px;font-weight:650;color:#233247;white-space:nowrap}
+:is(#api-operations,#ai-support) .month-control input[type=month]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;color-scheme:light}
+:is(#api-operations,#ai-support) .month-control input[type=month]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+:is(#api-operations,#ai-support) .review-action{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+:is(#api-operations,#ai-support) .review-action .detail-title{margin-bottom:14px}
+:is(#api-operations,#ai-support) .decision-options{display:flex;gap:17px;flex-wrap:wrap;margin-bottom:18px}
+:is(#api-operations,#ai-support) .decision-options label{display:flex;gap:7px;align-items:center;cursor:pointer;font-size:13px;font-weight:600}
+:is(#api-operations,#ai-support) .decision-options input{accent-color:#2865b6}
+:is(#api-operations,#ai-support) .form-label{display:block;font-weight:650;font-size:12px;margin:0 0 7px}
+:is(#api-operations,#ai-support) .form-field{width:100%;padding:11px 12px;border:1px solid #dce3ec;border-radius:9px;margin-bottom:14px;background:#fff;color:var(--text);resize:vertical}
+:is(#api-operations,#ai-support) .review-complete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+:is(#api-operations,#ai-support) .recorded-at{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:720px){:is(#api-operations,#ai-support) .head{flex-wrap:wrap}:is(#api-operations,#ai-support) .date-range{width:100%}:is(#api-operations,#ai-support) .month-control{width:100%}}
+
+/* Recipe creation and live activity */
+:is(#api-operations,#ai-support) .recipe-form{padding:24px;max-width:830px}:is(#api-operations,#ai-support) .recipe-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 22px}:is(#api-operations,#ai-support) .form-group{display:flex;flex-direction:column;gap:7px;font-weight:600}:is(#api-operations,#ai-support) .form-group.wide{grid-column:1/-1}:is(#api-operations,#ai-support) .form-group em{font-style:normal;font-weight:400;color:var(--muted)}:is(#api-operations,#ai-support) .form-field{width:100%;min-height:42px;padding:10px 12px;border:1px solid #d7dde5;border-radius:8px;background:#fff;color:var(--text);font-weight:400}:is(#api-operations,#ai-support) .form-group textarea{resize:vertical}:is(#api-operations,#ai-support) .form-buttons{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}:is(#api-operations,#ai-support) .form-error{color:#b5372c;margin-top:12px;font-size:13px}:is(#api-operations,#ai-support) .live-indicator{display:inline-flex;align-items:center;gap:7px;margin-left:9px;font-size:12px;font-weight:550;color:#168265}:is(#api-operations,#ai-support) .live-indicator:before{content:"";width:7px;height:7px;border-radius:50%;background:#1aa276;box-shadow:0 0 0 3px #e6f7ef}:is(#api-operations,#ai-support) .live-panel{overflow:hidden}:is(#api-operations,#ai-support) .live-panel-summary{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}:is(#api-operations,#ai-support) .live-panel-summary strong{font-size:14px;color:var(--text)}:is(#api-operations,#ai-support) .live-note{margin-left:auto}:is(#api-operations,#ai-support) .live-event{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #f1f3f6}:is(#api-operations,#ai-support) .live-event:last-child{border-bottom:0}:is(#api-operations,#ai-support) .live-status{width:9px;height:9px;border-radius:50%;background:#199b70;flex:none}:is(#api-operations,#ai-support) .live-status.warning{background:#dfa23a}:is(#api-operations,#ai-support) .live-status.review{background:#c94e4e}:is(#api-operations,#ai-support) .live-event-content{flex:1;display:flex;gap:10px;align-items:center;min-width:0}:is(#api-operations,#ai-support) .live-event-content strong{font-weight:600}:is(#api-operations,#ai-support) .live-event-content span{color:var(--muted)}:is(#api-operations,#ai-support) .live-event time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}:is(#api-operations,#ai-support) .live-empty{padding:19px 20px;color:var(--muted)}@media(max-width:750px){:is(#api-operations,#ai-support) .recipe-form-grid{grid-template-columns:1fr}:is(#api-operations,#ai-support) .form-group.wide{grid-column:auto}:is(#api-operations,#ai-support) .live-event-content{display:block}:is(#api-operations,#ai-support) .live-event-content span{display:block}:is(#api-operations,#ai-support) .live-note{display:none}}
+@media(max-width:430px){:is(#api-operations,#ai-support) .head .btn.primary{width:100%}}
+
+/* Statement of Health branding */
+/* Keep all navigation icons aligned and legible at mobile widths. */
+:is(#api-operations,#ai-support) { color:var(--text); font-size:14px; line-height:1.48 }
+:is(#api-operations,#ai-support) .head h2 { font-size:clamp(22px,2.25vw,31px); letter-spacing:-.035em; line-height:1.2; overflow-wrap:anywhere }
+:is(#api-operations,#ai-support) .tabs { flex-wrap:wrap }
+:is(#api-operations,#ai-support) .axis { gap:4px; font-size:clamp(9px,1.1vw,12px) }
+:is(#api-operations,#ai-support) .stat-label, :is(#api-operations,#ai-support) .stat-foot { overflow-wrap:anywhere }
+:is(#api-operations,#ai-support) .dot { margin-right:0 }
+:is(#api-operations,#ai-support) .api-nav-count { margin-left:5px; font-variant-numeric:tabular-nums }
+@media(max-width:720px) {
+  :is(#api-operations,#ai-support) .resolution-layout { grid-template-columns:minmax(0,1fr) }
+}
+
+</style>
+<style>
+body>aside{overflow-y:auto}
+#nav .workspace-chevron{margin-left:auto;font-size:17px;line-height:1}
+#nav button[aria-expanded="true"] .workspace-chevron{transform:rotate(90deg)}
+.workspace-subnav{display:grid;gap:2px;border-left:1px solid var(--line);margin:0 0 3px 22px;padding-left:8px}
+#nav .workspace-subnav button{font-size:12px;min-height:31px;padding:6px 8px;border-radius:7px}
+#nav .workspace-subnav button[aria-current="page"]{background:#e8f1fc;color:var(--blue);font-weight:700}
+.overview-brief{background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(22px,3vw,36px);margin:32px 0 36px}
+.overview-brief-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.overview-brief-head .asklabel{margin:0;display:flex;align-items:center;gap:9px}
+.overview-brief-head h2{margin:0;font-size:17px}
+.overview-brief-head>span,.overview-brief-metrics span{color:var(--muted);font-size:12px}
+.overview-brief-metrics{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.overview-brief-metrics div{display:grid;gap:8px;background:#f5f7fa;border-radius:10px;padding:16px 18px;flex:1 1 130px}
+.overview-brief-metrics strong{font-size:24px;letter-spacing:-.5px}
+.overview-brief-messages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;font-size:13px}
+.overview-brief-messages p{margin:9px 0 0;line-height:1.55;color:#515159}
+.overview-brief .chip{margin-top:22px}
+#ai-support .support-detail{margin-top:12px}
+#ai-support .support-check{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+#ai-support .support-check input{accent-color:var(--blue)}
+#ai-support .support-trace{padding-left:20px;margin:0 0 16px}
+#ai-support .support-trace li{margin:6px 0}
+#ai-support .support-case-link{text-align:left}
+#ai-support .data-table tbody tr{cursor:default}
+#ai-support .recipe{cursor:default}
+#ai-support .case-tab-panel{border-bottom:1px solid var(--line);border-radius:13px}
+@media(min-width:761px){
+  #api-navigation,#support-navigation{display:none}
+}
+@media(max-width:760px){
+  #nav .workspace-subnav{display:none}
+  #nav .workspace-chevron{display:none}
+  #api-navigation,#support-navigation{margin-top:0}
+  .overview-brief-messages{grid-template-columns:1fr;gap:18px}
+}
 </style>
 </head><body>
-<aside><div class="brand"><div class="brandmark">lr</div><div><strong>LeftRight</strong><small>SYSTEMS</small></div></div><div class="workspace"><div class="ml">H</div><div><strong>Harborline</strong><small>Statement of Health</small></div></div><div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Workspace"></nav><div class="aside-bottom"><div class="demo-tag"><span class="dot"></span><b>Interactive demo</b><br>Explore with simulated data.</div><div class="credit">Designed by <b>LeftRight Systems</b></div></div></aside>
-<main><header class="topbar"><div class="breadcrumb">Workspace<span>/</span><b id="crumb">Overview</b></div><div class="topright"><span class="status">SOH Operations Hub</span><span class="avatar" aria-label="Demo user">HL</span></div></header><div class="pagehead"><div><div class="eyebrow">Statement of Health</div><h1 id="title">A clearer view. A better journey.</h1><p class="subtitle" id="subtitle">Your questions, connected to the bigger picture.</p></div><select id="period" aria-label="Reporting period"><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div>
+<aside><div class="brand" style="margin-bottom:28px"><strong>Statement of Health</strong></div><div class="navlabel">WORKSPACE</div><nav id="nav" aria-label="Workspace"></nav><div class="aside-bottom"><div class="demo-tag"><span class="dot"></span><b>Interactive demo</b><br>Explore with simulated data.</div></div></aside>
+<main><header class="topbar"><div class="breadcrumb">Workspace<span>/</span><b id="crumb">Overview</b></div><div class="topright"><span class="status">SOH Operations Hub</span><span class="avatar" aria-label="Demo user">SOH</span></div></header><div class="pagehead"><div><div class="eyebrow">Statement of Health</div><h1 id="title">A clearer view. A better journey.</h1><p class="subtitle" id="subtitle">Your questions, connected to the bigger picture.</p></div><select id="period" aria-label="Reporting period"><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div>
 <section class="askbox" aria-label="Ask the SOH assistant"><div class="asklabel"><span class="spark" id="askspark"></span>Ask your SOH assistant</div><form class="questionform" id="askform"><input id="askinput" aria-label="Question for SOH assistant" placeholder="What would you like to understand?" autocomplete="off" maxlength="400" required><button class="submit" aria-label="Ask question" id="askarrow"></button></form><div class="askfoot"><span id="askhint"></span><span>Demo · Simulated answers</span></div></section>
+<section id="overview-brief" class="overview-brief" aria-labelledby="overview-brief-title"></section>
 <div class="sectionline"><h2 id="sectiontitle">A good place to start.</h2><span>Choose a question. Follow the insight.</span></div><section class="cards" id="cards" aria-label="Questions to explore"></section>
-<section id="triage" class="triage" hidden aria-label="API triage simulation">
-  <div class="triage-intro">
-    <div><h2>From incoming request to ticket</h2><p>Watch each JSON event arrive, match a decision rule, and become a ticket.</p></div>
-    <button type="button" id="triage-replay" class="triage-replay">Replay triage</button>
-  </div>
-  <p id="triage-live" class="triage-live" role="status"></p>
-  
-  <div class="triage-workbench">
-    <section class="triage-card triage-feed" aria-label="Live simulated JSON">
-      <div class="triage-panel-header"><h2>Incoming JSON</h2><span class="triage-id" id="triage-event-label">STANDBY</span></div>
-      <pre class="triage-code" id="triage-incoming">Waiting for the first event…</pre>
-    </section>
-    <section class="triage-card" aria-label="Decision trace">
-      <div class="triage-panel-header"><h2>Decision trace</h2><span class="triage-id">RULE ENGINE</span></div>
-      <p class="triage-desc">The same HTTP status and signals always produce the same decision.</p>
-      <ol id="triage-trace" class="triage-trace"><li>Waiting for complete JSON.</li></ol>
-    </section>
-  </div>
-  <div id="triage-grid" class="triage-grid" aria-label="Ticket queue"></div>
-  <section class="triage-brief" id="triage-brief" hidden>
-    <h2>Triage briefing</h2>
-    <p id="triage-summary"></p>
-    <details class="triage-json"><summary>View all demo inputs</summary><pre class="triage-code" id="triage-json"></pre></details>
-  </section>
+<section id="api-operations" hidden aria-labelledby="title">
+  <nav class="support-channels" id="api-navigation" aria-label="API Triage sections"></nav>
+  <div id="api-content"></div>
 </section>
-<footer class="bottomnote"><span>Illustrative scenarios and fictional data. Findings demonstrate possibilities, not verified business outcomes.</span><span>LEFTRIGHT × HARBORLINE</span></footer></main>
+<section id="ai-support" hidden aria-labelledby="title">
+  <nav class="support-channels" id="support-navigation" aria-label="AI Support sections">
+    <button type="button" data-support-view="queue" aria-pressed="true">Inquiry Queue</button>
+    <button type="button" data-support-view="chat" aria-pressed="false">Chat</button>
+    <button type="button" data-support-view="form" aria-pressed="false">Form</button>
+    <button type="button" data-support-view="voice" aria-pressed="false">Phone / Voice</button>
+    <button type="button" data-support-view="sms" aria-pressed="false">SMS</button>
+    <button type="button" data-support-view="review" aria-pressed="false">Review Queue</button>
+    <button type="button" data-support-view="playbooks" aria-pressed="false">Playbooks</button>
+    <button type="button" data-support-view="audit" aria-pressed="false">Audit Trail</button>
+  </nav>
+  <div id="support-content"></div>
+  <p class="support-note">Simulated support cases. Phone uses a sample transcript. Decisions, reviews, and playbook updates stay in this demo.</p>
+</section>
+<footer class="bottomnote"><span>Illustrative scenarios and fictional data. Findings demonstrate possibilities, not verified business outcomes.</span></footer></main>
 <div class="modalback" id="modal" hidden><section class="answerpanel" role="dialog" aria-modal="true" aria-labelledby="answertitle" tabindex="-1"><div class="answerhead"><div class="answerbrand"><span class="spark" id="modalspark"></span>SOH assistant</div><button class="close" id="close" aria-label="Close answer"></button></div><div class="userq" id="userq"></div><div class="thinking" id="thinking"><span class="pulse"></span><span>Reviewing simulated journey data…</span><button class="skip" id="skip">Show answer</button></div><h2 id="answertitle"></h2><div class="response" id="response" aria-live="off"></div><div class="answerdetails" id="details" hidden><div class="metrics" id="metrics"></div><div class="evidence" id="evidence"></div><p class="source" id="source"></p><div class="answeroptions"><h3>Keep exploring</h3><div class="chips" id="followups"></div></div><form class="followform" id="followform"><input id="followinput" aria-label="Follow-up question" placeholder="Ask a follow-up question…" maxlength="400" required><button aria-label="Ask follow-up">↑</button></form></div><div id="announcement" role="status" class="source"></div></section></div>
 <script>
 const icons={overview:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',journey:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v6a4 4 0 0 0 4 4h4a4 4 0 0 0 0-8h-2M18 17v-2"/>',optimize:'<path d="M6 3v6m12-6v6M6 15v6m12-6v6M3 12h6m6 0h6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/>',operations:'<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7z"/><path d="m8 12 3 3 5-6"/>',insights:'<path d="M4 20h17M7 16v-5m5 5V5m5 11V8"/>',spark:'<path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>',arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',up:'<path d="M12 19V5m-5 5 5-5 5 5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'};
-icons.triage = '<path d="M4 5h16v14H4zM7 9h10m-10 5h6"/>' ;
+icons.support = '<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h2v5H4zM18 13h2v5h-2zM18 18c0 2-2 3-5 3h-1"/>';
+icons.apiOps = '<path d="M4 5h16v14H4zM7 9h10m-10 5h6"/>' ;
 const svg=(name)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
-const pages={overview:{name:'Overview',title:'A clearer view. A better journey.',desc:'Your questions, connected to the bigger picture.',section:'A good place to start.',cards:['stuck','tests','issues','completion']},journey:{name:'Applicant Journey',title:'Every step is an opportunity.',desc:'Understand friction. Help applicants move forward.',section:'Explore the applicant experience.',cards:['stuck','recovery','copilot','duplicates']},optimize:{name:'Experience Optimization',title:'Small changes. Better experiences.',desc:'Explore experiments, journey checks, and opportunities to learn.',section:'Turn questions into improvements.',cards:['tests','experiment','synthetic','research']},operations:{name:'Operations Assistant',title:'Less searching. More understanding.',desc:'Bring issues, services, and operational knowledge into one conversation.',section:'Get closer to the root cause.',cards:['issues','api','docs','approval']},triage:{name:'API Triage',title:'API Triage',desc:'Watch incoming enrollment requests become tickets an operations team can act on.',section:'',cards:[]},insights:{name:'Insights & Analytics',title:'See the story behind the numbers.',desc:'Connect journey signals to the decisions that matter.',section:'Follow the signals.',cards:['completion','devices','recovery','trend']}};
+const pages={overview:{name:'Overview',title:'A clearer view. A better journey.',desc:'Your questions, connected to the bigger picture.',section:'A good place to start.',cards:['stuck','tests','issues','completion']},journey:{name:'Applicant Journey',title:'Every step is an opportunity.',desc:'Understand friction. Help applicants move forward.',section:'Explore the applicant experience.',cards:['stuck','recovery','copilot','duplicates']},optimize:{name:'Experience Optimization',title:'Small changes. Better experiences.',desc:'Explore experiments, journey checks, and opportunities to learn.',section:'Turn questions into improvements.',cards:['tests','experiment','synthetic','research']},operations:{name:'Operations Assistant',title:'Less searching. More understanding.',desc:'Bring issues, services, and operational knowledge into one conversation.',section:'Get closer to the root cause.',cards:['issues','api','docs','approval']},apiOps:{name:'API Triage',title:'API Triage',desc:'Investigate API incidents, review evidence, and track remediation.',section:'',cards:[]},support:{name:'AI Support',title:'AI Support',desc:'Triage applicant inquiries across chat, forms, phone, and SMS.',section:'',cards:[]},insights:{name:'Insights & Analytics',title:'See the story behind the numbers.',desc:'Connect journey signals to the decisions that matter.',section:'Follow the signals.',cards:['completion','devices','recovery','trend']}};
 const data={
 stuck:{cat:'Applicant journey',icon:'journey',color:'blue',q:'Where are applicants getting stuck?',peek:'Medical history has the highest abandonment rate. <strong>24% leave at this step.</strong> Take a closer look at the journey.',cta:'Explore the bottleneck',links:[['Compare devices','devices'],['View completion funnel','completion']],title:'One step deserves a closer look.',text:'Medical history has the highest abandonment rate in this sample: 24% of applicants who reach this step leave before continuing. Mobile abandonment is 29%, compared with 17% on desktop. This identifies a point to investigate; it does not establish why applicants leave.',metrics:[['24%','Step abandonment'],['29%','Mobile abandonment'],['17%','Desktop abandonment']],chart:'Abandonment by step',bars:[['Medical history',24],['Personal details',3],['Final review',5]],max:30,unit:'%',source:'Simulated application events',follow:[['Compare mobile and desktop','devices'],['See the form copilot','copilot'],['View completion funnel','completion']]},
 completion:{cat:'Insights & analytics',icon:'insights',color:'purple',q:'What does successful completion look like?',peek:'<strong>868 of 1,240 applicants completed.</strong> Explore the funnel and see where the journey narrows.',cta:'Understand the funnel',links:[['Explore drop-offs','stuck'],['Compare devices','devices']],title:'Seven in ten applicants reach the finish.',text:'In this fictional 30-day dataset, 1,240 applicants started and 868 completed their application: a 70% completion rate. Of the 372 unfinished applications, 100 are still active and 272 are inactive. The funnel below counts applicants who reached each milestone, not abandonment at individual steps.',metrics:[['1,240','Applications started'],['868','Applications completed'],['70%','Completion rate']],chart:'Applicants reaching each milestone',bars:[['Started',1240],['Medical history',1200],['Final review',910],['Completed',868]],max:1240,unit:'',source:'Simulated funnel events',follow:[['Explore the largest drop-off','stuck'],['Compare devices','devices'],['See the completion trend','trend']]},
@@ -94,29 +147,85 @@ experiment:{cat:'Experience optimization',icon:'optimize',color:'green',q:'Could
 synthetic:{cat:'Experience optimization',icon:'optimize',color:'green',q:'Which journeys should we test before a release?',peek:'Explore mobile recovery, validation, and slow-network scenarios using fictional applicant profiles.',cta:'Explore test scenarios',links:[['Review regression results','tests'],['Compare devices','devices']],title:'Rehearse the journeys that are easy to miss.',text:'Synthetic scenarios can exercise saved-progress recovery, missing required fields, duplicate retries, and slow-network submissions using fictional data. In this demo, mobile session recovery and timeout messaging need review. These checks complement real user research; simulated users cannot establish how actual applicants feel or behave.',metrics:[['4','Example scenario types'],['Fictional','Applicant profiles'],['2','Flagged QA checks']],chart:'Sample journey',note:'Mobile applicant → partial form → saved session → resume → submit on a slow connection. Check state preservation and clear recovery instructions.',source:'Scripted synthetic scenarios and simulated QA run',follow:[['Review all QA checks','tests'],['Explore mobile completion','devices'],['Investigate submission timeouts','issues']]},
 research:{cat:'Experience optimization',icon:'optimize',color:'green',q:'What are we learning from applicant feedback?',peek:'Sample feedback highlights unclear terminology and uncertainty about saving progress. Explore the themes.',cta:'Review research themes',links:[['Preview contextual help','copilot'],['Explore an experiment','experiment']],title:'Turn feedback into questions worth testing.',text:'This illustrative research hub groups fictional feedback into two themes: understanding medical terminology and knowing whether progress is saved. Each theme links to a proposed investigation rather than a claimed explanation for abandonment. A real implementation would preserve research sources and separate observed feedback from AI interpretation.',metrics:[['2','Illustrative themes'],['Fictional','Feedback source'],['Review','Next step']],chart:'Example research note',note:'“I wanted to check something before answering, but I wasn’t sure if I could come back later.” Hypothesis: make saved progress more visible; validate with real applicants.',source:'Fictional research notes · no actual applicant quotations',follow:[['Explore saved progress','recovery'],['Preview the form copilot','copilot'],['Review the experiment','experiment']]},
 api:{cat:'Operational efficiency',icon:'operations',color:'orange',q:'How are the underlying services performing?',peek:'The submission service has a <strong>2.8% error rate</strong> in the example telemetry snapshot.',cta:'Inspect service signals',links:[['Review related issues','issues'],['Find service documentation','docs']],title:'The submission service stands out.',text:'In the fictional telemetry snapshot, the submission API has a 2.8% error rate across 5,000 requests: 140 failed requests. A request is not an application; retries can generate multiple requests. Authentication and saved-progress services show lower error rates. Inspect timing, error types, and correlated changes before concluding what caused the failures.',metrics:[['2.8%','Submission error rate'],['5,000','API requests'],['140','Failed requests']],chart:'Error rate by service',bars:[['Submission',2.8],['Authentication',0.2],['Saved progress',0.4]],max:3,unit:'%',source:'Simulated service telemetry snapshot · separate from applicant funnel',follow:[['Review open issues','issues'],['Find operational guidance','docs'],['Review QA results','tests']]},
-docs:{cat:'Operational efficiency',icon:'operations',color:'orange',q:'Where can the team find the right operational guidance?',peek:'Bring API contracts, ownership, and troubleshooting notes together in a source-linked answer.',cta:'Explore connected knowledge',links:[['Review service health','api'],['See action controls','approval']],title:'An answer with a trail back to its source.',text:'A proposed internal assistant could retrieve approved service contracts, troubleshooting notes, and ownership information. For a submission timeout, it would point the engineer to retry guidance and the relevant service owner. The sources below are fictional placeholders illustrating the experience, not existing Harborline documentation.',metrics:[['3','Example sources'],['Read-only','Default access'],['Linked','Source references']],chart:'Illustrative source index',note:'Submission API contract · Retry and timeout runbook · SOH service ownership directory. In production, retrieval must respect each user’s document permissions.',source:'Fictional documentation index · no live integrations',follow:[['Inspect the API signal','api'],['Review execution controls','approval']]},
+docs:{cat:'Operational efficiency',icon:'operations',color:'orange',q:'Where can the team find the right operational guidance?',peek:'Bring API contracts, ownership, and troubleshooting notes together in a source-linked answer.',cta:'Explore connected knowledge',links:[['Review service health','api'],['See action controls','approval']],title:'An answer with a trail back to its source.',text:'A proposed internal assistant could retrieve approved service contracts, troubleshooting notes, and ownership information. For a submission timeout, it would point the engineer to retry guidance and the relevant service owner. The sources below are fictional placeholders illustrating the experience, not existing Statement of Health documentation.',metrics:[['3','Example sources'],['Read-only','Default access'],['Linked','Source references']],chart:'Illustrative source index',note:'Submission API contract · Retry and timeout runbook · SOH service ownership directory. In production, retrieval must respect each user’s document permissions.',source:'Fictional documentation index · no live integrations',follow:[['Inspect the API signal','api'],['Review execution controls','approval']]},
 approval:{cat:'Operational efficiency',icon:'operations',color:'orange',q:'Who stays in control when AI proposes an action?',peek:'Suggested actions are visible for review. The demo performs <strong>no real operational changes.</strong>',cta:'Explore the review flow',links:[['See issue context','issues'],['Explore duplicate review','duplicates']],title:'Assistance with a clear decision point.',text:'The proposed assistant separates investigation from execution. It can summarize evidence and prepare a suggested action, while the backend enforces access permissions and any required approval. This demo only displays simulated suggestions: it cannot access systems, submit applications, or change records.',metrics:[['Visible','Proposed action'],['Enforced','Access rules'],['None','Live actions in demo']],chart:'Proposed action workflow',note:'Investigate → prepare suggestion → authorized person reviews → permitted system executes → audit entry. Approval never replaces permission checks.',source:'Illustrative control model · no execution capability',follow:[['Review operational issues','issues'],['Explore duplicate review','duplicates']]},
 trend:{cat:'Insights & analytics',icon:'insights',color:'purple',q:'Is completion changing over time?',peek:'Explore an illustrative progression from <strong>66% to 70%</strong> across three comparable periods.',cta:'Explore the trend',links:[['View current funnel','completion'],['Compare devices','devices']],title:'A trend to monitor, not a cause to assume.',text:'The fictional comparison shows completion at 66%, 68%, and 70% across three equal 30-day periods. The most recent period contains 868 completions from 1,240 starts. Different applicant mixes or operational conditions could explain the change. No improvement is attributed to AI or a specific intervention.',metrics:[['66%','Two periods ago'],['68%','Previous period'],['70%','Current period']],chart:'Completion across equal periods',bars:[['Two periods ago',66],['Previous period',68],['Current period',70]],max:100,unit:'%',source:'Simulated historical cohorts · three 30-day periods',follow:[['View current completion','completion'],['Compare device segments','devices'],['Explore proposed experiments','experiment']]}
 };
 let active='overview',generation=0,timers=[],lastFocus=null,currentKey=null,currentQuestion='',currentDays='30';const $=id=>document.getElementById(id);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('askspark').innerHTML=svg('spark');$('modalspark').innerHTML=svg('spark');$('askarrow').innerHTML=svg('up');$('close').innerHTML=svg('close');$('askhint').innerHTML=svg('lock')+'Ask in plain English. Explore the questions below.';
-function renderNav(){ $('nav').innerHTML=Object.entries(pages).map(([k,p])=>'<button data-page="'+k+'" class="'+(active===k?'active':'')+'" '+(active===k?'aria-current="page"':'')+'>'+svg(k)+'<span>'+p.name+'</span></button>').join('');}
-function render(){renderNav();const p=pages[active];$('title').textContent=p.title;$('subtitle').textContent=p.desc;$('crumb').textContent=p.name;$('sectiontitle').textContent=p.section;$('cards').innerHTML=p.cards.map(k=>{const d=data[k];const peek=currentDays==='7'?'Explore this question in the complete 30-day demo dataset. The 7-day simulation is available in Overview.':d.peek;return '<article class="card"><div class="cardtop"><div class="icon-tile '+d.color+'">'+svg(d.icon)+'</div><span class="cat">'+d.cat+'</span></div><button class="question" data-answer="'+k+'">'+d.q+'</button><p>'+peek+'</p><div class="cardbottom"><button class="investigate" data-answer="'+k+'">'+d.cta+svg('arrow')+'</button><div class="chips">'+d.links.map(([label,key])=>'<button class="chip" data-answer="'+key+'">'+label+'</button>').join('')+'</div></div></article>'}).join('');if(currentDays==='7'&&active==='overview'){$('cards').innerHTML='<article class="card"><div class="cardtop"><div class="icon-tile purple">'+svg('insights')+'</div><span class="cat">Last 7 days</span></div><button class="question" data-answer="week">How did the last seven days look?</button><p><strong>203 of 290 applicants completed.</strong> Explore the shorter reporting window.</p><div class="cardbottom"><button class="investigate" data-answer="week">Explore this period '+svg('arrow')+'</button></div></article>'+$('cards').innerHTML;}}
+const workspaceMenus = {
+  apiOps: [['overview','Overview'],['operations','Incidents'],['reviews','Review Queue'],['recipes','Recipes'],['audit','Audit Trail'],['settings','Autonomy Settings']],
+  support: [['queue','Inquiry Queue'],['chat','Chat'],['form','Form'],['voice','Phone / Voice'],['sms','SMS'],['review','Review Queue'],['playbooks','Playbooks'],['audit','Audit Trail']]
+};
+const workspaceSelections = {apiOps:'overview',support:'queue'};
+
+function renderNav() {
+  $('nav').innerHTML = Object.entries(pages).map(([key,page]) => {
+    const expanded = active === key;
+    const menu = workspaceMenus[key];
+    const group = menu ? `<div class="workspace-subnav" id="workspace-menu-${key}" role="group" aria-label="${page.name} sections" ${expanded ? '' : 'hidden'}>${menu.map(([id,label]) =>
+      `<button type="button" data-workspace="${key}" data-workspace-section="${id}" ${workspaceSelections[key]===id?'aria-current="page"':''}>${label}</button>`
+    ).join('')}</div>` : '';
+    const state = menu ? `aria-expanded="${expanded}" aria-controls="workspace-menu-${key}"` : (expanded ? 'aria-current="page"' : '');
+    return `<button type="button" data-page="${key}" class="${expanded ? 'active' : ''}" ${state}>${svg(key)}<span>${page.name}</span>${menu ? '<span class="workspace-chevron" aria-hidden="true">›</span>' : ''}</button>${group}`;
+  }).join('');
+}
+
+function updateWorkspaceNav(key, section) {
+  workspaceSelections[key] = section;
+  const group = $('workspace-menu-'+key);
+  for (const button of group.querySelectorAll('[data-workspace-section]')) {
+    if (button.dataset.workspaceSection === section) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+$('nav').addEventListener('click', event => {
+  const button = event.target.closest('[data-workspace-section]');
+  if (!button) return;
+  const {workspace, workspaceSection} = button.dataset;
+  if (workspace === 'support') selectSupportView(workspaceSection);
+  else $('api-navigation').querySelector('[data-api-nav="'+workspaceSection+'"]').click();
+});
+
+function renderOverviewBrief() {
+  const brief = $('overview-brief');
+  brief.hidden = active !== 'overview';
+  if (brief.hidden) return;
+  const monthView = currentDays === '30';
+  const metrics = monthView
+    ? [['70%','Completion · current 30 days'],['68%','Completion · previous 30 days'],['+2 pp','Change in completion rate']]
+    : [['70%','Completion · latest 7 days'],['203 / 290','Completed / started']];
+  const messages = monthView ? [
+    ['What changed','868 of 1,240 applicants completed the statement. Completion rose from 68% to 70% versus the preceding 30-day window.'],
+    ['Where to look','Medical history still has the highest abandonment in this demo. Start there and compare mobile with desktop before attributing the improvement to a specific change.']
+  ] : [
+    ['What changed','203 of 290 applicants completed the statement in the latest seven days.'],
+    ['Where to look','Use the 30-day view for a comparison between equal reporting windows.']
+  ];
+  brief.innerHTML = `<div class="overview-brief-head"><div class="asklabel"><span class="spark">${svg('spark')}</span><h2 id="overview-brief-title">SOH assistant briefing</h2></div><span>Illustrative LLM messages · Synthetic data</span></div>
+    <div class="overview-brief-metrics">${metrics.map(([value,label])=>`<div><strong>${value}</strong><span>${label}</span></div>`).join('')}</div>
+    <div class="overview-brief-messages">${messages.map(([label,message])=>`<div><strong>${label}</strong><p>${message}</p></div>`).join('')}</div>
+    ${monthView ? '<button type="button" class="chip" data-answer="trend">Explore the month-over-month trend</button>' : ''}`;
+}
+
+function render(){renderNav();renderOverviewBrief();const p=pages[active];$('title').textContent=p.title;$('subtitle').textContent=p.desc;$('crumb').textContent=p.name;$('sectiontitle').textContent=p.section;$('cards').innerHTML=p.cards.map(k=>{const d=data[k];const peek=currentDays==='7'?'Explore this question in the complete 30-day demo dataset. The 7-day simulation is available in Overview.':d.peek;return '<article class="card"><div class="cardtop"><div class="icon-tile '+d.color+'">'+svg(d.icon)+'</div><span class="cat">'+d.cat+'</span></div><button class="question" data-answer="'+k+'">'+d.q+'</button><p>'+peek+'</p><div class="cardbottom"><button class="investigate" data-answer="'+k+'">'+d.cta+svg('arrow')+'</button><div class="chips">'+d.links.map(([label,key])=>'<button class="chip" data-answer="'+key+'">'+label+'</button>').join('')+'</div></div></article>'}).join('');if(currentDays==='7'&&active==='overview'){$('cards').innerHTML='<article class="card"><div class="cardtop"><div class="icon-tile purple">'+svg('insights')+'</div><span class="cat">Last 7 days</span></div><button class="question" data-answer="week">How did the last seven days look?</button><p><strong>203 of 290 applicants completed.</strong> Explore the shorter reporting window.</p><div class="cardbottom"><button class="investigate" data-answer="week">Explore this period '+svg('arrow')+'</button></div></article>'+$('cards').innerHTML;}}
 data.week={cat:'Insights & analytics',q:'How did the last seven days look?',title:'A shorter view of the same journey.',text:'In this fictional seven-day subset, 290 applicants started and 203 completed, a 70% completion rate. These applicants are included in the 30-day totals. Detailed device and step breakdowns are available only for the complete 30-day demo dataset; follow-up questions show that period explicitly.',metrics:[['290','Started · 7 days'],['203','Completed · 7 days'],['70%','Completion · 7 days']],chart:'Seven-day application funnel',bars:[['Started',290],['Completed',203]],max:290,unit:'',source:'Simulated application events · Last 7 days',follow:[['Explore the full 30-day funnel','completion'],['Compare devices over 30 days','devices']]};
 
 function setPage(k) {
-  if (active === 'triage' && k !== 'triage') stopTriage();
   active = k;
   render();
-  const isTriage = k === 'triage';
-  $('triage').hidden = !isTriage;
-  $('cards').hidden = isTriage;
-  $('sectiontitle').parentElement.hidden = isTriage;
-  $('askform').closest('.askbox').hidden = isTriage;
-  $('period').hidden = isTriage;
-  if (isTriage) startTriage();
+  const apiOperations = k === 'apiOps';
+  const aiSupport = k === 'support';
+  const workspacePanel = apiOperations || aiSupport;
+  $('api-operations').hidden = !apiOperations;
+  $('ai-support').hidden = !aiSupport;
+  $('cards').hidden = workspacePanel;
+  $('sectiontitle').parentElement.hidden = workspacePanel;
+  $('askform').closest('.askbox').hidden = workspacePanel;
+  $('period').hidden = workspacePanel;
   window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
-  $('nav').querySelector('[aria-current="page"]').focus({preventScroll:true});
+  $('nav').querySelector('[data-page="'+k+'"]').focus({preventScroll:true});
 }
 
 function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id)}function cancel(){generation++;timers.forEach(clearTimeout);timers=[];}
@@ -127,186 +236,437 @@ function close(){cancel();$('modal').hidden=true;document.body.style.overflow=''
 function answerQuestion(q){const s=q.toLowerCase();const rules=[[/seven|7.day|week/,'week'],[/mobile|desktop|device/,'devices'],[/duplicat/,'duplicates'],[/resum|recover|return|saved|come back/,'recovery'],[/copilot|field|guidance|form help|information.*step/,'copilot'],[/test|regression|qa|check/,'tests'],[/experiment|variant|a\/b|instructions/,'experiment'],[/synthetic|scenario/,'synthetic'],[/research|feedback/,'research'],[/api|service|health|latency/,'api'],[/documentation|document|runbook|knowledge/,'docs'],[/approv|permission|control|execut/,'approval'],[/issue|error|timeout|operational|attention/,'issues'],[/trend|over time|changing/,'trend'],[/stuck|abandon|bottleneck|drop|friction/,'stuck'],[/complet|funnel|start/,'completion']];const match=rules.find(([r])=>r.test(s));if(match)openAnswer(match[1],q);else{data.unsupported={q,title:'Choose a question to explore.',text:'This is a guided simulation with predefined answers, rather than a live AI service. Try one of the questions below to explore applicant journeys, operational issues, or completion patterns using the same fictional dataset.',metrics:[['Guided','Demo mode'],['Fictional','Data source'],['No live AI','Response engine']],chart:'Available in this demo',note:'Choose a suggested question below, or ask about abandonment, mobile completion, saved progress, QA checks, API health, or operational issues.',source:'Predefined demo scenarios',follow:[['Where are applicants getting stuck?','stuck'],['Which issues need attention?','issues'],['What does completion look like?','completion']]};openAnswer('unsupported',q)}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-answer]');if(a)openAnswer(a.dataset.answer);const n=e.target.closest('[data-page]');if(n)setPage(n.dataset.page)});$('askform').addEventListener('submit',e=>{e.preventDefault();const q=$('askinput').value.trim();if(q)answerQuestion(q)});$('followform').addEventListener('submit',e=>{e.preventDefault();const q=$('followinput').value.trim();if(q){$('followinput').value='';answerQuestion(q)}});$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};$('skip').onclick=()=>complete(data[currentKey]);$('period').onchange=e=>{currentDays=e.target.value;render()};document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const nodes=[...$('modal').querySelectorAll('button,input')].filter(n=>n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});render();
 
-const triageEvents = [
+const supportChannels = [
+  ['chat', 'Chat'], ['form', 'Form'], ['voice', 'Phone / Voice'], ['sms', 'SMS']
+];
+
+const supportCases = [
   {
-    "eventId": "evt-101",
-    "request": {
-      "method": "GET",
-      "path": "/demo/v1/cases/:id"
-    },
-    "response": {
-      "status": 200,
-      "signals": [
-        "INVITE_OPEN"
-      ]
-    }
+    id:'SUP-101', channel:'chat', time:'09:41', title:'Resume a saved statement',
+    inquiry:'I’m on the health history step. Can I save my answers and finish later?',
+    step:'Health history', identity:'Authenticated session', attempts:'Draft saved',
+    signal:'DRAFT_AVAILABLE', rule:'save', status:'Suggested'
   },
   {
-    "eventId": "evt-102",
-    "request": {
-      "method": "POST",
-      "path": "/demo/v1/cases/submit"
-    },
-    "response": {
-      "status": 422,
-      "signals": [
-        "REFERENCE_MISMATCH",
-        "STEP_INCOMPLETE"
-      ]
-    }
+    id:'SUP-102', channel:'form', time:'09:44', title:'Submission rejected after retry',
+    inquiry:'I keep getting an error on Review, even after trying again.',
+    step:'Review and submit', identity:'Authenticated session', attempts:'Two failed submissions',
+    signal:'SOH-422 · REFERENCE_MISMATCH', rule:'submit', status:'Needs review'
   },
   {
-    "eventId": "evt-103",
-    "request": {
-      "method": "POST",
-      "path": "/demo/v1/cases/submit"
-    },
-    "response": {
-      "status": 409,
-      "signals": [
-        "WINDOW_CLOSED"
-      ]
-    }
+    id:'SUP-103', channel:'voice', time:'09:47', title:'Correct a submitted answer',
+    inquiry:'I noticed a mistake in a statement I already submitted. Can I change it?',
+    step:'Submitted', identity:'Caller unverified', attempts:'No verification recorded',
+    signal:'SUBMITTED_RECORD · IDENTITY_UNVERIFIED', rule:'correct', status:'Needs review'
+  },
+  {
+    id:'SUP-104', channel:'sms', time:'09:49', title:'Expired application link',
+    inquiry:'My link expired. Where do I get a new one?',
+    step:'Invitation', identity:'No authenticated session', attempts:'Link expired',
+    signal:'LINK_EXPIRED', rule:'link', status:'Suggested'
+  },
+  {
+    id:'SUP-105', channel:'chat', time:'09:52', title:'Review step error repeats',
+    inquiry:'The review page shows the same error after I submit a second time.',
+    step:'Review and submit', identity:'Authenticated session', attempts:'Two failed submissions',
+    signal:'SOH-422 · REFERENCE_MISMATCH', rule:'submit', status:'Needs review'
   }
 ];
 
-const triageRules = [
-  {
-    id: 'R01', status: 200, signal: 'INVITE_OPEN',
-    title: 'Invitation remains open',
-    description: 'The case was retrieved successfully. Monitor the open invitation while the case remains active.',
-    priority: 'Low', nextStatus: 'Monitored',
-  },
-  {
-    id: 'R02', status: 422, signal: 'REFERENCE_MISMATCH',
-    title: 'Submission references do not match',
-    description: 'The submission was rejected because a linked record could not be matched. Integrations should inspect the mapping before retrying.',
-    priority: 'High', nextStatus: 'Ready to assign', assignee: 'Integrations',
-  },
-  {
-    id: 'R03', status: 409, signal: 'WINDOW_CLOSED',
-    title: 'Submission window has closed',
-    description: 'The submission conflicts with the current case state because its window has closed. Support should review available next steps.',
-    priority: 'Medium', nextStatus: 'Awaiting review',
-  },
-];
-const fallbackRule = {
-  id: 'Fallback', title: 'Unclassified API outcome',
-  description: 'No configured rule matched. An operator should review the event.',
-  priority: 'Medium', nextStatus: 'Awaiting review',
+const supportPlaybooks = {
+  save:{name:'Resume a saved draft', intent:'Save and resume', priority:'Routine', route:'Self-service',
+    why:'The authenticated session shows a saved draft that is eligible to resume.',
+    next:'Use Save and exit, then reopen your existing draft from the original application link.'},
+  submit:{name:'Repeated submission failure', intent:'Technical issue', priority:'High', route:'Technical Support',
+    why:'The same failure followed two attempts at the same step. A reviewer can check the reference without exposing answers.',
+    next:'Hand off the step, retry count and error reference to Technical Support.'},
+  correct:{name:'Submitted answer correction', intent:'Application correction', priority:'Routine', route:'Verified Support',
+    why:'A submitted statement is involved and the caller’s identity is unverified.',
+    next:'Transfer for identity verification before discussing or changing a submitted answer.'},
+  link:{name:'Expired link recovery', intent:'Access and invitation', priority:'Routine', route:'Secure self-service',
+    why:'The SMS channel has no authenticated session.',
+    next:'Direct the applicant to the secure portal to request a new link.'}
 };
 
-let triageTimers = [];
-function stopTriage() {
-  triageTimers.forEach(clearTimeout);
-  triageTimers = [];
+const supportSamples = supportCases.slice(0,4);
+const supportActivity = [];
+const validatedFixes = new Map();
+const supportRoot = $('ai-support');
+let supportView = 'queue', supportDetail = 'resolution', supportCaseId = '';
+let supportStatus = 'All statuses', supportQuery = '';
+let supportSimulation = 0;
+const channelLabel = key => supportChannels.find(([id]) => id === key)?.[1] ?? '';
+const supportEscape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+function supportBadge(status) {
+  const color = {'Needs review':'amber','Suggested':'blue','Approved':'green','Escalated':'red','High':'red'}[status] || 'neutral';
+  return `<span class="tag ${color}">${supportEscape(status)}</span>`;
 }
 
-function scheduleTriage(action, delay) {
-  triageTimers.push(setTimeout(action, delay));
+function supportVisibleCases() {
+  return supportCases.filter(item =>
+    (supportView !== 'review' || item.status === 'Needs review') &&
+    (!channelLabel(supportView) || item.channel === supportView) &&
+    (supportStatus === 'All statuses' || item.status === supportStatus) &&
+    `${item.id} ${item.title} ${item.inquiry}`.toLowerCase().includes(supportQuery.toLowerCase())
+  );
 }
 
-function decideTriage({response}) {
-  return triageRules.find(rule =>
-    response.status === rule.status && response.signals.includes(rule.signal)
-  ) ?? fallbackRule;
+function supportRows() {
+  const rows = supportVisibleCases();
+  return rows.length ? rows.map(item => `<tr>
+    <td><button type="button" class="linklike support-case-link" data-support-case="${item.id}">${supportEscape(item.title)}</button><div class="cell-sub">${item.id} · ${item.time}</div></td>
+    <td>${channelLabel(item.channel)}</td><td>${supportPlaybooks[item.rule].intent}</td>
+    <td>${supportBadge(supportPlaybooks[item.rule].priority)}</td>
+    <td>${supportBadge(item.status)}</td><td>${supportPlaybooks[item.rule].route}</td>
+  </tr>`).join('') : '<tr><td colspan="6" class="empty">No inquiries match these filters.</td></tr>';
 }
 
-function addTrace(text) {
-  const item = document.createElement('li');
-  item.className = 'triage-arrive';
-  item.textContent = text;
-  $('triage-trace').append(item);
+function supportQueue() {
+  const heading = channelLabel(supportView) || (supportView === 'review' ? 'Review Queue' : 'Inquiry Queue');
+  const selected = supportCases.filter(item => !channelLabel(supportView) || item.channel === supportView);
+  const count = status => selected.filter(item => item.status === status).length;
+  const stats = [['Received',selected.length],['Needs review',count('Needs review')],['Approved',count('Approved')],['Escalated',count('Escalated')]];
+  return `<div class="head"><div><h2>${heading}</h2><p class="subhead">Inspect the intake, triage recommendation and review outcome.</p></div>
+    <button class="btn primary" type="button" data-support-action="simulate">Simulate incoming inquiry</button></div>
+    <div class="statgrid">${stats.map(([label,value]) => `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div></div>`).join('')}</div>
+    <div class="filters">
+      <input class="search" type="search" aria-label="Search support inquiries" placeholder="Search case or inquiry" id="support-search" value="${supportEscape(supportQuery)}">
+      ${supportView === 'review' ? '' : `<select class="filter" id="support-status" aria-label="Filter by status">${['All statuses','Needs review','Suggested','Approved','Escalated'].map(status=>`<option ${status===supportStatus?'selected':''}>${status}</option>`).join('')}</select>`}
+      <span class="count" id="support-count">${supportVisibleCases().length} cases</span>
+    </div>
+    <div class="panel tablebox"><table class="data-table"><thead><tr><th>Inquiry</th><th>Channel</th><th>Intent</th><th>Priority</th><th>Status</th><th>Route</th></tr></thead><tbody id="support-rows">${supportRows()}</tbody></table></div>`;
 }
 
-function renderTriageCard(card, event, index, rule, status) {
-  const assigned = status === 'Assigned';
-  card.dataset.phase = assigned ? 'assigned' : 'active';
-  card.innerHTML = `
-    <div class="triage-id">TRI-0${index + 1} · ${event.eventId}</div>
-    <span class="triage-badge" data-state="${status}">${status}</span>
-    <div class="triage-arrive">
-      <h3>${rule.title}</h3><p class="triage-desc">${rule.description}</p>
-      <p class="triage-meta">${rule.priority} priority · HTTP ${event.response.status}
-        ${assigned ? `<br>Assigned to <strong>${rule.assignee}</strong>` : ''}
-      </p>
+function supportCaseView(item) {
+  const rule = supportPlaybooks[item.rule];
+  const fix = item.reusedFix;
+  const tabs = [['resolution','Resolution'],['context','Context & Evidence'],['activity','Activity']];
+  const tabsHtml = tabs.map(([id,label]) => `<button type="button" class="tab ${supportDetail === id ? 'active' : ''}" data-support-detail="${id}" aria-pressed="${supportDetail===id}">${label}</button>`).join('');
+  const trace = `<div class="detail-title">Decision trace</div><ol class="support-trace"><li>Matched ${supportEscape(item.signal)} to <strong>${rule.name}</strong>.</li><li>${rule.why}</li><li>Assigned ${rule.priority.toLowerCase()} priority and routed to ${rule.route}.</li></ol>`;
+  const review = ['Suggested','Needs review'].includes(item.status) ? `<form id="support-review-form" class="review-action">
+      <label class="form-label" for="support-review-note">Reviewer note</label><textarea class="form-field" id="support-review-note" name="note" rows="2" placeholder="Add a verified resolution or a handoff note"></textarea>
+      <label class="support-check"><input type="checkbox" name="reuse"> Save this verified resolution for matching cases</label>
+      <div class="backrow"><button class="btn primary" type="submit" name="decision" value="Approved">Approve recommendation</button><button class="btn" type="submit" name="decision" value="Escalated">Escalate to a human</button></div>
+      <p class="subhead" id="support-review-error" role="status"></p>
+    </form>` : `<div class="review-action"><div class="detail-title">Review outcome</div>${supportBadge(item.status)} <p>${supportEscape(item.reviewNote || 'Decision recorded in the audit trail.')}</p></div>`;
+  const context = `<div class="detail-title">Incoming ${item.channel === 'voice' ? 'call transcript' : 'inquiry'}</div><p class="support-message">${supportEscape(item.inquiry)}</p>
+    <div class="detail-title">Context available to AI</div><dl class="support-fields"><dt>Form step</dt><dd>${item.step}</dd><dt>Identity</dt><dd>${item.identity}</dd><dt>Previous attempts</dt><dd>${item.attempts}</dd><dt>Matched signal</dt><dd>${item.signal}</dd></dl>
+    ${trace}`;
+  const activity = [{label:'Inquiry received',detail:`${channelLabel(item.channel)} · ${item.time}`},{label:'Triage completed',detail:`${rule.intent} · ${rule.route}`},...supportActivity.filter(entry=>entry.caseId===item.id && entry.label!=='Simulated inquiry triaged')];
+  let detail = context;
+  if (supportDetail === 'resolution') detail = `<div class="detail-title">Recommended next step</div><p class="big-cause">${supportEscape(fix || rule.next)}</p>${fix ? '<p class="notice">A reviewer-validated resolution was reused for this matching case.</p>' : ''}<div class="review-action">${trace}</div>${review}`;
+  if (supportDetail === 'activity') detail = supportTimeline(activity);
+  return `<button type="button" class="breadcrumb" data-support-action="back">← Back to ${channelLabel(supportView) || (supportView === 'review' ? 'Review Queue' : 'Inquiry Queue')}</button>
+    <div class="head"><div><h2 tabindex="-1">${supportEscape(item.title)}</h2><p class="subhead">${item.id} · ${channelLabel(item.channel)} · ${item.time}</p></div>${supportBadge(item.status)}</div>
+    <div class="panel case-tab-panel"><div class="tabs">${tabsHtml}</div></div>
+    <div class="detail-grid support-detail">
+      <section class="panel"><div class="detail-section">${detail}</div></section>
+      <section class="panel"><div class="detail-section"><div class="detail-title">Case metadata</div>
+        <dl class="support-fields"><dt>Intent</dt><dd>${rule.intent}</dd><dt>Priority</dt><dd>${rule.priority}</dd><dt>Route</dt><dd>${rule.route}</dd><dt>Playbook</dt><dd>${rule.name}</dd></dl>
+      </div></section>
     </div>`;
 }
 
-function finishTriage(results) {
-  const assigned = results.filter(rule => rule.assignee);
-  const outcomes = results.map(rule => rule.assignee
-    ? `${rule.title}: assigned to ${rule.assignee}`
-    : `${rule.title}: ${rule.nextStatus.toLowerCase()}`);
-  $('triage-summary').textContent = outcomes.join('. ') + '.';
-  $('triage-brief').hidden = false;
-  $('triage-replay').disabled = false;
-  $('triage-live').textContent = `Triage complete. ${results.length} events reviewed, ${assigned.length} assigned.`;
+function supportTimeline(entries) {
+  return entries.length ? `<div class="timeline">${entries.map(entry=>`<div class="timeline-item"><strong>${supportEscape(entry.label)}</strong><p>${supportEscape(entry.detail)}</p></div>`).join('')}</div>` : '<p class="subhead">Review decisions and reused resolutions will appear here.</p>';
 }
 
-function streamTriageEvent(index, cards, results) {
-  if (index === triageEvents.length) {
-    finishTriage(results);
+function renderSupport() {
+  const content = $('support-content');
+  const item = supportCases.find(entry => entry.id === supportCaseId);
+  if (item) content.innerHTML = supportCaseView(item);
+  else if (supportView === 'playbooks') {
+    content.innerHTML = `<div class="head"><div><h2>Support Playbooks</h2><p class="subhead">Decision rules and reviewer-validated resolutions.</p></div></div><div class="recipes">${Object.entries(supportPlaybooks).map(([key,rule])=>`<article class="panel recipe"><div class="detail-title">${rule.route}</div><h3>${rule.name}</h3><p>${rule.next}</p><div class="recipe-foot">${validatedFixes.has(key) ? 'Validated resolution available' : 'Standard guidance'}</div>${validatedFixes.has(key) ? `<p class="subhead">${supportEscape(validatedFixes.get(key))}</p>` : ''}</article>`).join('')}</div>`;
+  } else if (supportView === 'audit') {
+    content.innerHTML = `<div class="head"><h2>Support Audit Trail</h2></div><section class="panel"><div class="detail-section">${supportTimeline(supportActivity.slice().reverse().map(entry=>({...entry,detail:`${entry.caseId} · ${entry.detail}` })))}</div></section>`;
+  } else content.innerHTML = supportQueue();
+  supportRoot.querySelectorAll('[data-support-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.supportView===supportView)));
+  updateWorkspaceNav('support',supportView);
+}
+
+function selectSupportView(view) {
+  supportView = view;
+  supportCaseId = '';
+  supportQuery = '';
+  supportStatus = 'All statuses';
+  renderSupport();
+}
+
+supportRoot.addEventListener('click', event => {
+  const control = event.target.closest('[data-support-view],[data-support-case],[data-support-detail],[data-support-action]');
+  if (!control) return;
+  const {supportView:view,supportCase:id,supportDetail:detail,supportAction:action} = control.dataset;
+  if (view) { selectSupportView(view); return; }
+  if (id) {
+    supportCaseId = id;
+    supportDetail = 'resolution';
+  }
+  if (detail) supportDetail = detail;
+  if (action === 'back') supportCaseId = '';
+  if (action === 'simulate') {
+    const samplePool = supportSamples.filter(item => supportView === 'review' ? item.status === 'Needs review' : !channelLabel(supportView) || item.channel === supportView);
+    const sample = samplePool[supportSimulation++ % samplePool.length];
+    const newCase = {...sample,id:'SUP-'+(105+supportSimulation),time:'Just now',reviewNote:''};
+    newCase.status = ['submit','correct'].includes(newCase.rule) ? 'Needs review' : 'Suggested';
+    newCase.reusedFix = validatedFixes.get(newCase.rule);
+    supportCases.unshift(newCase);
+    supportActivity.push({caseId:newCase.id,label:'Simulated inquiry triaged',detail:supportPlaybooks[newCase.rule].route});
+    if (newCase.reusedFix) supportActivity.push({caseId:newCase.id,label:'Validated resolution reused',detail:newCase.reusedFix});
+    supportCaseId = newCase.id;
+    supportDetail = 'resolution';
+  }
+  renderSupport();
+  if (detail) $('support-content').querySelector('[data-support-detail="'+detail+'"]').focus({preventScroll:true});
+  else $('support-content').querySelector('.head h2')?.focus({preventScroll:true});
+});
+
+function refreshSupportQueue() {
+  $('support-rows').innerHTML = supportRows();
+  $('support-count').textContent = supportVisibleCases().length+' cases';
+}
+
+supportRoot.addEventListener('input', event => {
+  if (event.target.id === 'support-search') { supportQuery = event.target.value; refreshSupportQueue(); }
+});
+supportRoot.addEventListener('change', event => {
+  if (event.target.id === 'support-status') { supportStatus = event.target.value; refreshSupportQueue(); }
+});
+
+supportRoot.addEventListener('submit', event => {
+  if (event.target.id !== 'support-review-form') return;
+  event.preventDefault();
+  const form = event.target;
+  const item = supportCases.find(entry => entry.id === supportCaseId);
+  const decision = event.submitter?.value;
+  if (!item || !['Approved','Escalated'].includes(decision)) return;
+  const note = form.elements.note.value.trim();
+  if (decision === 'Approved' && form.elements.reuse.checked && !note) {
+    $('support-review-error').textContent = 'Add a verified resolution before saving it for reuse.';
+    form.elements.note.focus();
     return;
   }
-
-  const event = triageEvents[index];
-  const incoming = $('triage-incoming');
-  const serialized = JSON.stringify(event, null, 2);
-  $('triage-event-label').textContent = `EVENT ${index + 1} OF ${triageEvents.length}`;
-  $('triage-live').textContent = `Receiving ${event.eventId}…`;
-  $('triage-trace').replaceChildren();
-  addTrace('Receiving JSON. Classification starts once the event is complete.');
-  incoming.textContent = '';
-
-  const lines = serialized.split('\n');
-  function showLine(lineIndex) {
-    incoming.textContent += (lineIndex ? '\n' : '') + lines[lineIndex];
-    if (lineIndex + 1 < lines.length) {
-      scheduleTriage(() => showLine(lineIndex + 1), 80);
-      return;
-    }
-
-    const parsed = JSON.parse(incoming.textContent);
-    const rule = decideTriage(parsed);
-    results.push(rule);
-    scheduleTriage(() => {
-      $('triage-trace').replaceChildren();
-      addTrace(`Read HTTP ${parsed.response.status} and signals: ${parsed.response.signals.join(', ')}.`);
-      $('triage-live').textContent = `Evaluating ${parsed.eventId}…`;
-    }, 300);
-    scheduleTriage(() => addTrace(rule.signal
-      ? `${rule.id} matched: HTTP ${rule.status} and ${rule.signal}.`
-      : 'No rule matched. Send the event for manual review.'), 850);
-    scheduleTriage(() => {
-      addTrace(`Create ticket: ${rule.priority} priority, ${rule.nextStatus.toLowerCase()}.`);
-      renderTriageCard(cards[index], parsed, index, rule, rule.nextStatus);
-    }, 1450);
-    if (rule.assignee) {
-      scheduleTriage(() => {
-        addTrace(`Routing rule: assign the ticket to ${rule.assignee}.`);
-        renderTriageCard(cards[index], parsed, index, rule, 'Assigned');
-        $('triage-live').textContent = `Ticket assigned to ${rule.assignee}.`;
-      }, 2150);
-    }
-    scheduleTriage(() => streamTriageEvent(index + 1, cards, results), rule.assignee ? 3300 : 2600);
+  item.status = decision;
+  item.reviewNote = note;
+  supportActivity.push({caseId:item.id,label:decision,detail:note || supportPlaybooks[item.rule].route});
+  if (decision === 'Approved' && form.elements.reuse.checked) {
+    validatedFixes.set(item.rule,note);
+    supportActivity.push({caseId:item.id,label:'Resolution validated for reuse',detail:note});
   }
+  renderSupport();
+});
 
-  showLine(0);
+renderSupport();
+</script>
+<script>
+(() => {
+
+const original={"dataset_metadata": {"name": "Synthetic Group Benefits Enrollment API Responses", "version": "0.1.0", "synthetic": true, "purpose": "Prototype automatic API error triage, root-cause analysis, suggested remediation and human-in-the-loop approval", "fictional_api": true, "note": "All organizations, people, identifiers, URLs, events, and policy rules are fictional. This is not a reproduction of any production API or actual customer data.", "record_count": 5, "successful_records": 3, "error_records": 2}, "entries": [{"case_id": "CASE-001", "scenario": "Individual enrollment submitted successfully", "request": {"timestamp": "2026-11-02T14:20:01Z", "method": "POST", "path": "/v1/enrollments/submit", "headers": {"x-correlation-id": "corr-synth-0001", "x-partner-id": "partner-aurora", "idempotency-key": "idem-synth-0001", "content-type": "application/json"}, "body": {"application_id": "APP-SYN-1001", "employer_group_id": "GRP-SYN-010", "enrollment_period": {"start_date": "2026-10-15", "end_date": "2026-11-15"}, "primary_applicant_id": "APL-SYN-1001", "members": [{"applicant_id": "APL-SYN-1001", "role": "EMPLOYEE", "first_name": "Alex", "last_name": "Rivera", "date_of_birth": "1988-04-12", "relationship_to_primary": "SELF", "email": "alex.rivera@example.com", "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}, "journey": {"status": "COMPLETED", "completed_at": "2026-11-02T14:10:00Z"}}], "coverage_elections": [{"coverage_type": "DENTAL", "plan_id": "PLAN-SYN-DEN-01", "covered_applicant_ids": ["APL-SYN-1001"], "effective_date": "2027-01-01"}], "attestations": {"employee_signature": true, "signed_at": "2026-11-02T14:15:00Z"}}}, "response": {"timestamp": "2026-11-02T14:20:02Z", "http_status": 201, "status": "SUCCESS", "correlation_id": "corr-synth-0001", "data": {"application_id": "APP-SYN-1001", "enrollment_id": "ENR-SYN-9001", "application_status": "SUBMITTED", "members_processed": 1, "coverage_elections_accepted": 1}, "errors": [], "warnings": []}}, {"case_id": "CASE-002", "scenario": "Family enrollment submitted successfully after all invitations completed", "request": {"timestamp": "2026-11-03T16:00:00Z", "method": "POST", "path": "/v1/enrollments/submit", "headers": {"x-correlation-id": "corr-synth-0002", "x-partner-id": "partner-bluepeak", "idempotency-key": "idem-synth-0002", "content-type": "application/json"}, "body": {"application_id": "APP-SYN-1002", "employer_group_id": "GRP-SYN-020", "enrollment_period": {"start_date": "2026-10-15", "end_date": "2026-11-15"}, "primary_applicant_id": "APL-SYN-2001", "members": [{"applicant_id": "APL-SYN-2001", "role": "EMPLOYEE", "first_name": "Jordan", "last_name": "Lee", "relationship_to_primary": "SELF", "date_of_birth": "1986-07-20", "journey": {"status": "COMPLETED", "completed_at": "2026-11-01T13:30:00Z"}, "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}}, {"applicant_id": "APL-SYN-2002", "role": "DEPENDENT", "first_name": "Taylor", "last_name": "Lee", "relationship_to_primary": "SPOUSE", "date_of_birth": "1987-09-03", "invitation": {"invitation_id": "INV-SYN-2002", "status": "ACCEPTED"}, "journey": {"status": "COMPLETED", "completed_at": "2026-11-02T10:30:00Z"}, "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}}, {"applicant_id": "APL-SYN-2003", "role": "DEPENDENT", "first_name": "Casey", "last_name": "Lee", "relationship_to_primary": "CHILD", "date_of_birth": "2017-06-14", "invitation": {"invitation_id": "INV-SYN-2003", "status": "ACCEPTED_BY_GUARDIAN"}, "journey": {"status": "COMPLETED", "completed_by_applicant_id": "APL-SYN-2001", "completed_at": "2026-11-02T11:00:00Z"}, "verification": {"identity_status": "GUARDIAN_VERIFIED", "consent_status": "ACCEPTED_BY_GUARDIAN"}}], "coverage_elections": [{"coverage_type": "MEDICAL", "plan_id": "PLAN-SYN-MED-02", "covered_applicant_ids": ["APL-SYN-2001", "APL-SYN-2002", "APL-SYN-2003"], "effective_date": "2027-01-01"}, {"coverage_type": "DENTAL", "plan_id": "PLAN-SYN-DEN-01", "covered_applicant_ids": ["APL-SYN-2001", "APL-SYN-2002"], "effective_date": "2027-01-01"}], "attestations": {"employee_signature": true, "signed_at": "2026-11-03T15:58:00Z"}}}, "response": {"timestamp": "2026-11-03T16:00:01Z", "http_status": 201, "status": "SUCCESS", "correlation_id": "corr-synth-0002", "data": {"application_id": "APP-SYN-1002", "enrollment_id": "ENR-SYN-9002", "application_status": "SUBMITTED", "members_processed": 3, "coverage_elections_accepted": 2}, "errors": [], "warnings": []}}, {"case_id": "CASE-003", "scenario": "Valid application retrieved, with a non-blocking pending invitation", "request": {"timestamp": "2026-11-04T10:05:00Z", "method": "GET", "path": "/v1/enrollments/APP-SYN-1003", "headers": {"x-correlation-id": "corr-synth-0003", "x-partner-id": "partner-aurora"}, "query": {"include": "members,journeys,invitations,coverage_elections"}}, "response": {"timestamp": "2026-11-04T10:05:00Z", "http_status": 200, "status": "SUCCESS", "correlation_id": "corr-synth-0003", "data": {"application_id": "APP-SYN-1003", "employer_group_id": "GRP-SYN-010", "application_status": "IN_PROGRESS", "expires_at": "2026-11-15T23:59:59Z", "primary_applicant_id": "APL-SYN-3001", "members": [{"applicant_id": "APL-SYN-3001", "role": "EMPLOYEE", "first_name": "Morgan", "last_name": "Patel", "relationship_to_primary": "SELF", "journey": {"status": "COMPLETED"}}, {"applicant_id": "APL-SYN-3002", "role": "DEPENDENT", "first_name": "Riley", "last_name": "Patel", "relationship_to_primary": "SPOUSE", "invitation": {"invitation_id": "INV-SYN-3002", "status": "PENDING", "sent_at": "2026-11-03T12:00:00Z"}, "journey": {"status": "NOT_STARTED"}}], "coverage_elections": [{"coverage_type": "MEDICAL", "plan_id": "PLAN-SYN-MED-01", "covered_applicant_ids": ["APL-SYN-3001", "APL-SYN-3002"], "effective_date": "2027-01-01"}]}, "errors": [], "warnings": [{"code": "PENDING_DEPENDENT_JOURNEY", "severity": "INFO", "message": "One invited dependent has not completed their journey. This does not block retrieval."}]}}, {"case_id": "CASE-004", "scenario": "Submission rejected: mismatched dependent identifier and incomplete spouse journey", "request": {"timestamp": "2026-11-04T15:45:00Z", "method": "POST", "path": "/v1/enrollments/submit", "headers": {"x-correlation-id": "corr-synth-0004", "x-partner-id": "partner-bluepeak", "idempotency-key": "idem-synth-0004", "content-type": "application/json"}, "body": {"application_id": "APP-SYN-1004", "employer_group_id": "GRP-SYN-020", "enrollment_period": {"start_date": "2026-10-15", "end_date": "2026-11-15"}, "primary_applicant_id": "APL-SYN-4001", "members": [{"applicant_id": "APL-SYN-4001", "role": "EMPLOYEE", "first_name": "Avery", "last_name": "Kim", "relationship_to_primary": "SELF", "journey": {"status": "COMPLETED"}, "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}}, {"applicant_id": "APL-SYN-4002", "role": "DEPENDENT", "first_name": "Sam", "last_name": "Kim", "relationship_to_primary": "SPOUSE", "invitation": {"invitation_id": "INV-SYN-4002", "status": "ACCEPTED"}, "journey": {"status": "IN_PROGRESS", "last_step": "MEDICAL_QUESTIONNAIRE"}, "verification": {"identity_status": "VERIFIED", "consent_status": "PENDING"}}, {"applicant_id": "APL-SYN-4003", "role": "DEPENDENT", "first_name": "Quinn", "last_name": "Kim", "relationship_to_primary": "CHILD", "journey": {"status": "COMPLETED", "completed_by_applicant_id": "APL-SYN-4001"}, "verification": {"identity_status": "GUARDIAN_VERIFIED", "consent_status": "ACCEPTED_BY_GUARDIAN"}}], "coverage_elections": [{"coverage_type": "MEDICAL", "plan_id": "PLAN-SYN-MED-02", "covered_applicant_ids": ["APL-SYN-4001", "APL-SYN-4002", "APL-SYN-4099"], "effective_date": "2027-01-01"}], "attestations": {"employee_signature": true, "signed_at": "2026-11-04T15:40:00Z"}}}, "response": {"timestamp": "2026-11-04T15:45:01Z", "http_status": 422, "status": "ERROR", "correlation_id": "corr-synth-0004", "data": null, "errors": [{"code": "INVALID_COVERED_APPLICANT_REFERENCE", "severity": "ERROR", "field": "coverage_elections[0].covered_applicant_ids[2]", "rejected_value": "APL-SYN-4099", "message": "Covered applicant is not registered in this application.", "retryable": false}, {"code": "DEPENDENT_JOURNEY_INCOMPLETE", "severity": "ERROR", "field": "members[1].journey.status", "rejected_value": "IN_PROGRESS", "message": "Spouse journey and consent must be completed before submission.", "retryable": false}], "warnings": [], "trace": {"service": "enrollment-validation", "stage": "PRE_SUBMISSION_VALIDATION", "validation_rules": ["COVERAGE_MEMBER_REFERENCE_EXISTS", "REQUIRED_ADULT_JOURNEYS_COMPLETED"]}}}, {"case_id": "CASE-005", "scenario": "Submission rejected: enrollment application has expired", "request": {"timestamp": "2026-11-05T12:10:00Z", "method": "POST", "path": "/v1/enrollments/submit", "headers": {"x-correlation-id": "corr-synth-0005", "x-partner-id": "partner-aurora", "idempotency-key": "idem-synth-0005", "content-type": "application/json"}, "body": {"application_id": "APP-SYN-1005", "employer_group_id": "GRP-SYN-030", "enrollment_period": {"start_date": "2026-10-01", "end_date": "2026-10-31"}, "application_expires_at": "2026-10-31T23:59:59Z", "primary_applicant_id": "APL-SYN-5001", "members": [{"applicant_id": "APL-SYN-5001", "role": "EMPLOYEE", "first_name": "Drew", "last_name": "Bennett", "relationship_to_primary": "SELF", "journey": {"status": "COMPLETED", "completed_at": "2026-10-29T09:00:00Z"}, "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}}, {"applicant_id": "APL-SYN-5002", "role": "DEPENDENT", "first_name": "Robin", "last_name": "Bennett", "relationship_to_primary": "SPOUSE", "invitation": {"invitation_id": "INV-SYN-5002", "status": "ACCEPTED"}, "journey": {"status": "COMPLETED", "completed_at": "2026-10-30T10:00:00Z"}, "verification": {"identity_status": "VERIFIED", "consent_status": "ACCEPTED"}}], "coverage_elections": [{"coverage_type": "MEDICAL", "plan_id": "PLAN-SYN-MED-03", "covered_applicant_ids": ["APL-SYN-5001", "APL-SYN-5002"], "effective_date": "2027-01-01"}], "attestations": {"employee_signature": true, "signed_at": "2026-10-30T10:10:00Z"}}}, "response": {"timestamp": "2026-11-05T12:10:01Z", "http_status": 409, "status": "ERROR", "correlation_id": "corr-synth-0005", "data": null, "errors": [{"code": "APPLICATION_EXPIRED", "severity": "ERROR", "field": "application_id", "rejected_value": "APP-SYN-1005", "message": "Application is expired and cannot be submitted outside its enrollment window.", "retryable": false, "context": {"expired_at": "2026-10-31T23:59:59Z", "submission_attempt_at": "2026-11-05T12:10:00Z"}}], "warnings": [], "trace": {"service": "enrollment-lifecycle", "stage": "APPLICATION_STATE_CHECK", "current_application_status": "EXPIRED", "validation_rules": ["APPLICATION_ACTIVE_ON_SUBMISSION"]}}}]},cases=[{"id": "INC-2408", "event": "CASE-004", "title": "Dependent reference mismatch", "subtitle": "Family enrollment · POST /v1/enrollments/submit", "partner": "Aurora Benefits", "code": "422", "severity": "High", "category": "Known issue", "status": "Approval needed", "time": "10:42", "date": "Nov 7", "cause": "A coverage election references a dependent that is not registered in this application. The spouse journey is also incomplete.", "confidence": 98, "recipe": "REC-014", "action": "Validate member references and request the spouse to finish the enrollment journey.", "decision": "Awaiting approval", "explanation": "The request references APL-SYN-4099, but that identifier is absent from the application members. The spouse journey remains IN_PROGRESS. Both conditions block submission.", "evidence": ["Unknown dependent ID: APL-SYN-4099", "Spouse journey status: IN_PROGRESS", "Response: 422 Unprocessable Entity"], "steps": ["Validated eligible member IDs", "Flagged unresolved dependent reference", "Initiated partner correction workflow", "Requested completion of spouse journey", "Logged outcome and follow-up requirement"], "safe": true}, {"id": "INC-2407", "event": "CASE-005", "title": "Enrollment window expired", "subtitle": "Expired application · POST /v1/enrollments/submit", "partner": "Northstar HR", "code": "409", "severity": "Medium", "category": "Known issue", "status": "Remediated", "time": "10:31", "date": "Nov 7", "cause": "The application expired before the partner submitted the enrollment request.", "confidence": 99, "recipe": "REC-007", "action": "Notify the partner and initiate the approved enrollment renewal procedure.", "decision": "Recipe executed", "explanation": "The application expiry timestamp predates the submission request. Repeating the same request will not resolve the error.", "evidence": ["Application: APP-SYN-1005", "Error: APPLICATION_EXPIRED", "Response: 409 Conflict"], "steps": ["Confirmed application expiry", "Matched REC-007 v2.1", "Prepared partner-facing renewal notification", "Simulated notification delivery", "Recorded escalation-free resolution"], "safe": true}, {"id": "INC-2406", "event": "SIM-006", "title": "Coverage data missing after update", "subtitle": "Application sync · PATCH /v1/enrollments/coverage", "partner": "Aurora Benefits", "code": "200", "severity": "Critical", "category": "Suspected bug", "status": "Review needed", "time": "10:12", "date": "Nov 7", "cause": "The API acknowledged a coverage update, but the subsequent application snapshot no longer contains the dependent coverage selection.", "confidence": 91, "recipe": null, "action": "Escalate to engineering with request/response comparison and impact assessment.", "decision": "Escalated to engineering", "explanation": "The write returned 200 OK, yet the read-after-write snapshot omitted a previously confirmed coverage selection. The mismatch is inconsistent with the documented operation contract; data loss is possible, not confirmed.", "evidence": ["PATCH response: 200 OK", "Before: 3 coverage elections", "After: 2 coverage elections", "Correlation: corr-synth-0006"], "steps": ["Correlated write and read events", "Compared before/after snapshots", "Detected unexpected missing coverage", "Created engineering review report", "Preserved synthetic evidence bundle"], "safe": false}, {"id": "INC-2405", "event": "SIM-007", "title": "Partner retries produced duplicate enrollment", "subtitle": "Idempotency check · POST /v1/enrollments/submit", "partner": "Beacon Connect", "code": "201", "severity": "High", "category": "Suspected bug", "status": "Review needed", "time": "09:58", "date": "Nov 7", "cause": "Two enrollment records appear to have been created from requests sharing the same idempotency key.", "confidence": 87, "recipe": null, "action": "Escalate to engineering; do not modify or merge enrollment records automatically.", "decision": "Escalated to engineering", "explanation": "Two successful submissions share the same idempotency key and have distinct enrollment IDs. This may indicate an idempotency enforcement defect.", "evidence": ["Idempotency key: idem-synth-0007", "Response A: ENR-SYN-9007", "Response B: ENR-SYN-9008", "Both responses: 201 Created"], "steps": ["Grouped requests by idempotency key", "Compared enrollment identifiers", "Detected inconsistent duplicate creation", "Created engineering review report", "Held destructive remediation"], "safe": false}],recipes=[{"id": "REC-014", "version": "1.3", "name": "Invalid dependent reference", "trigger": "INVALID_COVERED_APPLICANT_REFERENCE", "risk": "Low", "description": "Resolve enrollment validation failures caused by unmatched covered applicants or incomplete dependent journeys.", "conditions": ["Requested member ID is absent from application members", "No coverage changes are performed without partner confirmation", "Application remains eligible for correction"], "steps": ["Match all requested covered IDs against registered members.", "Identify invalid member references and pending journeys.", "Send a correction request to the originating partner.", "Ask the invited member to complete outstanding steps.", "Revalidate before partner resubmits."], "verify": "All referenced IDs exist; required journeys show COMPLETED.", "owner": "Enrollment Operations"}, {"id": "REC-007", "version": "2.1", "name": "Expired enrollment application", "trigger": "APPLICATION_EXPIRED", "risk": "Low", "description": "Guide a partner through an expired enrollment request without bypassing enrollment restrictions.", "conditions": ["Expiry timestamp verified", "Partner is eligible for approved renewal workflow", "No override of enrollment period"], "steps": ["Validate the recorded application expiry.", "Confirm the failure is not transient.", "Notify the originating partner of the expired application.", "Initiate the approved renewal process, if eligible.", "Record the response and closure status."], "verify": "Partner notified; new application created only by authorized workflow.", "owner": "Enrollment Operations"}, {"id": "REC-021", "version": "1.0", "name": "Repeated partner request", "trigger": "TRANSIENT_PARTNER_TIMEOUT", "risk": "Medium", "description": "Triage retries while preserving idempotency guarantees.", "conditions": ["Timeout is classified as transient", "Original request outcome is confirmed before retry", "Idempotency key is stable"], "steps": ["Find original request using correlation and idempotency keys.", "Verify whether it already produced an enrollment.", "Only retry when no successful outcome exists.", "Check resulting enrollment ID."], "verify": "Exactly one enrollment created for the idempotency key.", "owner": "Integrations Engineering"}];
+
+// Additional synthetic cases for a fuller exploratory dataset; no external API connections.
+const baseCases=cases.slice();
+const caseVariants=[
+  {suffix:1,day:'Nov 5',times:['16:14','15:46','15:12','14:39'],partners:['Cedar HR','Summit Benefits','Cedar HR','Harbor Connect']},
+  {suffix:2,day:'Nov 3',times:['11:25','11:02','10:37','09:51'],partners:['Evergreen Benefits','Atlas Partners','Evergreen Benefits','Atlas Partners']}
+];
+for(const group of caseVariants){
+ baseCases.forEach((base,index)=>{
+   const newId='INC-'+(2410+group.suffix*10+index);
+   const next={...base,id:newId,event:'SIM-'+(20+group.suffix*10+index),partner:group.partners[index],date:group.day,time:group.times[index],
+     evidence:base.evidence.map(e=>e.replace(/corr-synth-0006/g,'corr-synth-'+(3000+group.suffix*10+index)).replace(/idem-synth-0007/g,'idem-synth-'+(3000+group.suffix*10+index))),
+     steps:[...base.steps]};
+   cases.push(next);
+ });
 }
 
-function startTriage() {
-  stopTriage();
-  $('triage-brief').hidden = true;
-  $('triage-replay').disabled = true;
-  $('triage-grid').innerHTML = triageEvents.map((_, index) =>
-    `<article class="triage-card" data-phase="waiting">
-       <div class="triage-id">TICKET ${index + 1}</div><span class="triage-badge">Waiting for event</span>
-     </article>`
+const root = document.getElementById('api-operations');
+const $ = selector => root.querySelector(selector);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const navItems = [
+  ['overview','Overview'],
+  ['operations','Incidents'],
+  ['reviews','Review Queue'],
+  ['recipes','Recipes'],
+  ['audit','Audit Trail'],
+  ['settings','Autonomy Settings']
+];
+let page='overview',activeCase='INC-2408',activeRecipe='REC-014',detailTab='resolution',operationFilter='All',searchQuery='',autonomy='Autonomous',reviewDecision='ticket',reviewRecords={};
+const today=new Date(2026,10,9),isoLocal=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+let selectedMonth=isoLocal(today).slice(0,7);
+let rangeStart=selectedMonth+'-01',rangeEnd=isoLocal(today);
+const pendingReviews=()=>cases.filter(c=>c.category==='Suspected bug'&&!reviewRecords[c.id]);
+const reviewState=c=>reviewRecords[c.id]?.action==='dismiss'?'Dismissed':reviewRecords[c.id]?.action==='ticket'?'Ticket logged':c.status;
+const caseDate=c=>{const match=(c.date||'').match(/^(?:Nov)\s+(\d+)/);return match?'2026-11-'+match[1].padStart(2,'0'):'2026-11-07'};
+const inDateRange=c=>caseDate(c)>=rangeStart&&caseDate(c)<=rangeEnd;
+const periodLabel=()=>{const [year,month]=selectedMonth.split('-').map(Number);const label=new Date(year,month-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});return label+(selectedMonth===isoLocal(today).slice(0,7)?' · Month to date':'')};
+function changeMonth(value){if(!/^\d{4}-\d{2}$/.test(value))return; selectedMonth=value;rangeStart=value+'-01';const [year,month]=value.split('-').map(Number);rangeEnd=value===isoLocal(today).slice(0,7)?isoLocal(today):isoLocal(new Date(year,month,0));render()}
+function submitReview(event,id){event.preventDefault();const form=event.target,action=form.elements['reviewAction'].value,ref=form.elements['ticketReference'].value.trim(),reason=form.elements['dismissReason'].value.trim();if(action==='ticket'&&!ref){form.elements['ticketReference'].focus();return;}if(action==='dismiss'&&!reason){form.elements['dismissReason'].focus();return;}reviewRecords[id]={action,reference:ref,reason,recordedAt:new Date().toLocaleString(),actor:'Reviewer'};render()}
+function reviewFormToggle(v){reviewDecision=v;const form=$('#review-form');if(!form)return;form.querySelector('[data-ticket]').hidden=v!=='ticket';form.querySelector('[data-dismiss]').hidden=v!=='dismiss';}
+
+const byId=id=>cases.find(c=>c.id===id);const recById=id=>recipes.find(r=>r.id===id);const tag=(t,k)=>`<span class="tag ${k}"><span class="dot"></span>${escapeHtml(t)}</span>`;
+const severity=s=>tag(s,s==='Critical'?'red':s==='High'?'amber':'neutral');const statusTag=s=>tag(s,s==='Remediated'?'green':s==='Approval needed'?'blue':'amber');
+function navigate(p,id){page=p;if(p==='case'&&id){activeCase=id;detailTab='resolution'}if(p==='recipe'&&id)activeRecipe=id;render();window.scrollTo(0,0)}
+function header(eyebrow,title,subtitle,action=''){return `<div class="head"><div><h2>${title}</h2></div>${action}</div>`}
+function renderNav() {
+  const selected = page === 'case' ? 'operations' : ['recipe', 'newRecipe'].includes(page) ? 'recipes' : page;
+  const pending = pendingReviews().length;
+  const nav = $('#api-navigation');
+  const focused = nav.contains(document.activeElement);
+  updateWorkspaceNav('apiOps', selected);
+  nav.innerHTML = navItems.map(([id, label]) =>
+    `<button type="button" data-api-nav="${id}" aria-pressed="${selected === id}">${label}${id === 'reviews' && pending ? `<span class="api-nav-count">(${pending})</span>` : ''}</button>`
   ).join('');
-  streamTriageEvent(0, [...$('triage-grid').children], []);
+  if (focused) nav.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 }
-$('triage-json').textContent = JSON.stringify(triageEvents, null, 2);
-$('triage-replay').addEventListener('click', startTriage);
+const eventRows=(items=cases)=>items.map(c=>`<tr data-api-nav="case" data-api-id="${c.id}"><td><div class="cell-title">${c.title}</div><div class="cell-sub">${c.id} · ${c.subtitle.split(' · ')[0]}</div></td><td>${c.partner}</td><td>${severity(c.severity)}</td><td>${statusTag(reviewState(c))}</td><td><span style="color:var(--muted)">${c.time}</span></td><td style="text-align:right;color:var(--muted)">→</td></tr>`).join('');
+function overview(){const days=Math.max(0,Math.round((new Date(rangeEnd+'T12:00:00')-new Date(rangeStart+'T12:00:00'))/86400000)+1);const share=Math.min(1,days/Math.max(1,today.getDate()));const total=Math.round(248620*share),errors=Math.round(3232*share),successful=total-errors;return header('System overview','API Operations Overview','',`<div class="date-range"><label class="month-control" title="Choose reporting month"><span class="calendar-icon" aria-hidden="true">▦</span><span class="month-name">${periodLabel()}</span><input aria-label="Choose reporting month" type="month" value="${selectedMonth}" data-api-input="month"></label></div>`)+`<div class="statgrid"><button class="stat stat-link review-stat" data-api-nav="reviews" aria-label="View cases needing review"><div class="stat-label">Cases needing review</div><div class="stat-value alert">${pendingReviews().filter(inDateRange).length}</div><div class="stat-foot">Open review queue <span aria-hidden="true">→</span></div></button><div class="stat"><div class="stat-label">API requests</div><div class="stat-value">${total.toLocaleString()}</div><div class="stat-foot">Across 8 partner integrations</div></div><div class="stat"><div class="stat-label">Success rate</div><div class="stat-value">${total?(100*successful/total).toFixed(1):"—"}%</div><div class="stat-foot">${successful.toLocaleString()} successful</div></div><div class="stat"><div class="stat-label">Errors detected</div><div class="stat-value">${errors.toLocaleString()}</div><div class="stat-foot">1.3% of API requests</div></div></div><div class="split"><section class="panel"><div class="panel-head"><h2>Request activity</h2></div><div class="panel-body"><div class="chart">${[69,75,68,84,80,95,77,88,74,90,82,72].map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${v}%"></div><div class="bar err" style="height:${[9,6,5,8,7,11,10,6,9,14,9,7][i]}%"></div></div>`).join('')}</div><div class="axis"><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span></div><div class="legend"><span><i></i>Successful</span><span><i class="err"></i>Failed</span></div></div></section><section class="panel"><div class="panel-head"><h2>Agent activity</h2></div><div class="panel-body"><div class="health-row"><div><strong>Diagnosed automatically</strong><span class="muted">Known failures</span></div><div class="value">${Math.round(2814*share).toLocaleString()}</div></div><div class="health-row"><div><strong>Remediated autonomously</strong><span class="muted">Approved recipes</span></div><div class="value">${Math.round(2642*share).toLocaleString()}</div></div><div class="health-row"><div><strong>Escalated to humans</strong><span class="muted">Investigations requiring review</span></div><div class="value">${pendingReviews().filter(inDateRange).length}</div></div></div></section></div>${livePanel()}<section class="section"><div class="section-heading"><h2>Recent cases</h2><button class="btn small" data-api-nav="operations">View all →</button></div><div class="panel tablebox"><table class="data-table"><thead><tr><th>Case</th><th>Partner</th><th>Severity</th><th>Status</th><th>Time</th><th></th></tr></thead><tbody>${eventRows(cases.filter(inDateRange))}</tbody></table></div></section>`}
+function visibleIncidents() {
+  return cases.filter(c=>(operationFilter==='All'||(operationFilter==='Known issues'?c.category==='Known issue':c.category==='Suspected bug'))&&[c.title,c.id,c.partner,c.subtitle].join(' ').toLowerCase().includes(searchQuery.toLowerCase()));
+}
+function updateOperations() {
+  const visible = visibleIncidents();
+  const filters = $('.filters');
+  for (const button of filters.children) {
+    if (button.tagName !== 'BUTTON') continue;
+    const selected = button.dataset.apiFilter === operationFilter;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  filters.lastElementChild.textContent = visible.length + ' cases';
+  $('#opResults').innerHTML = operationTable(visible);
+}
+function operations(){const visible=visibleIncidents();return header('Event explorer','Incidents','Correlated cases from simulated API traffic')+`<div class="filters"><input class="search" placeholder="Search cases, partners, endpoints" value="${escapeHtml(searchQuery)}" data-api-input="search" id="q"/>${['All','Known issues','Suspected bugs'].map(f=>`<button class="filter ${operationFilter===f?'active':''}" data-api-filter="${f}" aria-pressed="${operationFilter===f}">${f}</button>`).join('')}<span class="count">${visible.length} cases</span></div><div id="opResults">${operationTable(visible)}</div>`}
+function operationTable(v){return `<div class="panel tablebox"><table class="data-table"><thead><tr><th>Case</th><th>Partner</th><th>Severity</th><th>Status</th><th>Time</th><th></th></tr></thead><tbody>${v.length?v.map(c=>`<tr data-api-nav="case" data-api-id="${c.id}"><td><div class="cell-title">${c.title}</div><div class="cell-sub">${c.id} · HTTP ${c.code}</div></td><td>${c.partner}</td><td>${severity(c.severity)}</td><td>${statusTag(reviewState(c))}</td><td>${c.time}</td><td>→</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No matching cases</td></tr>`}</tbody></table></div>`}
+function reviewPanel(c){
+ const record=reviewRecords[c.id];
+ if(record)return `<div class="review-action"><div class="detail-title">Review outcome</div><div class="review-complete">${tag(reviewState(c),record.action==='dismiss'?'neutral':'green')}<strong>${record.action==='ticket'?escapeHtml(record.reference):'Finding closed'}</strong></div>${record.reason?`<p>${escapeHtml(record.reason)}</p>`:''}<div class="recorded-at">Recorded by ${escapeHtml(record.actor)} · ${escapeHtml(record.recordedAt)}</div></div>`;
+ return `<div class="review-action"><div class="detail-title">Record review outcome</div><form id="review-form" data-api-form="review" data-api-id="${c.id}"><div class="decision-options"><label><input type="radio" name="reviewAction" value="ticket" ${reviewDecision==='ticket'?'checked':''} data-api-input="review"> Confirm ticket logged</label><label><input type="radio" name="reviewAction" value="dismiss" ${reviewDecision==='dismiss'?'checked':''} data-api-input="review"> Dismiss finding</label></div><div data-ticket ${reviewDecision==='ticket'?'':'hidden'}><label class="form-label" for="ticketReference">Ticket reference</label><input id="ticketReference" class="form-field" name="ticketReference" placeholder="e.g. ENG-1042" autocomplete="off"></div><div data-dismiss ${reviewDecision==='dismiss'?'':'hidden'}><label class="form-label" for="dismissReason">Dismissal reason</label><textarea id="dismissReason" class="form-field" name="dismissReason" rows="2" placeholder="Why is this not an actionable finding?"></textarea></div><button class="btn primary" type="submit">Save review</button></form></div>`;
+}
+function resolutionView(c,r){
+ const anomaly=c.category==='Suspected bug';
+ const awaiting=c.status==='Approval needed';
+ const completed=c.status==='Remediated';
+ const heading=anomaly?'Engineering review required':awaiting?'Awaiting human approval':'Remediation completed';
+ const badge=anomaly?tag('Human review','amber'):awaiting?tag('Approval pending','blue'):tag('Automatically remediated','green');
+ const primary=anomaly?'Escalation report':awaiting?'Proposed remediation':'Executed remediation';
+ const activity=anomaly?[
+   ['Completed','Detected anomalous API behavior'],
+   ['Completed','Collected and correlated request / response evidence'],
+   ['Completed','Prepared engineering investigation report'],
+   [reviewRecords[c.id]?'Completed':'Pending',reviewRecords[c.id]?('Reviewer '+(reviewRecords[c.id].action==='dismiss'?'dismissed finding':'logged ticket '+reviewRecords[c.id].reference)):'Engineering to review hypothesis and assess impact']
+ ]:awaiting?[
+   ['Completed','Diagnosed failure and matched '+r.id+' v'+r.version],
+   ['Completed','Checked recipe preconditions and generated action plan'],
+   ['Pending','Operator approval for partner correction workflow'],
+   ['Not started','Execute approved steps and verify outcome']
+ ]:[
+   ['Completed','Validated expiry and application state'],
+   ['Completed','Matched approved '+r.id+' v'+r.version],
+   ['Completed','Prepared and simulated partner notification'],
+   ['Completed','Recorded renewal workflow handoff and verification']
+ ];
+ const reviewed=reviewRecords[c.id];
+ const result=anomaly?(reviewed?(reviewed.action==='dismiss'?'Finding dismissed':`Engineering ticket logged · ${escapeHtml(reviewed.reference)}`):'Open investigation · no remediation attempted'):awaiting?'No action taken · approval required':'Simulation complete · partner notification prepared';
+ const caseAction=anomaly?'Suspected product defect / data inconsistency':awaiting?'Correct dependent reference and complete spouse journey':'Notify partner and initiate the authorized renewal path';
+ const steps=anomaly?[
+   ['Observed',c.cause],
+   ['Why this may be a bug',c.explanation],
+   ['Reviewer next step','Verify event order, check persistence and downstream state, assess affected enrollments before changing data.']
+ ]:awaiting?[
+   ['Proposed action',c.action],
+   ['Execution plan',r.steps.join(' → ')],
+   ['Expected verification',r.verify]
+ ]:[
+   ['Action taken','Validated the expired state, prepared the partner notification, and simulated delivery through the approved renewal workflow.'],
+   ['Execution detail','No application state was overridden or resubmitted. The synthetic notification was marked delivered; renewal remains partner-owned.'],
+   ['Verification',r.verify]
+ ];
+ return `<div class="resolution-layout"><section class="panel"><div class="detail-section"><div class="resolution-top"><div><div class="detail-title">Resolution</div><h2 class="resolution-heading">${heading}</h2></div>${badge}</div><p class="resolution-lead">${escapeHtml(caseAction)}</p><div class="resolution-result">${escapeHtml(result)}</div></div><div class="detail-section"><div class="detail-title">${primary}</div>${steps.map(([label,body])=>`<div class="resolution-row"><strong>${escapeHtml(label)}</strong><p>${escapeHtml(body)}</p></div>`).join('')}${r?`<div class="protocol-ref">Protocol <button class="linklike" data-api-nav="recipe" data-api-id="${r.id}">${r.id} · v${r.version}</button> <span>· ${escapeHtml(r.name)}</span></div>`:`<div class="protocol-ref">Escalation protocol · Engineering investigation</div>`}</div><div class="detail-section"><div class="detail-title">${anomaly?'Evidence for reviewer':'Evidence and checks'}</div><div class="evidence">${c.evidence.map(x=>`<div class="evidence-item">${escapeHtml(x)}</div>`).join('')}</div>${anomaly?reviewPanel(c):''}</div></section><section class="panel"><div class="detail-section"><div class="detail-title">Decision record</div><div class="kv"><span class="k">Agent decision</span><span class="v">${escapeHtml(c.decision)}</span></div><div class="kv"><span class="k">Policy</span><span class="v">${anomaly?'Mandatory escalation':awaiting?'Human approval':'Autonomous'}</span></div><div class="kv"><span class="k">Confidence</span><span class="v">${c.confidence}%</span></div><div class="kv"><span class="k">Execution</span><span class="v">${anomaly?'None':awaiting?'Not started':'Simulated'}</span></div></div><div class="detail-section"><div class="detail-title">Action history</div><div class="timeline">${activity.map(([state,description])=>`<div class="timeline-item"><strong>${escapeHtml(description)}</strong><p>${escapeHtml(state)} · ${c.time}</p></div>`).join('')}</div></div><div class="detail-section"><div class="detail-title">Traceability</div><div class="kv"><span class="k">Case</span><span class="v">${escapeHtml(c.id)}</span></div><div class="kv"><span class="k">Event</span><span class="v">${escapeHtml(c.event)}</span></div><div class="kv"><span class="k">Reference</span><span class="v">${r?r.id+' v'+r.version:'Engineering review'}</span></div></div></section></div>`;
+}
+function caseView(){
+ const c=byId(activeCase),r=recById(c.recipe),entry=original.entries.find(x=>x.case_id===c.event),anomaly=c.category==='Suspected bug';
+ const tabs=[['resolution','Resolution'],['diagnosis','Diagnosis'],['evidence','Evidence'],['timeline','Activity']];
+ const tabBar=`<div class="panel case-tab-panel"><div class="tabs">${tabs.map(([id,t])=>`<button class="tab ${detailTab===id?'active':''}" data-api-detail="${id}">${t}</button>`).join('')}</div></div>`;
+ let content='';
+ if(detailTab==='resolution')content=resolutionView(c,r);
+ else {
+  const main=detailTab==='diagnosis'?`<div class="detail-section"><div class="detail-title">Root cause analysis</div><p class="big-cause">${escapeHtml(c.cause)}</p><div class="flow-status"><span>Diagnostic confidence</span><strong>${c.confidence}%</strong></div></div><div class="detail-section"><div class="detail-title">Agent reasoning</div><p style="margin:0;line-height:1.7">${escapeHtml(c.explanation)}</p></div><div class="detail-section"><div class="detail-title">Supporting evidence</div><div class="evidence">${c.evidence.map(x=>`<div class="evidence-item">${escapeHtml(x)}</div>`).join('')}</div></div>`:detailTab==='evidence'?`<div class="detail-section"><div class="detail-title">${entry?'Original synthetic API response':'Synthetic evidence snapshot'}</div><pre class="code">${escapeHtml(JSON.stringify(entry?entry.response:{id:c.event,synthetic:true,observations:c.evidence},null,2))}</pre></div>${entry?`<div class="detail-section"><div class="detail-title">Request payload</div><pre class="code">${escapeHtml(JSON.stringify(entry.request,null,2))}</pre></div>`:''}`:`<div class="detail-section"><div class="detail-title">Decision history</div><div class="timeline">${c.steps.map(x=>`<div class="timeline-item"><strong>${escapeHtml(x)}</strong><p>Agent · ${c.time} · Simulated</p></div>`).join('')}</div></div>`;
+  content=`<div class="detail-grid"><section class="panel">${main}</section><section class="panel" style="align-self:start"><div class="panel-head"><h2>Case metadata</h2></div><div class="panel-body"><div class="kv"><span class="k">Source</span><span class="v">${escapeHtml(c.event)}</span></div><div class="kv"><span class="k">Partner</span><span class="v">${escapeHtml(c.partner)}</span></div><div class="kv"><span class="k">Protocol</span><span class="v">${r?r.id+' v'+r.version:'Engineering escalation'}</span></div><div class="kv"><span class="k">Execution</span><span class="v">Simulated only</span></div></div></section></div>`;
+ }
+ return `<button class="breadcrumb" data-api-nav="operations">← Back to operations</button>`+header('Case investigation',c.title,`${c.id} · ${c.partner} · ${c.time}`)+`<div class="case-meta">${severity(c.severity)} ${statusTag(reviewState(c))} ${tag(c.category,anomaly?'red':'blue')} <span class="tag neutral">HTTP ${c.code}</span></div><div class="section">${tabBar}${content}</div>`;
+}
+let recipeFormError='';
+function newRecipe(){page='newRecipe';recipeFormError='';render();window.scrollTo(0,0)}
+function saveRecipe(e){
+ e.preventDefault();
+ const f=e.target, v=n=>f.elements[n].value.trim();
+ const name=v('recipeName'), trigger=v('recipeTrigger'), description=v('recipeDescription'), conditions=v('recipeConditions').split('\n').map(x=>x.trim()).filter(Boolean),steps=v('recipeSteps').split('\n').map(x=>x.trim()).filter(Boolean), verify=v('recipeVerify');
+ if(!name||!trigger||!description||!conditions.length||!steps.length||!verify){recipeFormError='Complete all required fields.';const notice=$('#recipe-form-error');if(notice)notice.textContent=recipeFormError;return}
+ const id='REC-'+String(Math.max(14,...recipes.map(r=>Number(r.id.split('-')[1])||0))+1).padStart(3,'0');
+ recipes.unshift({id,name,description,trigger,conditions,steps,verify,owner:v('recipeOwner')||'Operations',risk:v('recipeRisk'),version:v('recipeVersion')||'1.0'});
+ activeRecipe=id;page='recipe';render();window.scrollTo(0,0);
+}
+function newRecipePage(){return `<button class="breadcrumb" data-api-nav="recipes">← Recipe library</button>`+header('','New recipe','')+`<form class="panel recipe-form" data-api-form="recipe"><div class="recipe-form-grid"><label class="form-group wide"><span>Name *</span><input class="form-field" name="recipeName" required placeholder="e.g. Revalidate enrollment reference"></label><label class="form-group wide"><span>Description *</span><textarea class="form-field" name="recipeDescription" required rows="2" placeholder="What problem does this protocol address?"></textarea></label><label class="form-group"><span>Trigger / error code *</span><input class="form-field" name="recipeTrigger" required placeholder="INVALID_APPLICANT_ID"></label><label class="form-group"><span>Owner</span><input class="form-field" name="recipeOwner" value="Operations"></label><label class="form-group"><span>Version</span><input class="form-field" name="recipeVersion" value="1.0" pattern="[0-9]+(\.[0-9]+){0,2}"></label><label class="form-group"><span>Risk</span><select class="form-field" name="recipeRisk"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label class="form-group wide"><span>Preconditions * <em>one per line</em></span><textarea class="form-field" name="recipeConditions" required rows="3" placeholder="Application is active&#10;Applicant reference exists"></textarea></label><label class="form-group wide"><span>Protocol steps * <em>one per line</em></span><textarea class="form-field" name="recipeSteps" required rows="4" placeholder="Verify the referenced applicant&#10;Re-submit with a valid ID"></textarea></label><label class="form-group wide"><span>Verification *</span><textarea class="form-field" name="recipeVerify" required rows="2" placeholder="Confirm response is successful and enrollment state is consistent"></textarea></label></div><div id="recipe-form-error" class="form-error" role="alert"></div><div class="form-buttons"><button class="btn" type="button" data-api-nav="recipes">Cancel</button><button class="btn primary" type="submit">Create recipe</button></div></form>`}
 
+// A locally generated activity stream; no API calls or external data.
+const liveSamples=[
+ ['success','Enrollment submitted','Cedar HR'],['success','Dependent journey completed','Aurora Benefits'],['success','Coverage verified','Atlas Partners'],
+ ['warning','Applicant reference rejected','Summit Benefits'],['success','Enrollment validated','Harbor Connect'],
+ ['review','Anomaly escalated for review','Evergreen Benefits'],['success','Invitation accepted','Bluepeak'],
+ ['warning','Expired application detected','Aurora Benefits'],['success','Policy update processed','Cedar HR']
+];
+let liveEvents=[{type:'success',title:'Enrollment validated',partner:'Cedar HR',time:'—'},{type:'warning',title:'Expired application detected',partner:'Aurora Benefits',time:'—'},{type:'success',title:'Coverage verified',partner:'Atlas Partners',time:'—'}],liveProcessed=0,liveErrors=0,liveLast=Date.now(),liveRunning=true;
+function liveTimestamp(){return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}
+function simulateNextEvent(){
+ if(!liveRunning)return;
+ const s=liveSamples[Math.floor(Math.random()*liveSamples.length)];
+ liveProcessed+=Math.floor(Math.random()*17)+4;
+ if(s[0]!=='success')liveErrors++;
+ liveLast=Date.now();liveEvents.unshift({type:s[0],title:s[1],partner:s[2],time:liveTimestamp()});liveEvents=liveEvents.slice(0,7);
+ const feed=$('#live-event-feed');if(feed)feed.innerHTML=liveFeedRows();
+ const processed=$('#live-processed');if(processed)processed.textContent='+'+liveProcessed.toLocaleString()+' requests';
+ const errors=$('#live-errors');if(errors)errors.textContent=liveErrors+' flagged';
+}
+function liveFeedRows(){return liveEvents.length?liveEvents.map(x=>`<div class="live-event"><span class="live-status ${x.type}"></span><div class="live-event-content"><strong>${escapeHtml(x.title)}</strong><span>${escapeHtml(x.partner)}</span></div><time>${escapeHtml(x.time)}</time></div>`).join(''):`<div class="live-empty">Listening for events…</div>`}
+function toggleFeed(){liveRunning=!liveRunning;const btn=$('#live-toggle');if(btn)btn.textContent=liveRunning?'Pause':'Resume'}
+function livePanel(){return `<section class="section"><div class="section-heading"><h2>Live activity <span class="live-indicator">${liveRunning?'Live':'Paused'}</span></h2><button class="btn small" id="live-toggle" data-api-command="toggle-feed">${liveRunning?'Pause':'Resume'}</button></div><div class="panel live-panel"><div class="live-panel-summary"><strong id="live-processed">+${liveProcessed.toLocaleString()} requests</strong><span id="live-errors">${liveErrors} flagged</span><span class="live-note">Since opening this page</span></div><div id="live-event-feed">${liveFeedRows()}</div></div></section>`}
+setInterval(()=>{if(root.hidden || page!=='overview')return;simulateNextEvent();const ind=$('.live-indicator');if(ind)ind.textContent=liveRunning?'Live':'Paused'},2800);
+function recipesPage(){return header('Operational playbooks','Recipe library','',`<button class="btn primary" data-api-command="new-recipe">+ Add recipe</button>`)+`<div class="recipes">${recipes.map(r=>`<div class="panel recipe" data-api-nav="recipe" data-api-id="${r.id}"><div class="backrow">${tag(r.id,'blue')}${tag('v'+r.version,'neutral')}</div><h3>${escapeHtml(r.name)}</h3><p>${escapeHtml(r.description)}</p><div class="recipe-foot"><span>${escapeHtml(r.owner)}</span><strong>View protocol →</strong></div></div>`).join('')}</div>`}
+function recipePage(){const r=recById(activeRecipe);return `<button class="breadcrumb" data-api-nav="recipes">← Recipe library</button>`+header('Approved procedure',escapeHtml(r.name),`${r.id} · Version ${r.version} · ${r.owner}`)+`<div class="detail-grid"><div class="panel"><div class="detail-section"><div class="detail-title">Purpose</div><p class="big-cause">${escapeHtml(r.description)}</p></div><div class="detail-section"><div class="detail-title">Preconditions</div>${r.conditions.map(s=>`<div class="health-row"><span>✓ &nbsp;${escapeHtml(s)}</span></div>`).join('')}</div><div class="detail-section"><div class="detail-title">Protocol steps</div><div class="timeline">${r.steps.map((s,i)=>`<div class="timeline-item"><strong>${i+1}. ${escapeHtml(s)}</strong></div>`).join('')}</div></div><div class="detail-section"><div class="detail-title">Verification</div><p>${escapeHtml(r.verify)}</p></div></div><div class="panel" style="align-self:start"><div class="panel-head"><h2>Recipe controls</h2></div><div class="panel-body"><div class="kv"><span class="k">Maintained by</span><span class="v">Human operators</span></div><div class="kv"><span class="k">Version</span><span class="v">${r.version}</span></div><div class="kv"><span class="k">Risk</span><span class="v">${escapeHtml(r.risk)}</span></div><div class="kv"><span class="k">Trigger</span><span class="v mono">${escapeHtml(r.trigger)}</span></div><div class="notice">Every agent action references the exact recipe version and records its verification result.</div></div></div></div>`}
+function reviews(){let q=cases.filter(c=>c.category==='Suspected bug').sort((a,b)=>Number(!!reviewRecords[a.id])-Number(!!reviewRecords[b.id]));return header('Engineering escalations','Review Queue','')+`<div class="panel">${q.map(c=>`<article class="report" data-api-nav="case" data-api-id="${c.id}"><div class="review-header"><div class="backrow">${severity(c.severity)} ${statusTag(reviewState(c))}</div><span class="cell-sub">${c.id} · ${c.time}</span></div><div class="report-title">${c.title}</div><p class="report-desc">${c.cause}</p><div class="report-footer"><span>${c.partner}</span><span>·</span><span>${c.confidence}% diagnostic confidence</span><span style="margin-left:auto;color:var(--blue);font-weight:650">Open case →</span></div></article>`).join('')}</div>`}
+function audit(){let items=cases.flatMap(c=>[{time:c.time,case:c.id,description:c.decision,detail:c.recipe?`${c.recipe} · ${recById(c.recipe).version}`:'Evidence report generated',kind:c.category},...(reviewRecords[c.id]?[{time:reviewRecords[c.id].recordedAt,case:c.id,description:reviewRecords[c.id].action==='dismiss'?'Finding dismissed by reviewer':'Engineering ticket confirmed by reviewer',detail:reviewRecords[c.id].reference||reviewRecords[c.id].reason,kind:'Human review'}]:[])]);return header('Decision history','Audit trail','Every recommendation, protocol and escalation is attributable')+`<div class="panel tablebox"><table class="data-table"><thead><tr><th>Time</th><th>Case</th><th>Agent decision</th><th>Supporting reference</th><th></th></tr></thead><tbody>${items.map(i=>`<tr data-api-nav="case" data-api-id="${i.case}"><td>${i.time}</td><td><span class="cell-title">${i.case}</span></td><td>${i.description}</td><td>${i.detail}</td><td>→</td></tr>`).join('')}</tbody></table></div>`}
+function settings(){return header('Agent governance','Autonomy settings','Choose how the agent responds to diagnosed issues')+`<div class="panel settings-card"><h2>Execution policy</h2><p class="subhead" style="margin:7px 0 23px">Controls how an eventual production agent may act. Prototype remains simulation-only.</p><div class="mode-options">${[['Advisory','The agent recommends remedies but takes no action.'],['Supervised','The agent prepares actions and waits for human approval.'],['Autonomous','The agent executes approved recipes and escalates exceptions.']].map(([name,desc])=>`<label class="mode ${autonomy===name?'selected':''}"><input type="radio" name="mode" ${autonomy===name?'checked':''} data-api-input="autonomy" value="${name}"/><span><strong>${name}</strong><small>${desc}</small></span></label>`).join('')}</div><div class="notice"><strong>Safety boundary</strong><div style="margin-top:5px">Only human-approved, versioned recipes may be executed autonomously. Ambiguous cases, destructive actions and suspected data loss must be escalated.</div></div><div class="flow-status"><span>Current preview mode</span><strong>${autonomy}</strong></div></div>`}
+function render(){renderNav();$('#api-content').innerHTML=({overview,operations,case:caseView,recipes:recipesPage,recipe:recipePage,newRecipe:newRecipePage,reviews,audit,settings}[page])()}
+
+root.addEventListener('click', event => {
+  const control = event.target.closest('[data-api-nav],[data-api-detail],[data-api-filter],[data-api-command]');
+  if (!control) return;
+  const {apiNav, apiId, apiDetail, apiFilter, apiCommand} = control.dataset;
+  if (apiNav) navigate(apiNav, apiId);
+  if (apiDetail) { detailTab = apiDetail; render(); }
+  if (apiFilter) { operationFilter = apiFilter; updateOperations(); }
+  if (apiCommand === 'new-recipe') newRecipe();
+  if (apiCommand === 'toggle-feed') toggleFeed();
+});
+
+root.addEventListener('input', event => {
+  if (event.target.dataset.apiInput !== 'search') return;
+  searchQuery = event.target.value;
+  updateOperations();
+});
+
+root.addEventListener('change', event => {
+  const {value, dataset} = event.target;
+  if (dataset.apiInput === 'month') changeMonth(value);
+  if (dataset.apiInput === 'review') reviewFormToggle(value);
+  if (dataset.apiInput === 'autonomy') { autonomy = value; render(); }
+});
+
+root.addEventListener('submit', event => {
+  const {apiForm, apiId} = event.target.dataset;
+  if (apiForm === 'recipe') saveRecipe(event);
+  if (apiForm === 'review') submitReview(event, apiId);
+});
+
+render();
+})();
 </script></body></html>

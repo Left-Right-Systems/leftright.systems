@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#F2F4F1;--alt:#E6EBE7;--ink:#111816;--muted:#59635F;--line:#C8D0CC;--petrol:#165B5F;--dark:#10474A;--lime:#C7E54A;--inv:#0B1514;--fg:#F0F5F2}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Onest,Arial,sans-serif}body{overflow:hidden}a{color:inherit}.deck{position:relative;width:100vw;height:100vh;height:100dvh}.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(26px,4.6vw,76px) clamp(24px,6.1vw,112px) 40px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .26s ease,transform .26s ease;overflow:auto}.slide.active{opacity:1;transform:none;pointer-events:auto}.kicker,.mono,.footer,.eyebrow,.meta,.tiny{font-family:'IBM Plex Mono',monospace;font-weight:400}.kicker{font-size:12px;letter-spacing:.075em;color:var(--petrol);text-transform:uppercase}.meta{font-size:12px;color:var(--muted);text-transform:uppercase}.slide-head{margin:10px 0 34px}.title{font-size:clamp(36px,4.1vw,69px);font-weight:500;line-height:1.065;letter-spacing:-.045em;max-width:21ch;text-wrap:balance;margin:0}.title.wide{max-width:27ch}.hero{font-size:clamp(49px,6vw,93px);max-width:16ch;line-height:.99}.deck p{font-size:clamp(16px,1.48vw,22px);line-height:1.48;max-width:66ch;margin:0;color:var(--muted)}.lead{font-size:clamp(19px,2vw,29px)!important;color:var(--ink)!important;max-width:46ch!important}.footer{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.04em;gap:25px}.footer .number{margin-right:120px}.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:7%;align-items:center}.rule{border-top:1px solid var(--line);padding-top:15px}.statement{border-left:4px solid var(--petrol);padding-left:24px;font-size:clamp(20px,2.3vw,35px);line-height:1.32;letter-spacing:-.03em}.micro{font-size:14px!important}.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:32px}.stage{border-top:2px solid var(--line);padding:19px 25px 0 0;min-height:175px}.stage:first-child{border-color:var(--petrol)}.stage .id{font-family:'IBM Plex Mono';font-size:13px;color:var(--petrol)}.stage h3{font-weight:500;font-size:clamp(22px,2.4vw,36px);margin:12px 0 10px;letter-spacing:-.035em}.stage p{font-size:16px}.areas{display:grid;grid-template-columns:1fr 1fr;gap:26px 70px}.area{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:44px 1fr;gap:14px}.area .index{font-family:'IBM Plex Mono';font-size:15px;color:var(--petrol)}.area h3{font-size:clamp(23px,2.4vw,34px);font-weight:500;line-height:1.1;letter-spacing:-.035em;margin:0 0 12px}.area p{font-size:16px}.transform{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.15fr);align-items:stretch;gap:15px;margin:26px 0}.state{background:var(--alt);min-height:218px;padding:28px 28px 25px;display:flex;flex-direction:column;justify-content:space-between}.state.next{background:#DAE6DF;border-top:3px solid var(--petrol)}.state .eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}.state .big{font-size:clamp(22px,2.25vw,34px);font-weight:500;line-height:1.2;letter-spacing:-.03em;max-width:18ch}.connector{display:flex;justify-content:center;align-items:center;color:var(--petrol);font-size:34px}.impact{display:flex;gap:24px;align-items:baseline;border-top:1px solid var(--line);padding-top:17px;flex-wrap:wrap}.impact .label{font-family:'IBM Plex Mono';font-size:11px;color:var(--petrol);text-transform:uppercase;min-width:135px}.impact strong{font-weight:500;font-size:clamp(17px,1.62vw,23px)}.subpoints{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}.subpoints span{font:12px 'IBM Plex Mono';color:var(--muted)}.subpoints span:before{content:'— ';color:var(--petrol)}.ledger{display:grid;grid-template-columns:1fr;gap:0}.ledger-row{display:grid;grid-template-columns:1.05fr 1.45fr;gap:36px;padding:19px 0;border-top:1px solid var(--line);align-items:start}.ledger-row h3{font-size:clamp(19px,2vw,29px);font-weight:500;letter-spacing:-.025em;margin:0}.ledger-row p{font-size:clamp(15px,1.4vw,19px)}.projects{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:32px}.project{border-top:2px solid var(--petrol);padding-top:20px}.project .mono{font-size:11px;color:var(--petrol)}.project h3{font-weight:500;font-size:clamp(19px,1.85vw,27px);letter-spacing:-.027em;line-height:1.2;margin:12px 0}.project p{font-size:15px}.tagline{font-family:'IBM Plex Mono';font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}.team{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.person{border-top:1px solid var(--line);padding-top:21px}.person h3{font-size:clamp(22px,2.2vw,31px);font-weight:500;margin:0 0 9px}.person .mono{font-size:11px;color:var(--petrol);text-transform:uppercase}.person p{font-size:16px;margin-top:15px}.inverse{background:var(--inv);color:var(--fg)}.inverse p{color:#B6C7C0}.inverse .kicker,.inverse .meta{color:var(--lime)}.inverse .footer{border-color:#364B45;color:#9FB1A9}.inverse .cta{color:var(--lime);font-size:clamp(27px,3vw,46px);font-weight:500;margin-top:28px;letter-spacing:-.025em}.inverse .thin{border-top:1px solid #3F544B;padding-top:20px}.note{font-family:'IBM Plex Mono';font-size:11px;color:var(--muted);margin-top:20px}.controls{position:fixed;right:25px;bottom:19px;z-index:10;display:flex;align-items:center;gap:4px;background:#E4EAE5;border:1px solid var(--line);padding:4px}.controls button{border:0;background:transparent;padding:10px 14px;font:15px 'IBM Plex Mono';cursor:pointer;color:var(--ink)}.controls button:hover{background:#CFDCD4}.controls .counter{font:11px 'IBM Plex Mono';padding:0 7px;min-width:54px;text-align:center}.dot{display:inline-block;width:8px;height:8px;background:var(--lime);margin-right:9px}.soft{color:var(--muted)}.highlight{color:var(--petrol)}.bridge{border-top:1px solid var(--line);padding-top:17px;margin-top:24px;display:flex;justify-content:space-between;gap:30px}.bridge p{font-size:16px}.spacer{height:3vh}.fit{max-width:1000px}.credline{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:40px;padding-top:21px;margin-top:28px}.credline .mono{font-size:12px;color:var(--petrol)}.credline p{font-size:clamp(16px,1.65vw,22px)}
-@media screen and (max-width:850px){body{overflow:auto}.slide{padding:32px 25px 62px}.title{font-size:clamp(32px,7.2vw,53px)}.hero{font-size:clamp(43px,8.5vw,70px)}.split,.areas,.team,.projects{grid-template-columns:1fr;gap:22px}.body{justify-content:flex-start;margin-top:18px}.rail{grid-template-columns:1fr 1fr;gap:10px}.stage{min-height:125px}.transform{grid-template-columns:1fr;gap:8px}.state{min-height:130px;padding:18px}.state .big{max-width:none}.connector{transform:rotate(90deg);font-size:24px;height:25px}.ledger-row{grid-template-columns:1fr;gap:9px;padding:15px 0}.footer .number{margin-right:90px}.slide-head{margin-bottom:20px}.project p,.person p{font-size:15px}.controls{right:10px;bottom:9px}.credline{grid-template-columns:1fr;gap:9px}}@media print,(max-height:720px) and (min-width:851px){.slide{padding-top:24px;padding-bottom:25px}.title{font-size:clamp(34px,3.65vw,59px)}.hero{font-size:clamp(45px,5vw,76px)}.slide-head{margin-bottom:14px}.state{min-height:170px;padding:18px}.stage{min-height:130px}.rail{margin-top:13px}.projects{gap:18px}}@media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}@media print{body{overflow:visible}.deck{height:auto}.slide{position:relative;opacity:1;transform:none;pointer-events:auto;width:100%;height:100vh;min-height:650px;page-break-after:always;break-after:page;overflow:hidden}.controls{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:850px){body{overflow:auto}.slide{padding:32px 25px 62px}.title{font-size:clamp(32px,7.2vw,53px)}.hero{font-size:clamp(43px,8.5vw,70px)}.split,.areas,.team,.projects{grid-template-columns:1fr;gap:22px}.body{justify-content:flex-start;margin-top:18px}.rail{grid-template-columns:1fr 1fr;gap:10px}.stage{min-height:125px}.transform{grid-template-columns:1fr;gap:8px}.state{min-height:130px;padding:18px}.state .big{max-width:none}.connector{transform:rotate(90deg);font-size:24px;height:25px}.ledger-row{grid-template-columns:1fr;gap:9px;padding:15px 0}.footer .number{margin-right:90px}.slide-head{margin-bottom:20px}.project p,.person p{font-size:15px}.controls{right:10px;bottom:9px}.credline{grid-template-columns:1fr;gap:9px}}@media(max-height:720px) and (min-width:851px){.slide{padding-top:24px;padding-bottom:25px}.title{font-size:clamp(34px,3.65vw,59px)}.hero{font-size:clamp(45px,5vw,76px)}.slide-head{margin-bottom:14px}.state{min-height:170px;padding:18px}.stage{min-height:130px}.rail{margin-top:13px}.projects{gap:18px}}@media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}@media print{body{overflow:visible}.deck{height:auto}.slide{position:relative;opacity:1;transform:none;pointer-events:auto;width:100%;height:100vh;min-height:650px;page-break-after:always;break-after:page;overflow:hidden}.controls{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* V2 visual refinement — derived from LeftRight editorial-technical system */
 .slide{isolation:isolate;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1)}
@@ -63,7 +63,7 @@
 .closing-original .workshop h3{font-size:clamp(30px,3.1vw,44px);line-height:1.13;letter-spacing:-.035em;font-weight:500;margin:14px 0 24px}
 .closing-original .workshop p{font-size:clamp(18px,1.9vw,24px);color:#DAE6DF}
 .closing-original .workshop .source-url{display:block;margin-top:55px;color:var(--lime);font:12px 'IBM Plex Mono'}
-@media screen and (max-width:850px){.brandbar{gap:10px;flex-wrap:wrap}.met-logo{width:120px}.lrsmark .wordmark{font-size:16px}.lrsmark .mark{grid-template-columns:repeat(2,17px)}.lrsmark .mark i{width:17px;height:24px}.brand-cover .hero{font-size:clamp(45px,9vw,75px)}.slide .transform{grid-template-columns:1fr;gap:12px}.slide .state,.slide .state.next{min-height:140px;padding:18px}.slide .connector{height:24px;width:2px;margin:0 auto}.slide .connector::after{right:-4px;top:auto;bottom:0;transform:rotate(135deg)}.closing-original .hero{font-size:clamp(40px,8vw,67px)}}
+@media(max-width:850px){.brandbar{gap:10px;flex-wrap:wrap}.met-logo{width:120px}.lrsmark .wordmark{font-size:16px}.lrsmark .mark{grid-template-columns:repeat(2,17px)}.lrsmark .mark i{width:17px;height:24px}.brand-cover .hero{font-size:clamp(45px,9vw,75px)}.slide .transform{grid-template-columns:1fr;gap:12px}.slide .state,.slide .state.next{min-height:140px;padding:18px}.slide .connector{height:24px;width:2px;margin:0 auto}.slide .connector::after{right:-4px;top:auto;bottom:0;transform:rotate(135deg)}.closing-original .hero{font-size:clamp(40px,8vw,67px)}}
 @media print{.slide.active .body{animation:none}}
 
 /* v3: restoration of editorial technical presentation language */
@@ -110,7 +110,7 @@
 .project-row h3{grid-column:2;grid-row:1;line-height:1.2;font-size:clamp(21px,2vw,30px);font-weight:500;letter-spacing:-.027em;margin:0}
 .project-row p{grid-column:3;grid-row:1;font-size:clamp(15px,1.25vw,18px);line-height:1.42}
 .project-row .tagline{grid-column:2 / 4;grid-row:2;margin-top:14px;font-size:10px;letter-spacing:.05em}
-@media screen and (max-width:850px){.progress-wrap{height:9px}.slide{padding-top:42px}.project-row{grid-template-columns:1fr;gap:8px}.project-row .mono,.project-row h3,.project-row p,.project-row .tagline{grid-column:1;grid-row:auto}.project-row .tagline{margin-top:2px}}
+@media(max-width:850px){.progress-wrap{height:9px}.slide{padding-top:42px}.project-row{grid-template-columns:1fr;gap:8px}.project-row .mono,.project-row h3,.project-row p,.project-row .tagline{grid-column:1;grid-row:auto}.project-row .tagline{margin-top:2px}}
 @media print{.progress-wrap{display:none}.slide{background:var(--bg);}.slide:nth-of-type(7){background:#10474A}}
 
 /* v4 — consistent four-opportunity taxonomy and readable presentation spacing */
@@ -143,7 +143,7 @@
 .opportunity-detail .subpoints span{font-size:12px;line-height:1.35}
 .opportunity-detail .impact[style]{margin-top:12px!important}
 .opportunity-detail .footer{margin-top:auto}
-@media print,(max-height:850px) and (min-width:851px){
+@media(max-height:850px) and (min-width:851px){
  .opportunity-detail .slide-head{margin:7px 0 10px}
  .opportunity-detail .opportunity-title{font-size:clamp(33px,3.3vw,52px)}
  .opportunity-detail .opportunity-deckline{margin-top:8px;font-size:clamp(16px,1.35vw,20px)}
@@ -154,7 +154,7 @@
  .opportunity-detail .impact{padding-top:11px}
  .opportunity-detail .subpoints{margin-top:9px}
 }
-@media screen and (max-width:850px){
+@media(max-width:850px){
  .opportunity-detail .transform{grid-template-columns:1fr;gap:11px}
  .opportunity-detail .state,.opportunity-detail .state.next{min-height:125px;padding:19px}
  .opportunity-detail .state .big{max-width:none}
@@ -165,7 +165,7 @@
 }
 
 /* V11: semantic hierarchy and proximity corrections. Applies only to MetLife opportunity section. */
-@media print, (min-width:851px) {
+@media (min-width:851px) {
  .slide.opportunity-detail {padding-top:clamp(46px,5.8vh,68px)!important; padding-bottom:clamp(28px,3.6vh,45px)!important;}
  .slide.opportunity-detail .opportunity-head {margin:clamp(12px,1.8vh,22px) 0 clamp(22px,3.4vh,38px)!important;}
  .slide.opportunity-detail .opportunity-content {display:flex!important; flex:1 1 auto!important;min-height:0!important; flex-direction:column!important;gap:clamp(26px,4.2vh,43px)!important;justify-content:space-between!important;padding:0!important;margin:0!important;}
@@ -185,7 +185,7 @@
  .slide.opportunity-detail .measurement p{font-size:clamp(17px,1.36vw,21px)!important;line-height:1.45!important;color:var(--ink)!important;max-width:32ch!important;text-wrap:pretty;}
  .slide.opportunity-detail .footer{margin-top:clamp(16px,2.5vh,30px)!important;}
 }
-@media print, (min-width:851px) and (max-height:760px){
+@media (min-width:851px) and (max-height:760px){
  .slide.opportunity-detail .opportunity-head{margin:7px 0 15px!important}
  .slide.opportunity-detail .opportunity-content{gap:15px!important}
  .slide.opportunity-detail .transform{min-height:165px!important}
@@ -197,7 +197,7 @@
  .slide.opportunity-detail .capabilities span{font-size:13px}
  .slide.opportunity-detail .measurement p{font-size:16px!important}
 }
-@media screen and (max-width:850px){
+@media(max-width:850px){
  .slide.opportunity-detail .opportunity-head{margin:14px 0 22px!important}
  .slide.opportunity-detail .opportunity-content{display:flex!important;flex-direction:column!important;gap:25px!important;margin:0!important;}
  .slide.opportunity-detail .transform{display:flex!important;flex-direction:column!important;gap:5px!important;margin:0!important;}
@@ -217,7 +217,7 @@
 }
 </style><style>
 /* V5 / full-height presentation layout: viewport ownership and projection legibility */
-@media print, (min-width: 851px) {
+@media (min-width: 851px) {
  .slide{padding:clamp(32px,3.9vh,60px) clamp(48px,6vw,112px) clamp(28px,3.4vh,52px);overflow:hidden}
  .slide .body{flex:1;min-height:0;justify-content:center;width:100%;}
  .slide-head{margin-top:clamp(12px,1.6vh,22px);margin-bottom:clamp(18px,2.6vh,36px)}
@@ -244,7 +244,7 @@
  .area .area-category{font-size:clamp(12px,.9vw,15px)}
  .slide[data-name="SOH opportunities"] .lead{margin-bottom:clamp(26px,4vh,60px)!important;font-size:clamp(20px,1.7vw,26px)!important}
 }
-@media print, (min-width:851px) and (max-height:740px){
+@media (min-width:851px) and (max-height:740px){
  .opportunity-detail .slide-head{margin-bottom:12px}
  .opportunity-detail h2.opportunity-title{font-size:clamp(31px,3vw,47px)}
  .opportunity-detail .opportunity-deckline{font-size:19px!important;margin-top:8px}
@@ -255,7 +255,7 @@
  .opportunity-detail .impact strong{font-size:18px}
  .opportunity-detail .subpoints span{font-size:12px}
 }
-@media screen and (max-width:850px){
+@media(max-width:850px){
  .opportunity-detail .opportunity-deckline{color:var(--petrol)!important;font-weight:500;font-size:21px!important;line-height:1.3;margin-top:12px}
  .opportunity-detail .transform{margin:14px 0}
  .opportunity-detail .state .big{font-size:clamp(21px,5vw,29px);max-width:unset;line-height:1.28;text-wrap:pretty}
@@ -299,7 +299,7 @@
 }
 
 /* V7 — centered, large transition arrow in the SOH opportunity comparisons. */
-@media print, (min-width:851px) {
+@media (min-width:851px) {
   .slide.opportunity-detail .transform {
     grid-template-columns: minmax(0,1fr) 112px minmax(0,1.18fr);
     align-items:stretch;
@@ -321,7 +321,7 @@
   }
 }
 .slide.opportunity-detail .connector::after { display:none!important; content:none!important; }
-@media screen and (max-width:850px) {
+@media (max-width:850px) {
   .slide.opportunity-detail .connector {
     display:flex!important;
     justify-content:center!important;
@@ -337,7 +337,7 @@
 }
 
 /* V10 QA refinement: spacing, projection readability, and compact viewports */
-@media print,(min-width:851px){
+@media(min-width:851px){
  .slide .footer{font-size:12px}
  .slide[data-name="SOH opportunities"] .body{justify-content:center}
  .slide[data-name="SOH opportunities"] .lead{max-width:78ch!important;font-size:clamp(19px,1.6vw,24px)!important;line-height:1.42}
@@ -361,7 +361,7 @@
  .slide[data-name="Enterprise experience"] .credline p{font-size:clamp(19px,1.7vw,25px);line-height:1.4}
  .slide[data-name="Enterprise experience"] .split p{font-size:clamp(18px,1.5vw,23px)!important}
 }
-@media print,(min-width:851px) and (max-height:760px){
+@media(min-width:851px) and (max-height:760px){
  .slide{padding-top:22px!important;padding-bottom:19px!important}
  .slide .footer{margin-top:12px!important;padding-top:10px!important}
  .slide-head{margin-bottom:14px!important}
@@ -381,7 +381,7 @@
  .slide[data-name="Selected work"] .project-row .tagline{font-size:10px;margin-top:2px}
  .slide[data-name="Our team"] .person p{font-size:17px}
 }
-@media screen and (max-width:850px){
+@media(max-width:850px){
  .slide{overflow-y:auto!important;overscroll-behavior:contain;padding:40px 24px 82px!important}
  .deck,.slide{height:100dvh}
  .slide .body{min-height:auto!important;flex:0 0 auto;justify-content:flex-start!important;margin-top:22px}
@@ -418,7 +418,7 @@
 .slide.opportunity-detail .measurement{padding-top:18px!important;}
 .closing-original a.source-url{display:inline-block;color:var(--lime);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 .closing-original a.source-url:hover,.closing-original a.source-url:focus-visible{color:var(--fg);outline-offset:5px}
-@media screen and (max-width:850px){.slide.opportunity-detail .intervention{padding:22px!important}}
+@media(max-width:850px){.slide.opportunity-detail .intervention{padding:22px!important}}
 </style><style>
 /* V13 targeted corrections: persistent top numbering, matching panels, clean mailto. */
 .cover-page-label{position:absolute;top:23px;left:clamp(24px,6.1vw,112px);font-size:11px!important;z-index:2;color:var(--petrol)!important}
@@ -426,7 +426,7 @@
 .slide.opportunity-detail .measurement p{color:var(--ink)!important;max-width:100%;overflow-wrap:break-word}
 .closing-original a.source-url{border-bottom:0!important;text-decoration:none!important;padding-bottom:0!important}
 .closing-original a.source-url:hover,.closing-original a.source-url:focus-visible{text-decoration:none!important;border-bottom:0!important}
-@media screen and (max-width:850px){.cover-page-label{top:13px;left:24px}.slide.opportunity-detail .measurement{padding:22px!important}}
+@media(max-width:850px){.cover-page-label{top:13px;left:24px}.slide.opportunity-detail .measurement{padding:22px!important}}
 </style><style>
 /* V14: narrow, deliberate fixes, no copy changes except structural split of original experience. */
 .slide[data-name="Introduction"] .cover-page-label{display:none!important}
@@ -443,7 +443,7 @@
 .experience-label{font:12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.055em;color:var(--petrol)}
 .experience-item h3{font-size:clamp(23px,2.2vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1.19;text-wrap:balance;margin:0}
 .experience-item p{font-size:clamp(16px,1.34vw,20px);line-height:1.49;color:var(--muted);margin:0;text-wrap:pretty}
-@media screen and (max-width:850px){.slide.opportunity-detail[data-name="Insights"] .opportunity-bottom{grid-template-columns:1fr!important}.slide.opportunity-detail[data-name="Insights"] .measurement{border-left:0!important;border-top:1px solid var(--hairline)!important}.experience-three{grid-template-columns:1fr;gap:24px}.experience-item{gap:11px;padding-top:18px}.experience-item h3{font-size:25px}.experience-item p{font-size:17px}}
+@media(max-width:850px){.slide.opportunity-detail[data-name="Insights"] .opportunity-bottom{grid-template-columns:1fr!important}.slide.opportunity-detail[data-name="Insights"] .measurement{border-left:0!important;border-top:1px solid var(--hairline)!important}.experience-three{grid-template-columns:1fr;gap:24px}.experience-item{gap:11px;padding-top:18px}.experience-item h3{font-size:25px}.experience-item p{font-size:17px}}
 </style>
 <style>
 /* V15: unified horizontal opportunity band across all four SOH detail slides. */
@@ -487,13 +487,13 @@
 /* Equal strength of rule for each member. Keep the original structural top rules. */
 .slide[data-name="Our team"] .team .person,
 .slide[data-name="Our team"] .team .person:first-child {border-top:4px solid var(--petrol)!important;padding-top:21px!important;}
-@media screen and (max-width:850px) {
+@media(max-width:850px) {
  .slide.opportunity-detail .opportunity-bottom,
  .slide.opportunity-detail[data-name="Insights"] .opportunity-bottom {grid-template-columns:1fr!important;}
  .slide.opportunity-detail .opportunity-bottom .measurement,
  .slide.opportunity-detail[data-name="Insights"] .opportunity-bottom .measurement {border-left:0!important;border-top:1px solid var(--line)!important;}
 }
-@media print,(max-height:720px) and (min-width:851px){
+@media(max-height:720px) and (min-width:851px){
  .slide.opportunity-detail .opportunity-bottom .intervention,
  .slide.opportunity-detail .opportunity-bottom .measurement {padding:17px 22px!important;}
  .slide.opportunity-detail .opportunity-bottom .intervention h3 {font-size:20px!important;margin-bottom:10px!important;}
@@ -513,7 +513,7 @@
 .soh-history .history-entry h4{font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.16;letter-spacing:-.025em;margin:0 0 4px;color:var(--ink)}
 .soh-history .history-entry p{font-size:clamp(12px,1.22vw,18px);line-height:1.37;margin:0;color:var(--muted);max-width:70ch}
 .soh-history .footer{margin-top:clamp(14px,3vh,32px)}
-@media screen and (max-width:680px){
+@media(max-width:680px){
   .soh-history .history-body{grid-template-columns:1fr;align-items:start;align-content:start}
   .soh-history .history-work{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
   .soh-history .history-entry p{font-size:14px}
@@ -525,7 +525,7 @@
 <section class="slide soh-history" data-name="Our work on MetLife SOH">
   <div class="kicker">02 / PROJECT HISTORY</div>
   <div class="slide-head">
-    <h2 class="title wide">Our work on MetLife SOH</h2>
+    <h2 class="title wide">Our past work on MetLife SOH</h2>
   </div>
   <div class="body history-body">
     <div>
@@ -544,7 +544,7 @@
       </div>
     </div>
     <div class="history-work">
-      <h3 class="history-label">How we helped</h3>
+      <h3 class="history-label">How we’ve helped support the transformation, from 2020 to 2025:</h3>
       <div class="history-entry">
         <h4>Form digitization &amp; app development</h4>
         <p>Translated paper form requirements, including situs state and coverages, into an internal app with a database, an inbound API and a user interface.</p>
@@ -615,4 +615,4 @@
 <section class="slide" data-name="Selected work"><div class="kicker">10 / SELECTED WORK</div><div class="slide-head"><h2 class="title wide">AI built into operational workflows — with control where it matters.</h2></div><div class="body"><div class="project-ledger"><div class="project-row"><div class="mono">01 / IDENTITY &amp; SECURITY</div><h3>Internal AI platform with controlled execution</h3><p>Connected knowledge, workflows, and AI tools, with human approval before actions are executed.</p><div class="tagline">MCP · DESKTOP APP · HUMAN APPROVAL</div></div><div class="project-row"><div class="mono">02 / INFRASTRUCTURE</div><h3>Infrastructure copilot</h3><p>Assistance with Terraform configuration, error investigation, and proposed fixes under human supervision.</p><div class="tagline">TERRAFORM · ERROR ANALYSIS · TROUBLESHOOTING</div></div><div class="project-row"><div class="mono">03 / E-COMMERCE</div><h3>AI within an operations dashboard</h3><p>Connected orders, sales, production, and fulfillment workflows to support daily operational decisions.</p><div class="tagline">APIS · WOOCOMMERCE · OPERATIONS</div></div></div><!--Selected implementation examples; no unverified performance improvements are claimed.--></div><footer class="footer"><span>EXPERIENCE / IMPLEMENTATIONS</span><span class="number">10 / 12</span></footer></section>
 <section class="slide" data-name="Enterprise experience"><div class="kicker">11 / RELEVANT EXPERIENCE</div><div class="slide-head"><h2 class="title wide">Enterprise integration is part of the roadmap, not an afterthought.</h2></div><div class="body"><div class="experience-three"><div class="experience-item"><div class="experience-label">Banking &amp; insurance</div><h3>Banking and insurance workflows built around existing APIs and production systems.</h3><p>Reverse engineering of integrations, authentication, data mappings, API contracts, error handling, and workflow automation.</p></div><div class="experience-item"><div class="experience-label">Additional experience</div><h3>Analytics, planning, and integrated content workflows.</h3><p>A track record across enterprise integrations and data-driven platforms, alongside AI-focused implementations.</p></div><div class="experience-item"><div class="experience-label">Why this matters for SOH</div><h3>Any valuable AI feature must work with existing services, data access rules, ownership boundaries, and operational constraints.</h3></div></div></div><footer class="footer"><span>ENTERPRISE / INSURANCE / INTEGRATIONS</span><span class="number">11 / 12</span></footer></section>
 <section class="slide inverse closing-original black-closing" data-name="Next step"><div class="kicker">12 / NEXT STEP</div><div class="body split"><div><h2 class="title hero">Implementing tools is not enough.</h2><p class="closing-decision">We also help define how they are used, with which data, under which rules, and who can make decisions.</p></div><div class="workshop"><div class="mono">NEXT STEP / WORKSHOP</div><h3>Opportunity workshop</h3><p>Identify and prioritize your high-impact pilot.</p><div style="height:35px"></div><div class="meta" style="color:var(--lime)">WORKSHOP OUTPUT</div><p style="margin-top:13px">One prioritized pilot, <strong class="pilot-emphasis">approved context for AI</strong>, and <strong class="pilot-emphasis">a feedback loop</strong> that measures time saved when validated fixes are reused.</p><a class="source-url" href="mailto:info@leftright.systems">info@leftright.systems</a></div></div><footer class="footer"><span>LEFTRIGHT.SYSTEMS / CONSULTING &amp; IMPLEMENTATION</span><span class="number">12 / 12</span></footer></section>
-</main><style>.pilot-emphasis{font-weight:inherit;text-decoration:underline;text-decoration-color:var(--petrol);text-decoration-thickness:.075em;text-underline-offset:.17em}.black-closing .pilot-emphasis{text-decoration-color:var(--lime)}@page{size:13.333in 7.5in;margin:0}@media print{.controls{display:none!important}}.footer .number{display:none!important}.controls,.controls.on-dark{background:none!important;border:0!important;padding:0;gap:6px;right:clamp(24px,6.1vw,112px)!important;bottom:36px!important;height:20px;line-height:20px}.controls .counter{font:12px/20px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--muted);padding:0;min-width:0;margin-right:4px}.controls button{color:var(--petrol)!important;font:16px/20px 'IBM Plex Mono',monospace;padding:0 4px!important;background:none!important}.controls button:hover{background:none!important;opacity:.6}.controls.on-dark button{color:var(--lime)!important}.controls.on-dark .counter{color:#9FB1A9}.controls.white button,.controls.white .counter{color:#fff!important}@media screen and (max-width:850px){.controls,.controls.on-dark{right:25px!important;bottom:20px!important}}</style><nav aria-label="Slide navigation" class="controls" id="controls"><span class="counter" id="counter">01 / 12</span><button aria-label="Previous slide" id="prev">↑</button><button aria-label="Next slide" id="next">↓</button></nav><script>const slides=[...document.querySelectorAll('.slide')];let current=0;function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});document.getElementById('progress-fill').style.width=((current+1)/slides.length*100)+'%';document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+slides.length;document.getElementById('controls').classList.toggle('white',slides[current].dataset.name==='Our approach');document.getElementById('controls').classList.toggle('on-dark',slides[current].classList.contains('inverse'));location.hash='slide-'+(current+1)}document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});let lock=false;document.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<14||lock)return;lock=true;show(current+(e.deltaY>0?1:-1));setTimeout(()=>lock=false,450)},{passive:true});let touch=0;document.addEventListener('touchstart',e=>{touch=e.changedTouches[0].screenY},{passive:true});document.addEventListener('touchend',e=>{let d=touch-e.changedTouches[0].screenY;if(Math.abs(d)>65)show(current+(d>0?1:-1))},{passive:true});const match=location.hash.match(/slide-(\d+)/);if(match)show(Number(match[1])-1);else show(0);</script></body></html>
+</main><style>.pilot-emphasis{font-weight:inherit;text-decoration:underline;text-decoration-color:var(--petrol);text-decoration-thickness:.075em;text-underline-offset:.17em}.black-closing .pilot-emphasis{text-decoration-color:var(--lime)}@page{size:13.333in 7.5in;margin:0}@media print{.controls{display:none!important}}.footer .number{display:none!important}.controls,.controls.on-dark{background:none!important;border:0!important;padding:0;gap:6px;right:clamp(24px,6.1vw,112px)!important;bottom:36px!important;height:20px;line-height:20px}.controls .counter{font:12px/20px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--muted);padding:0;min-width:0;margin-right:4px}.controls button{color:var(--petrol)!important;font:16px/20px 'IBM Plex Mono',monospace;padding:0 4px!important;background:none!important}.controls button:hover{background:none!important;opacity:.6}.controls.on-dark button{color:var(--lime)!important}.controls.on-dark .counter{color:#9FB1A9}.controls.white button,.controls.white .counter{color:#fff!important}@media(max-width:850px){.controls,.controls.on-dark{right:25px!important;bottom:20px!important}}</style><nav aria-label="Slide navigation" class="controls" id="controls"><span class="counter" id="counter">01 / 12</span><button aria-label="Previous slide" id="prev">↑</button><button aria-label="Next slide" id="next">↓</button></nav><script>const slides=[...document.querySelectorAll('.slide')];let current=0;function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});document.getElementById('progress-fill').style.width=((current+1)/slides.length*100)+'%';document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+slides.length;document.getElementById('controls').classList.toggle('white',slides[current].dataset.name==='Our approach');document.getElementById('controls').classList.toggle('on-dark',slides[current].classList.contains('inverse'));location.hash='slide-'+(current+1)}document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});let lock=false;document.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<14||lock)return;lock=true;show(current+(e.deltaY>0?1:-1));setTimeout(()=>lock=false,450)},{passive:true});let touch=0;document.addEventListener('touchstart',e=>{touch=e.changedTouches[0].screenY},{passive:true});document.addEventListener('touchend',e=>{let d=touch-e.changedTouches[0].screenY;if(Math.abs(d)>65)show(current+(d>0?1:-1))},{passive:true});const match=location.hash.match(/slide-(\d+)/);if(match)show(Number(match[1])-1);else show(0);</script></body></html>

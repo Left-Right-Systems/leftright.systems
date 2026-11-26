@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Blog — Left Right Systems</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20717%20814%22%3E%0A%20%20%3Cellipse%20cx%3D%22358.5%22%20cy%3D%22407%22%20rx%3D%22340%22%20ry%3D%22340%22%20fill%3D%22%2310474A%22%2F%3E%0A%20%20%3Ctext%20style%3D%22transform%3Amatrix%287.205%2C0%2C0%2C7.205%2C-110.745%2C662.516%29%3Bfont-size%3A150px%3Bfill%3A%23E6EBE7%3Bfont-weight%3A500%3Bfont-family%3A%27Onest%27%2CArial%2Csans-serif%22%3E%0A%20%20%20%20%3Ctspan%20x%3D%220%22%20y%3D%220%22%3E%26gt%3B%3C%2Ftspan%3E%0A%20%20%3C%2Ftext%3E%0A%20%20%3Ctext%20style%3D%22transform%3Amatrix%28-7.205%2C0%2C0%2C7.205%2C828.396%2C913.031%29%3Bfont-size%3A150px%3Bfill%3A%23E6EBE7%3Bfont-weight%3A500%3Bfont-family%3A%27Onest%27%2CArial%2Csans-serif%22%3E%0A%20%20%20%20%3Ctspan%20x%3D%220%22%20y%3D%220%22%3E%26gt%3B%3C%2Ftspan%3E%0A%20%20%3C%2Ftext%3E%0A%3C%2Fsvg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Onest:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root{--c:#F2F4F1;--ca:#E6EBE7;--i:#111816;--m:#59635F;--h:#C8D0CC;--p:#165B5F;--pd:#10474A;--s:#C7E54A;--d:#0B1514;--dm:#B9C6C1}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0}
+    body{background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif;overflow:hidden}
+
+    /* Site header — shared with index.html */
+    .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);color:var(--i);border-bottom:1px solid var(--h);transition:background-color .24s ease-out,color .24s ease-out,border-color .24s ease-out}
+    .site-header.theme-light{background:var(--c);color:var(--i);border-color:var(--h)}
+    .site-brand{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none;font:500 17px/1 Onest,Arial,sans-serif;white-space:nowrap}
+    .site-brand svg{width:28px;height:28px;color:var(--p)}
+    .site-links{display:flex;align-items:center;gap:25px;margin-left:auto}
+    .site-links a{color:inherit;text-decoration:none;font:400 10px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+    .site-links a:hover,.site-links a:focus-visible{color:var(--p);text-decoration:underline;text-underline-offset:5px}
+    .mode-toggle,.language-toggle{display:inline-flex;align-items:center;justify-content:center;border-radius:2px;background:transparent;cursor:pointer;font:400 10px/1 'IBM Plex Mono',monospace;text-transform:uppercase;white-space:nowrap}
+    .mode-toggle{gap:9px;min-height:40px;padding:0 13px;border:1px solid var(--p);color:var(--p)}
+    .mode-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+    .mode-toggle:hover,.mode-toggle:focus-visible{background:var(--p);color:#f1f5f2}
+    .language-toggle{min-width:39px;height:40px;padding:0 7px;border:1px solid currentColor;color:inherit}
+    .language-toggle:hover,.language-toggle:focus-visible{background:var(--p);color:#f1f5f2}
+    .site-menu{display:none}
+
+    .slide{width:100vw;height:calc(100svh - 64px);min-height:100svh;padding:clamp(34px,5vh,58px) clamp(48px,5.4vw,104px) clamp(28px,3.4vh,42px);display:flex;flex-direction:column;position:relative}
+    .kicker{font-family:"IBM Plex Mono",monospace;font-size:clamp(13px,.82vw,15px);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(64px,6.5vw,104px);line-height:.96;letter-spacing:-.045em;font-weight:500;max-width:14ch;text-wrap:balance}
+    h2{font-size:clamp(38px,4.4vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
+    .mark{width:64px;height:2px;background:var(--s);margin-top:18px}
+    .blog-head{margin-top:8vh}
+    .blog-head{display:grid;grid-template-columns:7fr 5fr;gap:54px;align-items:end}
+    .blog-intro{max-width:630px;padding-bottom:4px}
+    .blog-intro .lead{font-size:clamp(20px,1.45vw,26px);line-height:1.36;color:var(--m);text-wrap:balance}
+    .blog-detail{max-width:630px;margin-top:18px}
+    .blog-detail p{font-size:clamp(16px,1.05vw,18px);line-height:1.5;color:var(--m)}
+    .blog-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:20px}
+    .blog-links a{font:500 15px/1.3 Onest,Arial,sans-serif;text-decoration:none}
+    .blog-primary{display:inline-flex;align-items:center;gap:16px;padding:13px 16px;background:var(--p);color:#f0f5f2;border:1px solid var(--p);border-radius:2px}
+    .blog-primary:hover,.blog-primary:focus-visible{background:var(--pd)}
+    .blog-secondary{color:var(--p);border-bottom:1px solid currentColor;padding:9px 0}
+    .blog-links a:focus-visible{outline:2px solid var(--p);outline-offset:4px}
+    .blog-list{margin-top:clamp(42px,7vh,78px);border-top:2px solid var(--p)}
+    .post-row{display:grid;grid-template-columns:68px 5fr 5fr 24px;gap:24px;align-items:center;min-height:clamp(88px,12vh,128px);border-bottom:1px solid var(--h);text-decoration:none;color:inherit;transition:background .18s ease-out,padding .18s ease-out}
+    .post-row:hover{background:var(--ca);padding-left:14px;padding-right:14px}
+    .post-row .idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--m)}
+    .post-row h2{font-size:clamp(25px,2.35vw,38px);line-height:1.08}
+    .post-row p{font-size:clamp(16px,1.18vw,20px);line-height:1.42;color:var(--m)}
+    .post-row .arrow{font-size:30px;color:var(--p);text-align:right}
+    .footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--h);display:flex;justify-content:space-between;font:400 12px/1.3 "IBM Plex Mono",monospace;color:var(--m)}
+    @media(max-width:900px){
+      body{overflow-y:auto}
+      .slide{height:calc(100svh - 58px);padding:28px 22px 22px}
+      h1{font-size:clamp(46px,12vw,68px)}
+      .blog-head{margin-top:6vh}
+      .blog-head{display:block}
+      .blog-intro{margin-top:24px}
+      .blog-intro .lead{font-size:18px}
+      .blog-detail{margin-top:12px}
+      .blog-detail p{font-size:15px}
+      .blog-links{display:grid;gap:10px;margin-top:14px}
+      .blog-primary{justify-self:start;gap:12px;padding:10px 12px;font-size:13px}
+      .blog-secondary{justify-self:start;font-size:13px;padding:7px 0}
+      .blog-list{margin-top:28px}
+      .post-row{grid-template-columns:38px 1fr 20px;gap:12px;min-height:96px}
+      .post-row h2{font-size:20px}
+      .post-row p{display:none}
+      .footer{font-size:9px}
+      .site-links{display:none}
+      .site-header{min-height:58px;padding:8px 18px;gap:8px}
+      .site-brand{font-size:15px;gap:8px}
+      .site-brand svg{width:25px;height:25px}
+      .mode-toggle{display:none}
+      .language-toggle{width:36px;height:38px;min-width:36px;padding:0;font-size:10px}
+      .site-menu{display:block;margin-left:auto;position:relative}
+      .site-menu summary{list-style:none;cursor:pointer;padding:11px 8px;font:400 11px 'IBM Plex Mono',monospace;text-transform:uppercase}
+      .site-menu summary::-webkit-details-marker{display:none}
+      .site-menu nav{position:absolute;right:0;top:100%;min-width:min(260px,calc(100vw - 36px));display:grid;gap:0;background:var(--c);border:1px solid var(--h);padding:8px 14px}
+      .site-menu a{padding:13px 0;color:var(--i);text-decoration:none;font:400 13px 'IBM Plex Mono',monospace;text-transform:uppercase;border-bottom:1px solid var(--h)}
+      .site-menu a:last-child{border:0}
+    }
+    @media(prefers-reduced-motion:reduce){.post-row{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header theme-light">
+    <a class="site-brand" href="index.html" aria-label="leftright.systems — inicio">
+      <svg aria-hidden="true" viewBox="0 0 717 814" fill="none">
+        <text style="transform:matrix(7.205,0,0,7.205,-110.745,662.516);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif">
+          <tspan x="0" y="0">&gt;</tspan>
+        </text>
+        <text style="transform:matrix(-7.205,0,0,7.205,828.396,913.031);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif">
+          <tspan x="0" y="0">&gt;</tspan>
+        </text>
+      </svg>
+      <span>leftright.systems</span>
+    </a>
+    <nav class="site-links" aria-label="Secciones">
+      <a href="index.html#s16">Contact</a>
+    </nav>
+    <details class="site-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Secciones mobile">
+        <a href="index.html#s16">Contact</a>
+      </nav>
+    </details>
+    <button class="language-toggle" type="button" aria-label="Cambiar a Español" title="English" onclick="location.href='blog-es.html'">ES</button>
+  </header>
+  <main class="deck">
+    <section class="slide" id="blog">
+      <div class="kicker">LRS · Blog</div>
+      <div class="blog-head">
+        <div>
+          <h1>News and Thoughts</h1>
+          <div class="mark"></div>
+        </div>
+        <div class="blog-intro">
+          <p class="lead">Consulting and implementation that turn concrete opportunities into working solutions.</p>
+          <div class="blog-detail">
+            <p>We identify opportunities, integrate AI with existing systems, and support adoption in production.</p>
+            <div class="blog-links">
+              <a class="blog-primary" href="mailto:info@leftright.systems?subject=AI%20pilot%20workshop">Let’s discuss a pilot <span aria-hidden="true">→</span></a>
+              <a class="blog-secondary" href="index.html#s14">See our work <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-list" aria-label="Entradas del blog">
+        <a class="post-row" href="#">
+          <span class="idx">01</span>
+          <h2>Título placeholder de la entrada</h2>
+          <p>Resumen placeholder del primer artículo del blog.</p>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="post-row" href="#">
+          <span class="idx">02</span>
+          <h2>Título placeholder de la entrada</h2>
+          <p>Resumen placeholder del segundo artículo del blog.</p>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="post-row" href="#">
+          <span class="idx">03</span>
+          <h2>Título placeholder de la entrada</h2>
+          <p>Resumen placeholder del tercer artículo del blog.</p>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="post-row" href="#">
+          <span class="idx">04</span>
+          <h2>Título placeholder de la entrada</h2>
+          <p>Resumen placeholder del cuarto artículo del blog.</p>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="footer">
+        <span>LEFT RIGHT SYSTEMS</span>
+        <span>BLOG · 01 / 01</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

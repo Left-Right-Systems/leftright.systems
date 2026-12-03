@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones? — Left Right Systems</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20717%20814%22%3E%0A%20%20%3Cellipse%20cx%3D%22358.5%22%20cy%3D%22407%22%20rx%3D%22340%22%20ry%3D%22340%22%20fill%3D%22%2310474A%22%2F%3E%0A%20%20%3Ctext%20style%3D%22transform%3Amatrix%287.205%2C0%2C0%2C7.205%2C-110.745%2C662.516%29%3Bfont-size%3A150px%3Bfill%3A%23E6EBE7%3Bfont-weight%3A500%3Bfont-family%3A%27Onest%27%2CArial%2Csans-serif%22%3E%0A%20%20%20%20%3Ctspan%20x%3D%220%22%20y%3D%220%22%3E%26gt%3B%3C%2Ftspan%3E%0A%20%20%3C%2Ftext%3E%0A%20%20%3Ctext%20style%3D%22transform%3Amatrix%28-7.205%2C0%2C0%2C7.205%2C828.396%2C913.031%29%3Bfont-size%3A150px%3Bfill%3A%23E6EBE7%3Bfont-weight%3A500%3Bfont-family%3A%27Onest%27%2CArial%2Csans-serif%22%3E%0A%20%20%20%20%3Ctspan%20x%3D%220%22%20y%3D%220%22%3E%26gt%3B%3C%2Ftspan%3E%0A%20%20%3C%2Ftext%3E%0A%3C%2Fsvg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Onest:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root{--c:#F2F4F1;--ca:#E6EBE7;--i:#111816;--m:#59635F;--h:#C8D0CC;--p:#165B5F;--pd:#10474A;--s:#C7E54A}
+    *{box-sizing:border-box}
+    html,body{width:100%;min-height:100%;margin:0}
+    body{background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif}
+    .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);color:var(--i);border-bottom:1px solid var(--h)}
+    .site-brand{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none;font:500 17px/1 Onest,Arial,sans-serif;white-space:nowrap}
+    .site-brand svg{width:28px;height:28px;color:var(--p)}
+    .site-links{display:flex;align-items:center;gap:25px;margin-left:auto}
+    .site-links a{color:inherit;text-decoration:none;font:400 10px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+    .site-links a:hover,.site-links a:focus-visible{color:var(--p);text-decoration:underline;text-underline-offset:5px}
+    .language-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:39px;height:40px;padding:0 7px;border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit;cursor:pointer;font:400 10px/1 'IBM Plex Mono',monospace;text-transform:uppercase}
+    .language-toggle:hover,.language-toggle:focus-visible{background:var(--p);color:#f1f5f2}
+    .article{width:min(100% - 48px,960px);margin:0 auto;padding:clamp(48px,9vh,104px) 0 64px}
+    .article-kicker{color:var(--p);font:400 13px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .article-title{max-width:15ch;margin:22px 0 0;font-size:clamp(48px,7vw,68px);line-height:.98;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+    .article-mark{width:64px;height:2px;margin-top:24px;background:var(--s)}
+    .article-subtitle{max-width:760px;margin:28px 0 0;color:var(--m);font-size:clamp(22px,2.4vw,30px);line-height:1.35;font-weight:400;text-wrap:balance}
+    .article-body{max-width:680px;margin:48px auto 0;font-size:18px;line-height:1.75}
+    .article-body p{margin:0 0 24px}
+    .article-body p:last-child{margin-bottom:0}
+    .back-link{display:inline-flex;align-items:center;gap:10px;margin-top:48px;color:var(--p);font-size:15px;font-weight:500;text-decoration:none}
+    .back-link:hover,.back-link:focus-visible{text-decoration:underline;text-underline-offset:5px}
+    .footer{display:flex;justify-content:space-between;gap:16px;margin:0 clamp(24px,5.4vw,90px);padding:12px 0 20px;border-top:1px solid var(--h);color:var(--m);font:400 12px/1.3 'IBM Plex Mono',monospace}
+    @media(max-width:700px){
+      .site-header{min-height:58px;padding:8px 18px;gap:8px}
+      .site-brand{font-size:15px;gap:8px}
+      .site-brand svg{width:25px;height:25px}
+      .site-links{display:none}
+      .language-toggle{width:36px;height:38px;min-width:36px;padding:0}
+      .article{width:calc(100% - 44px);padding:48px 0}
+      .article-title{font-size:clamp(42px,12vw,64px)}
+      .article-subtitle{margin-top:22px;font-size:21px}
+      .article-body{margin-top:36px;font-size:16px;line-height:1.7}
+      .footer{margin:0 22px;font-size:9px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="leftright.systems — inicio">
+      <svg aria-hidden="true" viewBox="0 0 717 814" fill="none">
+        <text style="transform:matrix(7.205,0,0,7.205,-110.745,662.516);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif">
+          <tspan x="0" y="0">&gt;</tspan>
+        </text>
+        <text style="transform:matrix(-7.205,0,0,7.205,828.396,913.031);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif">
+          <tspan x="0" y="0">&gt;</tspan>
+        </text>
+      </svg>
+      <span>leftright.systems</span>
+    </a>
+    <nav class="site-links" aria-label="Secciones">
+      <a href="index.html#s16">Contacto</a>
+      <a href="blog-es.html">Blog</a>
+    </nav>
+    <button class="language-toggle" type="button" aria-label="Switch to English" title="English" onclick="location.href='blog-en.html'">ES</button>
+  </header>
+  <main>
+    <article class="article">
+      <div class="article-kicker">LRS · Blog · 01</div>
+      <h1 class="article-title">Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones?</h1>
+      <div class="article-mark" aria-hidden="true"></div>
+      <!-- <p class="article-subtitle">Subtítulo placeholder para presentar la idea principal de este artículo.</p> -->
+      <div class="article-body">
+        <p>Supongamos que muchas personas llegan a ese campo y pocas pasan al siguiente. Ya sabemos dónde mirar. Ahora hay que ver qué pasa ahí. Tal vez les falta la constancia. Tal vez tienen la constancia y el nombre del campo no les dice qué dato buscar. O puede ser que hayan encontrado el número correcto y la app lo rechace porque tiene guiones. Podés ver la misma caída en el gráfico por cualquiera de esos motivos.</p>
+        <p>También está quien abre el formulario para ver qué le van a pedir y vuelve otro día con todo listo. Si la app guarda el borrador, esa pausa puede ser parte del trámite. Por eso conviene mirar qué pasa con el alta a lo largo de varios días. Alguien puede cerrar la app el lunes y terminar el miércoles.</p>
+        <p>En una encuesta de Baymard, el 17% de los compradores online estadounidenses dijo haber abandonado un pedido porque el checkout era demasiado largo o complicado. Para entender qué pasa en nuestro formulario, miraríamos qué errores se repiten en ese campo y veríamos a algunas personas intentar completarlo con la constancia a mano. Ahí podemos ver, por ejemplo, si todas buscan el dato en el mismo lugar. Baymard Institute</p>
+        <p>Si no sabemos en qué paso se interrumpe el trámite, podemos medir cuántas personas llegan a cada paso y cuántas avanzan. Si vemos la caída pero desconocemos la causa, podemos revisar los errores y observar cómo intentan resolver el campo. Si las pausas aparecen como abandonos, podemos vincular el inicio del trámite con la reanudación y el envío.</p>
+      </div>
+
+      <p class="article-subtitle">Qué puede resolver un recordatorio</p>
+      <div class="article-body">
+        <p>Volvamos al campo. Podemos ponerle el mismo nombre que tiene el dato en la constancia? Podemos mostrar un ejemplo al lado? Si aceptamos el mismo número con o sin guiones, la persona se ahorra un intento. Y si falta el documento, guardar lo que ya cargó y mostrarle dónde quedó resuelve parte del trabajo de volver.</p>
+        <p>En un experimento controlado con 65 participantes, Seckler y sus colegas compararon tres formularios con sus versiones rediseñadas. En dos de ellos, el tiempo medio para completar la tarea bajó de 113 a 85 segundos y de 105 a 70 segundos. En el tercero, la diferencia de tiempo no fue estadísticamente significativa. En los tres hicieron falta menos intentos de envío. <a href="https://research.google.com/pubs/archive/42513.pdf" target="_blank">Seckler et al., CHI 2014, tablas 3 y 6</a></p>
+        <p>Hay otro dato que sirve para pensar qué pasa cuando ayudamos a alguien a completar un trámite. En un ensayo aleatorizado sobre la solicitud de ayuda estudiantil FAFSA, un grupo recibió información personalizada y otro recibió esa información más ayuda para completar el formulario, incluida la precarga de datos fiscales. Entre los estudiantes dependientes que recibieron ayuda, la tasa de presentación fue 15,7 puntos porcentuales mayor que en el grupo de control. En el grupo que recibió solo información personalizada, el estudio no encontró una mejora medible. <a href="https://www.povertyactionlab.org/evaluation/role-application-assistance-and-information-college-decisions-results-hr-block-fafsa" target="_blank">Bettinger et al., 2012, resumen del ensayo en J-PAL</a></p>
+        <p>Si el nombre del campo es ambiguo, podemos usar el del documento y mostrar un ejemplo. Si se rechazan variantes válidas del mismo número, podemos ajustar la validación. Si al volver cuesta saber qué falta, podemos guardar el borrador e indicar el próximo paso.</p>
+      </div>
+
+      <p class="article-subtitle">Qué cambia si podés preguntar con tus palabras</p>
+      <div class="article-body">
+        <p>Con el campo mejor explicado, todavía puede quedar una duda. "Ya puse mi número al principio. Me están pidiendo el mismo de nuevo?". Para responder, sirve saber qué está dando de alta la persona y qué le pidió el formulario antes.</p>
+        <p>Si el alta es para una empresa y la persona ya cargó sus datos como representante, la ayuda podría decirle "El número que cargaste antes es el tuyo. Acá va el número fiscal de la empresa. Buscalo en la constancia emitida a nombre de la empresa". Si se está dando de alta a sí misma como proveedor, la respuesta cambia. Si todavía no sabemos a quién está registrando, podemos preguntárselo.</p>
+        <p>La IA puede interpretar la duda y explicar la regla que corresponde a ese caso. El dato que se pide, los formatos que se aceptan y las condiciones para enviar el formulario salen de las reglas del trámite. Para explicar este campo, alcanza con saber qué tipo de proveedor se está registrando y qué le pidieron a la persona en el paso anterior. Con eso se puede responder sin pedirle que pegue su número fiscal ni que suba la constancia al chat.</p>
+        <p>Si la duda que vemos siempre es "mi número o el de la empresa?", también podemos mostrar una explicación distinta según el tipo de alta. Eso se resuelve con una regla. Tiene más sentido probar una ayuda conversacional cuando aparecen varias preguntas sobre el mismo paso y la persona tiene que buscar entre distintas instrucciones para encontrar la que le sirve.</p>
+        <p>Si la duda es recurrente, podemos dejar una explicación junto al campo. Si hay varias preguntas posibles, podemos ofrecer ayuda en lenguaje natural. Si la respuesta depende de lo que la persona ya cargó, podemos usar ese dato para precisar la explicación o pedir una aclaración cuando falte.</p>
+      </div>
+
+      <p class="article-subtitle">Cómo sabríamos si funciona</p>
+      <div class="article-body">
+        <p>En la primera prueba A/B, compararíamos el formulario mejorado con dos formas de acceder a la misma información. En una versión, la persona ve instrucciones y ejemplos junto al campo. En la otra, puede hacer una pregunta y recibir una explicación basada en esas mismas instrucciones. Así probamos si poder formular la duda con sus palabras le permite avanzar.</p>
+        <p>Si encontramos una mejora, haríamos una segunda prueba. En ambas versiones la persona puede preguntar. Una respuesta se basa en el campo y las reglas del trámite. La otra usa además lo que la persona ya declaró, como el tipo de proveedor y su rol. Así podemos medir qué aporta adaptar la respuesta.</p>
+        <p>En cada prueba mantendríamos las mismas notificaciones. Asignaríamos una versión por trámite, de modo que si la persona guarda y vuelve se encuentre con la misma ayuda. Miraríamos cuántos envíos válidos hay por cada 100 trámites iniciados dentro de un plazo acorde al proceso. También revisaríamos los reintentos y las correcciones después del envío. Si llegan más formularios pero el equipo tiene que devolver más altas por errores, vale la pena revisar qué está explicando la ayuda. <a href="https://www.gov.uk/service-manual/measuring-completion-rate" target="_blank">GOV.UK Service Manual, Measuring completion rate</a></p>
+        <p>Si queremos saber qué aporta poder preguntar, podemos comparar las dos formas de ofrecer la ayuda. Si queremos saber qué aporta adaptar la respuesta, podemos comparar las dos versiones conversacionales. Si suben los envíos y también las devoluciones por errores, podemos revisar las respuestas que recibieron esas personas antes de ampliar la prueba.</p>
+      </div>
+
+      <p class="article-subtitle">Cómo podemos ayudarte con tu formulario</p>
+      <div class="article-body">
+        <ul>
+          <li>Ves que la gente deja el trámite y no sabés dónde ni por qué. Configuramos la medición por paso y revisamos los errores y los intentos de retomar para ubicar qué conviene corregir primero.</li>
+          <li>La gente se traba con los mismos campos o pierde el avance al volver. Mejoramos las instrucciones, las validaciones y la forma de guardar y retomar el trámite.</li>
+          <li>Las dudas dependen de cada caso y la ayuda fija queda corta. Integramos asistencia con IA dentro del formulario y probamos con un A/B si responder según lo que la persona ya cargó mejora la tasa de envíos válidos.</li>
+        </ul>
+
+        <p>Si tenés un trámite con un formulario, podemos revisar el recorrido y definir una primera intervención que se pueda medir.</p>
+      </div>
+
+      <a class="back-link" href="blog-es.html"><span aria-hidden="true">←</span> Volver al blog</a>
+    </article>
+  </main>
+  <footer class="footer">
+    <span>LEFT RIGHT SYSTEMS</span>
+    <span>BLOG · 01 / 01</span>
+  </footer>
+</body>
+</html>

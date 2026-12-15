@@ -9,7 +9,7 @@ The first question is **“¿Qué tarea querés mejorar?” / “What task would
 | Step | Español | English | Behavior |
 |---|---|---|---|
 | 1 | ¿Qué tarea querés mejorar? | What task would you like to improve? | Required short text. Examples may fill an editable answer. |
-| 2 | ¿Qué te gustaría mejorar primero? | What would you like to improve first? | Required single choice. Speed, manual work, errors, more cases, or other. Ask for a brief description if they choose other. |
+| 2 | ¿Qué te gustaría mejorar primero? | What would you like to improve first? | Required multiple-choice question. Speed, manual work, errors, more cases, or other. Ask for a brief description if they choose other. |
 | 3 | ¿Cómo resuelve hoy tu equipo un caso típico? | How does your team handle a typical case today? | Required text. Prompt for what starts the task, what the team checks and what counts as done. Ask for a sanitized example. |
 | 4 | ¿Qué suele cambiar de un caso a otro? | What usually changes from one case to the next? | Required single choice with an uncertainty option. If unsure, offer one optional question about a difficult case. |
 | 5 | ¿Ya usan IA en alguna parte de esta tarea? | Do you already use AI for any part of this task? | Optional. Yes, testing, tried and stopped, no, think it can be handled without AI, not sure, or skip. |
@@ -104,9 +104,10 @@ or richer server-side evidence storage remain external decisions.
 ### Choice and input design
 
 - Keep mutually exclusive answers as visible radio choices in a vertical list.
-- Use radio choices for improvement priority and review consent because each
-  question has one answer. Checkboxes are for independent secondary states
-  such as evidence unresolved or evidence unknown.
+- Use checkboxes for improvement priority because the visitor may select more
+  than one goal. Use radio choices for review consent because it has one
+  answer. Checkboxes also apply to independent secondary states such as
+  evidence unresolved or evidence unknown.
 - Default review consent to No. It says explicitly that no email will be asked.
   The Yes option asks for a new email and case review.
 - Use full-width choice cards with the brand 2px radius and clear selected

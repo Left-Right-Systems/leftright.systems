@@ -245,10 +245,17 @@ $aiUse = $answers['aiUse'];
 if ($task === '' || $workflow === '') {
     freeAuditJson(400, array('error' => 'missing_required_fields'));
 }
-if (!in_array($priority, array('speed', 'manual', 'errors', 'capacity', 'other'), true)) {
+if (!is_array($priority) || count($priority) < 1 || count($priority) > 5) {
     freeAuditJson(400, array('error' => 'invalid_priority'));
 }
-if ($priority === 'other' && $answers['priorityOther'] === '') {
+foreach ($priority as $priorityValue) {
+    if (!is_string($priorityValue) ||
+        !in_array($priorityValue, array('speed', 'manual', 'errors', 'capacity', 'other'), true)) {
+        freeAuditJson(400, array('error' => 'invalid_priority'));
+    }
+}
+$priority = array_values(array_unique($priority));
+if (in_array('other', $priority, true) && $answers['priorityOther'] === '') {
     freeAuditJson(400, array('error' => 'missing_priority_description'));
 }
 if (!in_array($variability, array('rules', 'interpretation', 'investigation', 'unknown'), true)) {
@@ -590,7 +597,14 @@ function freeAuditPriorityLabel($value, $language)
         'other' => 'Other'
     );
     $labels = $language === 'es' ? $es : $en;
-    return isset($labels[$value]) ? $labels[$value] : $value;
+    $values = is_array($value) ? array_values(array_unique($value)) : array($value);
+    $formatted = array();
+    foreach ($values as $item) {
+        if (isset($labels[$item])) {
+            $formatted[] = $labels[$item];
+        }
+    }
+    return count($formatted) ? implode(', ', $formatted) : ($language === 'es' ? 'No informado' : 'Not provided');
 }
 
 function freeAuditSourceLabel($value, $language)

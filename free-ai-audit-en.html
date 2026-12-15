@@ -159,11 +159,11 @@
         </label>
         <fieldset>
           <legend>What would you like to improve first?</legend>
-          <label><input type="radio" name="priority" value="speed" required> Resolve cases faster</label>
-          <label><input type="radio" name="priority" value="manual"> Reduce manual work</label>
-          <label><input type="radio" name="priority" value="errors"> Prevent errors</label>
-          <label><input type="radio" name="priority" value="capacity"> Handle more cases</label>
-          <label><input type="radio" name="priority" value="other"> Other</label>
+          <label><input type="checkbox" name="priority" value="speed"> Resolve cases faster</label>
+          <label><input type="checkbox" name="priority" value="manual"> Reduce manual work</label>
+          <label><input type="checkbox" name="priority" value="errors"> Prevent errors</label>
+          <label><input type="checkbox" name="priority" value="capacity"> Handle more cases</label>
+          <label><input type="checkbox" name="priority" value="other"> Other</label>
           <label>Brief description if you chose Other
             <input name="priority_other">
           </label>
@@ -506,27 +506,32 @@
       }
 
       function renderPriority() {
-        setHeader('What would you like to improve first?','Choose one option.','Question 2 of 7');
+        setHeader('What would you like to improve first?','Choose one or more options.','Question 2 of 7');
         const choices=[
           ['speed','Resolve cases faster'],['manual','Reduce manual work'],['errors','Prevent errors'],['capacity','Handle more cases'],['other','Other']
         ];
+        if(!Array.isArray(state.priority)) state.priority=[];
         const list=el('fieldset','choice-list');
         choices.forEach(([value,label])=>{
           const row=el('label');
-          const radio=el('input');
-          radio.type='radio';radio.name='priority';radio.value=value;radio.checked=state.priority===value;
-          radio.addEventListener('change',()=>{
-            state.priority=value;
-            otherWrap.hidden=value!=='other';
-            if(value!=='other') otherInput.value='';
-            if(value==='other') otherInput.focus();
+          const checkbox=el('input');
+          checkbox.type='checkbox';checkbox.name='priority';checkbox.value=value;checkbox.checked=state.priority.includes(value);
+          checkbox.addEventListener('change',()=>{
+            if(checkbox.checked){
+              if(!state.priority.includes(value)) state.priority.push(value);
+            }else{
+              state.priority=state.priority.filter(item=>item!==value);
+              if(value==='other') otherInput.value='';
+            }
+            otherWrap.hidden=!state.priority.includes('other');
+            if(value==='other'&&checkbox.checked) otherInput.focus();
           });
-          row.append(radio,document.createTextNode(label));
+          row.append(checkbox,document.createTextNode(label));
           list.appendChild(row);
         });
         chat.appendChild(list);
         const otherWrap=el('div','follow-up');
-        otherWrap.hidden=state.priority!=='other';
+        otherWrap.hidden=!state.priority.includes('other');
         const label=el('label');
         label.appendChild(document.createTextNode('Brief description'));
         const otherInput=el('input','answer-field');
@@ -540,9 +545,9 @@
         const error=el('p','error');
         chat.appendChild(error);
         addActions(()=>{
-          if(!state.priority){error.textContent='Choose a priority.';return;}
-          if(state.priority==='other'&&!otherInput.value.trim()){error.textContent=copy.otherRequired;otherInput.focus();return;}
-          state.priorityOther=state.priority==='other'?otherInput.value.trim():'';
+          if(!state.priority.length){error.textContent='Choose at least one priority.';return;}
+          if(state.priority.includes('other')&&!otherInput.value.trim()){error.textContent=copy.otherRequired;otherInput.focus();return;}
+          state.priorityOther=state.priority.includes('other')?otherInput.value.trim():'';
           finishEditOr('flow');
         },()=>goBack());
       }
@@ -693,12 +698,16 @@
       }
 
       function priorityLabel() {
-        if(state.priority==='speed') return 'Resolve cases faster';
-        if(state.priority==='manual') return 'Reduce manual work';
-        if(state.priority==='errors') return 'Prevent errors';
-        if(state.priority==='capacity') return 'Handle more cases';
-        if(state.priority==='other') return `Other: ${state.priorityOther||'Not provided'}`;
-        return 'Not provided';
+        const selected=Array.isArray(state.priority)?state.priority:[];
+        const labels={
+          speed:'Resolve cases faster',
+          manual:'Reduce manual work',
+          errors:'Prevent errors',
+          capacity:'Handle more cases'
+        };
+        const values=selected.filter(value=>value!=='other').map(value=>labels[value]).filter(Boolean);
+        if(selected.includes('other')) values.push(`Other: ${state.priorityOther||'Not provided'}`);
+        return values.length?values.join(', '):'Not provided';
       }
       function variabilityLabel() {
         if(state.variability==='rules') return 'Almost every case follows the same steps';
@@ -908,7 +917,7 @@
           email:textValue(state.email),
           answers:{
             task:textValue(state.task),
-            priority:state.priority||'speed',
+            priority:Array.isArray(state.priority)?state.priority:[],
             priorityOther:textValue(state.priorityOther),
             workflow:textValue(state.flow),
             variability:state.variability||'unknown',
@@ -1155,7 +1164,9 @@
             email:String(values.get('email')||''),
             answers:{
               task,
-              priority:String(values.get('priority')||'speed'),
+              priority:(()=>{
+                return values.getAll('priority');
+              })(),
               priorityOther:String(values.get('priority_other')||''),
               workflow,
               variability:String(values.get('variability')||'unknown'),

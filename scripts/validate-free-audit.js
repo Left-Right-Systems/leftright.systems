@@ -125,6 +125,7 @@ checkOrder(english, [
 for (const [html, label] of [[spanish, 'Spanish'], [english, 'English']]) {
   check(/<input name="task" required>/.test(html), `${label}: fallback task field is not required`);
   check(html.includes('name="priority"') && html.includes('type="checkbox"'), `${label}: fallback priority must allow multiple choices`);
+  check(html.includes('Array.isArray(state.priority)') || html.includes('Array.isArray(state.priority)'), `${label}: multi-select priority state missing`);
   check(/<textarea name="flow" required>/.test(html), `${label}: fallback workflow field is not required`);
   check(html.includes("fallbackEmail.required = selected?.value === 'yes'") || html.includes("fallbackEmail.required=selected?.value==='yes'"), `${label}: fallback reply email is not conditional on review consent`);
 

@@ -698,8 +698,8 @@ function freeAuditBuildBody($payload)
     $evidence = $answers['evidence'];
     $result = $payload['preliminaryResult'];
     $priority = freeAuditPriorityLabel($answers['priority'], $language);
-    if ($answers['priority'] === 'other') {
-        $priority .= ': ' . $answers['priorityOther'];
+    if (is_array($answers['priority']) && in_array('other', $answers['priority'], true)) {
+        $priority .= ' — ' . $answers['priorityOther'];
     }
     if ($language === 'es') {
         $lines = array(

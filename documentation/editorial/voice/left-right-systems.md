@@ -48,7 +48,7 @@ to implement, what to measure and what to avoid.
 ## Open decisions
 
 - Final voseo and punctuation rules.
-- Final free audit scope and conditions.
+- Email CTA subject and destination.
 - Approval of the publication CTA.
 - Whether each article is for blog, LinkedIn or both.
 

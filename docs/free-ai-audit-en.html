@@ -247,6 +247,27 @@
       let history = [];
       let sessionStarted=false;
 
+      function getSubmissionRequestId(){
+        const key='leftright-free-audit-request-id-en';
+        try{
+          const saved=window.sessionStorage.getItem(key);
+          if(saved&&/^FA-[A-Za-z0-9_-]{20,80}$/.test(saved)) return saved;
+        }catch(error){}
+        let suffix='';
+        try{
+          if(window.crypto&&window.crypto.getRandomValues){
+            const bytes=new Uint8Array(18);
+            window.crypto.getRandomValues(bytes);
+            suffix=Array.from(bytes,value=>value.toString(16).padStart(2,'0')).join('');
+          }
+        }catch(error){}
+        if(!suffix) suffix=`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+        const requestId=`FA-${suffix.replace(/[^A-Za-z0-9_-]/g,'').slice(0,80)}`;
+        try{window.sessionStorage.setItem(key,requestId);}catch(error){}
+        return requestId;
+      }
+      const submissionRequestId=getSubmissionRequestId();
+
       const copy = {
         back:'Back',
         next:'Continue',
@@ -828,6 +849,7 @@
         const body=[
           'Review request - free process diagnostic',
           '',
+          `Request ID: ${submissionRequestId}`,
           `Task: ${textValue(state.task)}`,
           `Priority: ${priorityLabel()}`,
           `Current workflow: ${textValue(state.flow)}`,
@@ -860,36 +882,44 @@
       function buildSubmissionPayload(){
         const result=buildResult();
         return {
+          request_id:submissionRequestId,
           language:'en',
-          page:'free-ai-audit',
+          source_page:'free-ai-audit-en.html',
           email:textValue(state.email),
           answers:{
             task:textValue(state.task),
-            priority:priorityLabel(),
+            priority:state.priority||'speed',
+            priorityOther:textValue(state.priorityOther),
             workflow:textValue(state.flow),
-            variability:variabilityLabel(),
+            variability:state.variability||'unknown',
             difficultCase:textValue(state.difficult),
-            evidence:{
-              workflow:textValue(state.workflowEvidence),
-              workflowSource:evidenceSourceLabel('workflow'),
-              workflowStatus:evidenceIndicatorLabel('workflow'),
-              difficultCase:textValue(state.difficultEvidence),
-              difficultCaseSource:evidenceSourceLabel('difficult'),
-              difficultCaseStatus:evidenceIndicatorLabel('difficult')
-            },
-            aiUse:aiUseLabel(),
+            aiUse:state.aiUse||'skip',
             aiTool:textValue(state.aiTool),
             tools:textValue(state.tools),
-            approvals:textValue(state.approvals)
+            approvals:textValue(state.approvals),
+            evidence:{
+              workflow:textValue(state.workflowEvidence),
+              workflowSource:state.workflowEvidenceSource||'',
+              workflowStatus:evidenceStatus('workflow'),
+              difficultCase:textValue(state.difficultEvidence),
+              difficultCaseSource:state.difficultEvidenceSource||'',
+              difficultCaseStatus:evidenceStatus('difficult')
+            }
           },
-          preliminaryResult:result,
-          submittedAt:new Date().toISOString()
+          preliminaryResult:{
+            finding:result.finding,
+            evidence:result.evidence,
+            verify:result.verify,
+            measurement:result.measurement,
+            approvalConstraint:result.approvalConstraint
+          }
         };
       }
 
       function buildCopyText(){
         const payload=buildSubmissionPayload();
         return [
+          `Request ID: ${payload.request_id}`,
           `Task: ${payload.answers.task}`,
           `Priority: ${payload.answers.priority}`,
           `Workflow: ${payload.answers.workflow}`,
@@ -929,8 +959,8 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
-        chat.appendChild(el('p','notice','Privacy: answers are prepared in your device and included only in the email draft you control. They are not sent or stored automatically by this site.'));
-        chat.appendChild(el('p','privacy','Opening the draft lets you review it and send it from your email app. This page cannot confirm that the email was received.'));
+        chat.appendChild(el('p','notice','Privacy: answers are prepared on your device. Without a configured endpoint they remain under your control in the email draft; with an endpoint they are sent only when the endpoint is called.'));
+        chat.appendChild(el('p','privacy','Opening the draft lets you review it and send it from your email app. Success is shown only when the endpoint confirms acceptance; an uncertain outcome must not be retried blindly.'));
         const actions=el('div','actions');
         const edit=el('button','secondary','Edit answers');
         edit.type='button';
@@ -953,6 +983,12 @@
               status.textContent='Automatic copy failed. Use the email draft or select the preview.';
             }
           });
+          const mailtoFallback=el('button','secondary','Open email draft');
+          mailtoFallback.type='button';
+          mailtoFallback.addEventListener('click',()=>{
+            trackEvent('review_draft_opened',{delivery:'mailto',source:'endpoint_fallback'});
+            window.location.href=buildMailto();
+          });
 
           submit.addEventListener('click',async()=>{
             const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
@@ -973,20 +1009,40 @@
                 headers:{'Content-Type':'application/json','Accept':'application/json'},
                 body:JSON.stringify(buildSubmissionPayload())
               });
-              if(!response.ok) throw new Error('Submission failed');
-              status.className='submission-status';
-              status.textContent='Review accepted. We will reply to the email you provided.';
-              trackEvent('review_submitted',{delivery:'endpoint'});
-              trackEvent('review_sent',{delivery:'endpoint',status:'accepted'});
+              let data={};
+              try{data=await response.json();}catch(error){data={};}
+              if(response.ok&&data.status==='accepted'){
+                status.className='submission-status';
+                status.textContent='Review accepted. We will reply to the email you provided.';
+                submit.disabled=true;
+                submit.textContent='Accepted';
+                trackEvent('review_submitted',{delivery:'endpoint'});
+                trackEvent('review_sent',{delivery:'endpoint',status:'accepted'});
+                return;
+              }
+              if(data.status==='confirmed_failed'&&data.retry_allowed===true){
+                status.className='submission-status error-status';
+                status.textContent='The server confirmed that delivery failed. Your answers remain available; you can retry with the same request ID.';
+                submit.disabled=false;
+                submit.textContent='Retry submission';
+                trackEvent('review_submission_failed',{delivery:'endpoint',outcome:'confirmed_failed'});
+                return;
+              }
+              status.className='submission-status error-status';
+              status.textContent='The delivery outcome could not be confirmed. Do not resend or discard the answers; keep them and use copy or the email draft.';
+              submit.disabled=true;
+              submit.textContent='Uncertain outcome';
+              trackEvent('review_submission_failed',{delivery:'endpoint',outcome:data.status==='uncertain'?'uncertain':'unknown'});
             }catch(error){
               status.className='submission-status error-status';
-              status.textContent='The review could not be sent. Your answers remain available; retry or copy them.';
-              trackEvent('review_submission_failed',{delivery:'endpoint'});
-              submit.disabled=false;
-              submit.textContent='Retry submission';
+              status.textContent='It could not be confirmed whether delivery arrived. Do not resend or discard the answers; keep them and use copy or the email draft.';
+              trackEvent('review_submission_failed',{delivery:'endpoint',outcome:'uncertain'});
+              submit.disabled=true;
+              submit.textContent='Uncertain outcome';
             }
           });
           actions.appendChild(copy);
+          actions.appendChild(mailtoFallback);
           actions.appendChild(submit);
         } else {
           chat.appendChild(el('p','privacy','You did not request review, so no email draft is offered.'));
@@ -1064,22 +1120,53 @@
         const body=[...values.entries()].map(([key,value])=>`${key}: ${value}`).join('\n');
         const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
         if(endpoint){
+          const workflowUnresolved=values.get('workflow_evidence_unresolved')==='true';
+          const workflowUnknown=values.get('workflow_evidence_unknown')==='true';
+          const difficultUnresolved=values.get('difficult_evidence_unresolved')==='true';
+          const difficultUnknown=values.get('difficult_evidence_unknown')==='true';
+          const workflowStatus=workflowUnresolved&&workflowUnknown?'unresolved_and_unknown'
+            :workflowUnresolved?'unresolved'
+            :workflowUnknown?'unknown'
+            :(values.get('workflow_evidence')||values.get('workflow_evidence_source'))?'provided'
+            :'not_provided';
+          const difficultStatus=difficultUnresolved&&difficultUnknown?'unresolved_and_unknown'
+            :difficultUnresolved?'unresolved'
+            :difficultUnknown?'unknown'
+            :(values.get('difficult_evidence')||values.get('difficult_evidence_source'))?'provided'
+            :'not_provided';
+          const task=String(values.get('task')||'');
+          const workflow=String(values.get('flow')||'');
           const payload={
+            request_id:submissionRequestId,
             language:'en',
-            page:'free-ai-audit',
+            source_page:'free-ai-audit-en.html',
             email:String(values.get('email')||''),
             answers:{
-              ...Object.fromEntries(values.entries()),
+              task,
+              priority:String(values.get('priority')||'speed'),
+              priorityOther:String(values.get('priority_other')||''),
+              workflow,
+              variability:String(values.get('variability')||'unknown'),
+              difficultCase:String(values.get('difficult_case')||''),
+              aiUse:String(values.get('ai_use')||'skip'),
+              aiTool:String(values.get('ai_tool')||''),
+              tools:String(values.get('tools')||''),
+              approvals:String(values.get('approvals')||''),
               evidence:{
                 workflow:String(values.get('workflow_evidence')||''),
                 workflowSource:String(values.get('workflow_evidence_source')||''),
-                workflowUnresolved:values.get('workflow_evidence_unresolved')==='true',
-                workflowUnknown:values.get('workflow_evidence_unknown')==='true',
+                workflowStatus,
                 difficultCase:String(values.get('difficult_evidence')||''),
                 difficultCaseSource:String(values.get('difficult_evidence_source')||''),
-                difficultCaseUnresolved:values.get('difficult_evidence_unresolved')==='true',
-                difficultCaseUnknown:values.get('difficult_evidence_unknown')==='true'
+                difficultCaseStatus:difficultStatus
               }
+            },
+            preliminaryResult:{
+              finding:'Submitted from the fallback form; the conversational result was not generated.',
+              evidence:[`Task: ${task}`,`Workflow: ${workflow}`],
+              verify:'Review the complete answers before recommending a solution.',
+              measurement:'Define a representative measure with LeftRight Systems.',
+              approvalConstraint:'Approval constraints must be identified before actions are executed.'
             }
           };
           trackEvent('review_submit_requested',{delivery:'endpoint',source:'fallback'});
@@ -1087,14 +1174,27 @@
             method:'POST',
             headers:{'Content-Type':'application/json','Accept':'application/json'},
             body:JSON.stringify(payload)
-          }).then(response=>{
-            if(!response.ok) throw new Error('Submission failed');
-            trackEvent('review_submitted',{delivery:'endpoint',source:'fallback'});
-            trackEvent('review_sent',{delivery:'endpoint',status:'accepted',source:'fallback'});
-            alert('Review accepted. We will reply to the email you provided.');
+          }).then(async response=>{
+            let data={};
+            try{data=await response.json();}catch(error){}
+            if(response.ok&&data.status==='accepted'){
+              trackEvent('review_submitted',{delivery:'endpoint',source:'fallback'});
+              trackEvent('review_sent',{delivery:'endpoint',status:'accepted',source:'fallback'});
+              alert('Review accepted. We will reply to the email you provided.');
+            }else if(data.status==='confirmed_failed'&&data.retry_allowed===true){
+              trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'confirmed_failed'});
+              alert('The server confirmed that delivery failed. Retry with the same request ID or use the email draft.');
+            }else{
+              const submitButton=form.querySelector('[type="submit"]');
+              if(submitButton) submitButton.disabled=true;
+              trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
+              alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the email draft.');
+            }
           }).catch(()=>{
-            trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback'});
-            alert('The review could not be sent. Retry or use the email draft.');
+            const submitButton=form.querySelector('[type="submit"]');
+            if(submitButton) submitButton.disabled=true;
+            trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
+            alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the email draft.');
           });
         }else{
           trackEvent('review_submit_requested',{delivery:'mailto',source:'fallback'});

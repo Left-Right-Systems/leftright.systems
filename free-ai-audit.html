@@ -247,6 +247,27 @@
       let history = [];
       let sessionStarted = false;
 
+      function getSubmissionRequestId() {
+        const key = 'leftright-free-audit-request-id-es';
+        try {
+          const saved = window.sessionStorage.getItem(key);
+          if (saved && /^FA-[A-Za-z0-9_-]{20,80}$/.test(saved)) return saved;
+        } catch (error) {}
+        let suffix = '';
+        try {
+          if (window.crypto && window.crypto.getRandomValues) {
+            const bytes = new Uint8Array(18);
+            window.crypto.getRandomValues(bytes);
+            suffix = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (error) {}
+        if (!suffix) suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+        const requestId = `FA-${suffix.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80)}`;
+        try { window.sessionStorage.setItem(key, requestId); } catch (error) {}
+        return requestId;
+      }
+      const submissionRequestId = getSubmissionRequestId();
+
       const copy = {
         back: 'Atrás',
         next: 'Continuar',
@@ -922,6 +943,7 @@
         const body = [
           'Solicitud de revisión - diagnóstico gratuito',
           '',
+          `Request ID: ${submissionRequestId}`,
           `Tarea: ${textValue(state.task)}`,
           `Prioridad: ${priorityLabel()}`,
           `Cómo resuelve hoy el equipo: ${textValue(state.flow)}`,
@@ -954,36 +976,44 @@
       function buildSubmissionPayload() {
         const result = buildResult();
         return {
+          request_id: submissionRequestId,
           language: 'es',
-          page: 'free-ai-audit',
+          source_page: 'free-ai-audit.html',
           email: textValue(state.email),
           answers: {
             task: textValue(state.task),
-            priority: priorityLabel(),
+            priority: state.priority || 'speed',
+            priorityOther: textValue(state.priorityOther),
             workflow: textValue(state.flow),
-            variability: variabilityLabel(),
+            variability: state.variability || 'unknown',
             difficultCase: textValue(state.difficult),
-            evidence: {
-              workflow: textValue(state.workflowEvidence),
-              workflowSource: evidenceSourceLabel('workflow'),
-              workflowStatus: evidenceIndicatorLabel('workflow'),
-              difficultCase: textValue(state.difficultEvidence),
-              difficultCaseSource: evidenceSourceLabel('difficult'),
-              difficultCaseStatus: evidenceIndicatorLabel('difficult')
-            },
-            aiUse: aiUseLabel(),
+            aiUse: state.aiUse || 'skip',
             aiTool: textValue(state.aiTool),
             tools: textValue(state.tools),
-            approvals: textValue(state.approvals)
+            approvals: textValue(state.approvals),
+            evidence: {
+              workflow: textValue(state.workflowEvidence),
+              workflowSource: state.workflowEvidenceSource || '',
+              workflowStatus: evidenceStatus('workflow'),
+              difficultCase: textValue(state.difficultEvidence),
+              difficultCaseSource: state.difficultEvidenceSource || '',
+              difficultCaseStatus: evidenceStatus('difficult')
+            }
           },
-          preliminaryResult: result,
-          submittedAt: new Date().toISOString()
+          preliminaryResult: {
+            finding: result.finding,
+            evidence: result.evidence,
+            verify: result.verify,
+            measurement: result.measurement,
+            approvalConstraint: result.approvalConstraint
+          }
         };
       }
 
       function buildCopyText() {
         const payload = buildSubmissionPayload();
         return [
+          `Request ID: ${payload.request_id}`,
           `Tarea: ${payload.answers.task}`,
           `Prioridad: ${payload.answers.priority}`,
           `Recorrido: ${payload.answers.workflow}`,
@@ -1027,8 +1057,8 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
-        chat.appendChild(el('p', 'notice', 'Privacidad: las respuestas se preparan en tu dispositivo y se incluyen solo en el borrador de email que vos controlás. No se envían ni se almacenan automáticamente en este sitio.'));
-        chat.appendChild(el('p', 'privacy', 'Al abrir el borrador, podés revisarlo y enviarlo desde tu app de correo. Esta página no puede confirmar que el email fue recibido.'));
+        chat.appendChild(el('p', 'notice', 'Privacidad: las respuestas se preparan en tu dispositivo. Sin un endpoint configurado quedan bajo tu control en el borrador de email; con un endpoint solo se envían al llamarlo.'));
+        chat.appendChild(el('p', 'privacy', 'Al abrir el borrador, podés revisarlo y enviarlo desde tu app de correo. El éxito se muestra solo cuando el endpoint confirma aceptación; un fallo incierto no permite reintentar ciegamente.'));
 
         const actions = el('div', 'actions');
         const edit = el('button', 'secondary', 'Editar respuestas');
@@ -1053,6 +1083,12 @@
               status.textContent = 'No se pudo copiar automáticamente. Usá el borrador de email o seleccioná la vista previa.';
             }
           });
+          const mailtoFallback = el('button', 'secondary', 'Abrir borrador de correo');
+          mailtoFallback.type = 'button';
+          mailtoFallback.addEventListener('click', () => {
+            trackEvent('review_draft_opened', { delivery: 'mailto', source: 'endpoint_fallback' });
+            window.location.href = buildMailto();
+          });
 
           submit.addEventListener('click', async () => {
             const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
@@ -1074,20 +1110,40 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(buildSubmissionPayload())
               });
-              if (!response.ok) throw new Error('Submission failed');
-              status.className = 'submission-status';
-              status.textContent = 'Revisión aceptada. Te responderemos al email indicado.';
-              trackEvent('review_submitted', { delivery: 'endpoint' });
-              trackEvent('review_sent', { delivery: 'endpoint', status: 'accepted' });
+              let data = {};
+              try { data = await response.json(); } catch (error) { data = {}; }
+              if (response.ok && data.status === 'accepted') {
+                status.className = 'submission-status';
+                status.textContent = 'Revisión aceptada. Te responderemos al email indicado.';
+                submit.disabled = true;
+                submit.textContent = 'Aceptada';
+                trackEvent('review_submitted', { delivery: 'endpoint' });
+                trackEvent('review_sent', { delivery: 'endpoint', status: 'accepted' });
+                return;
+              }
+              if (data.status === 'confirmed_failed' && data.retry_allowed === true) {
+                status.className = 'submission-status error-status';
+                status.textContent = 'El servidor confirmó que el envío falló. Tus respuestas siguen disponibles; podés reintentar con el mismo identificador.';
+                submit.disabled = false;
+                submit.textContent = 'Reintentar envío';
+                trackEvent('review_submission_failed', { delivery: 'endpoint', outcome: 'confirmed_failed' });
+                return;
+              }
+              status.className = 'submission-status error-status';
+              status.textContent = 'No se pudo confirmar el resultado del envío. No reenvíes ni descartes las respuestas; conservalas y usá copiar o el borrador de correo.';
+              submit.disabled = true;
+              submit.textContent = 'Resultado incierto';
+              trackEvent('review_submission_failed', { delivery: 'endpoint', outcome: data.status === 'uncertain' ? 'uncertain' : 'unknown' });
             } catch (error) {
               status.className = 'submission-status error-status';
-              status.textContent = 'No pudimos enviar la revisión. Tus respuestas siguen disponibles; reintentá o copiá las respuestas.';
-              trackEvent('review_submission_failed', { delivery: 'endpoint' });
-              submit.disabled = false;
-              submit.textContent = 'Reintentar envío';
+              status.textContent = 'No se pudo confirmar si el envío llegó. No reenvíes ni descartes las respuestas; conservalas y usá copiar o el borrador de correo.';
+              trackEvent('review_submission_failed', { delivery: 'endpoint', outcome: 'uncertain' });
+              submit.disabled = true;
+              submit.textContent = 'Resultado incierto';
             }
           });
           actions.appendChild(copy);
+          actions.appendChild(mailtoFallback);
           actions.appendChild(submit);
         } else {
           chat.appendChild(el('p', 'privacy', 'No solicitaste revisión, por lo que no se ofrece un borrador de email.'));
@@ -1165,22 +1221,53 @@
         const body = [...values.entries()].map(([key,value]) => `${key}: ${value}`).join('\n');
         const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
         if (endpoint) {
+          const workflowUnresolved = values.get('workflow_evidence_unresolved') === 'true';
+          const workflowUnknown = values.get('workflow_evidence_unknown') === 'true';
+          const difficultUnresolved = values.get('difficult_evidence_unresolved') === 'true';
+          const difficultUnknown = values.get('difficult_evidence_unknown') === 'true';
+          const workflowStatus = workflowUnresolved && workflowUnknown ? 'unresolved_and_unknown'
+            : workflowUnresolved ? 'unresolved'
+            : workflowUnknown ? 'unknown'
+            : (values.get('workflow_evidence') || values.get('workflow_evidence_source')) ? 'provided'
+            : 'not_provided';
+          const difficultStatus = difficultUnresolved && difficultUnknown ? 'unresolved_and_unknown'
+            : difficultUnresolved ? 'unresolved'
+            : difficultUnknown ? 'unknown'
+            : (values.get('difficult_evidence') || values.get('difficult_evidence_source')) ? 'provided'
+            : 'not_provided';
+          const task = String(values.get('task') || '');
+          const workflow = String(values.get('flow') || '');
           const payload = {
+            request_id: submissionRequestId,
             language: 'es',
-            page: 'free-ai-audit',
+            source_page: 'free-ai-audit.html',
             email: String(values.get('email') || ''),
             answers: {
-              ...Object.fromEntries(values.entries()),
+              task,
+              priority: String(values.get('priority') || 'speed'),
+              priorityOther: String(values.get('priority_other') || ''),
+              workflow,
+              variability: String(values.get('variability') || 'unknown'),
+              difficultCase: String(values.get('difficult_case') || ''),
+              aiUse: String(values.get('ai_use') || 'skip'),
+              aiTool: String(values.get('ai_tool') || ''),
+              tools: String(values.get('tools') || ''),
+              approvals: String(values.get('approvals') || ''),
               evidence: {
                 workflow: String(values.get('workflow_evidence') || ''),
                 workflowSource: String(values.get('workflow_evidence_source') || ''),
-                workflowUnresolved: values.get('workflow_evidence_unresolved') === 'true',
-                workflowUnknown: values.get('workflow_evidence_unknown') === 'true',
+                workflowStatus,
                 difficultCase: String(values.get('difficult_evidence') || ''),
                 difficultCaseSource: String(values.get('difficult_evidence_source') || ''),
-                difficultCaseUnresolved: values.get('difficult_evidence_unresolved') === 'true',
-                difficultCaseUnknown: values.get('difficult_evidence_unknown') === 'true'
+                difficultCaseStatus: difficultStatus
               }
+            },
+            preliminaryResult: {
+              finding: 'Respuesta enviada desde el formulario alternativo; no se generó el resultado conversacional.',
+              evidence: [`Tarea: ${task}`, `Recorrido: ${workflow}`],
+              verify: 'Revisar las respuestas completas antes de recomendar una solución.',
+              measurement: 'Definir una medida representativa con LeftRight Systems.',
+              approvalConstraint: 'Las restricciones de aprobación deben identificarse antes de ejecutar acciones.'
             }
           };
           trackEvent('review_submit_requested', { delivery: 'endpoint', source: 'fallback' });
@@ -1188,14 +1275,27 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload)
-          }).then(response => {
-            if (!response.ok) throw new Error('Submission failed');
+          }).then(async response => {
+            let data = {};
+            try { data = await response.json(); } catch (error) {}
+            if (response.ok && data.status === 'accepted') {
             trackEvent('review_submitted', { delivery: 'endpoint', source: 'fallback' });
             trackEvent('review_sent', { delivery: 'endpoint', status: 'accepted', source: 'fallback' });
             alert('Revisión aceptada. Te responderemos al email indicado.');
+            } else if (data.status === 'confirmed_failed' && data.retry_allowed === true) {
+              trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback', outcome: 'confirmed_failed' });
+              alert('El servidor confirmó que el envío falló. Podés reintentar con el mismo identificador o usar el borrador de email.');
+            } else {
+              const submitButton = form.querySelector('[type="submit"]');
+              if (submitButton) submitButton.disabled = true;
+              trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback', outcome: 'uncertain' });
+              alert('No se pudo confirmar el resultado del envío. No reenvíes ni descartes las respuestas; conservá el borrador de email.');
+            }
           }).catch(() => {
-            trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback' });
-            alert('No pudimos enviar la revisión. Podés reintentar o usar el borrador de email.');
+            const submitButton = form.querySelector('[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback', outcome: 'uncertain' });
+            alert('No se pudo confirmar el resultado del envío. No reenvíes ni descartes las respuestas; conservá el borrador de email.');
           });
         } else {
           trackEvent('review_submit_requested', { delivery: 'mailto', source: 'fallback' });

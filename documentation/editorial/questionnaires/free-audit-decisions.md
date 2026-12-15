@@ -33,6 +33,44 @@ Show the preliminary result before requesting contact details. If the visitor re
 
 The current bilingual proof of concept still prepares a mailto draft. This document records the approved target behavior. Preserve `noindex,nofollow,noarchive` and the ordinary HTML fallback during implementation.
 
+## P3 implementation boundary
+
+P3 uses `server/php/free-audit.php` only as a PHP-capable hosted endpoint. It
+is not expected to run in the static `docs/` deployment. The public endpoint
+URL placeholder is `https://api.leftright.systems/free-audit.php`; the HTML
+attribute `data-submission-endpoint` remains empty until a real hosted URL is
+approved and configured.
+
+The endpoint uses exact allowed origins, JSON and payload-size limits,
+normalized allowed fields and values, an IP rate limit, request-ID
+idempotency, private delivery and duplicate logs, and native authenticated
+SMTP with STARTTLS or SMTP over TLS. The private PHP config or environment
+variables hold SMTP credentials outside the public web root. Config examples
+contain placeholders only.
+
+The browser creates one request ID per browser session and reuses it for
+endpoint retries. Success is shown only after an `accepted` JSON response.
+Confirmed SMTP failures allow retry with the same ID. Ambiguous network or
+`uncertain` outcomes disable blind resend and preserve the answers, copy text
+and mailto fallback.
+
+Private runtime paths should be outside `DOCUMENT_ROOT`, such as
+`/var/www/private/leftright-free-audit/`. Delivery logs contain only request
+ID, UTC timestamp, language, source page and status. Duplicate logs record
+`duplicate_no_resend` or payload mismatch without answers or email.
+
+Reconciliation:
+
+- `accepted`: do not resend; reconcile only if provider records are needed.
+- `confirmed_failed`: safe to retry once with the same request ID.
+- `uncertain`: search the SMTP/provider and mailbox evidence using the request
+  ID in the subject; do not resend blindly or mark accepted without evidence.
+- Duplicate and mismatch attempts are logged and rejected.
+
+Use `FREE_AUDIT_SMTP_MOCK=1` with
+`FREE_AUDIT_SMTP_MOCK_RESULT=accepted|confirmed_failed|uncertain` for local
+mock tests. Mock mode must be disabled before live delivery.
+
 ## Evidence and measurement
 
 Earlier questions can frame later answers. Relevant branches and a short core flow reduce the number of questions each visitor must answer. Completion rates for this particular questionnaire still need measurement. Track first answer, workflow description, result shown, and review sent separately for each language. [Pew Research Center](https://www.pewresearch.org/writing-survey-questions/) · [GOV.UK Forms routes](https://www.forms.service.gov.uk/about/using-routes) · [Cochrane questionnaire review](https://www.cochrane.org/evidence/MR000008/how-can-response-postal-or-web-questionnaires-be-increased)

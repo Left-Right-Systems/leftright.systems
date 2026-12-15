@@ -103,6 +103,61 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
   unconfigured.
 - The pinned Conversational Form 1.0.2 assets remain unchanged.
 
+## P3 delivery status
+
+P3 is implemented locally without credentials, deployment or live email:
+
+- [`../../../../server/php/free-audit.php`](../../../../server/php/free-audit.php)
+  is the PHP POST endpoint. It does not belong in the static `docs/` location.
+- Public browser endpoint placeholder:
+  `https://api.leftright.systems/free-audit.php`
+- Allowed browser origins: `https://leftright.systems`,
+  `https://www.leftright.systems`, and local preview origins configured only
+  for development (for example `http://localhost:8000`).
+- SMTP supports native sockets for `tls://` or STARTTLS plus authenticated
+  `AUTH LOGIN`. The real endpoint may use environment variables or a private
+  PHP config outside the public web root.
+- Private config examples are in
+  [`../../../../server/config/free-audit.config.example.php`](../../../../server/config/free-audit.config.example.php)
+  and
+  [`../../../../server/config/free-audit.env.example`](../../../../server/config/free-audit.env.example).
+- The populated config and SMTP credentials are never committed. Set
+  `FREE_AUDIT_PRIVATE_CONFIG` to an absolute private config path or set
+  `FREE_AUDIT_PRIVATE_DIR` plus the `FREE_AUDIT_SMTP_*` environment variables.
+- Private runtime files belong under a hosting directory outside
+  `DOCUMENT_ROOT`, for example
+  `/var/www/private/leftright-free-audit/`:
+  delivery log `/var/www/private/leftright-free-audit/log/delivery.log.jsonl`,
+  duplicate log `/var/www/private/leftright-free-audit/log/duplicates.log.jsonl`,
+  request-id locks `/var/www/private/leftright-free-audit/locks/`,
+  and IP counters `/var/www/private/leftright-free-audit/rate/`.
+- `From` is `LeftRight Systems <diagnostico@leftright.systems>`, `To` is
+  `info@leftright.systems`, and `Reply-To` is the validated visitor email.
+- The delivery log contains only `request_id`, UTC `timestamp`, `language`,
+  `source_page` and `status`. Delivery statuses are `accepted`,
+  `confirmed_failed`, or `uncertain`.
+
+### P3 setup
+
+1. Provision the PHP endpoint on a PHP-capable host outside the static docs
+   deployment. Do not assume BanaHosting executes PHP from `docs/`.
+2. Copy the PHP config example to an absolute private path outside
+   `DOCUMENT_ROOT`, replace placeholders, set permissions to restrict access,
+   and point `FREE_AUDIT_PRIVATE_CONFIG` to it.
+3. Alternatively export the `FREE_AUDIT_SMTP_*`, private-directory and allowed
+   origins variables documented in the env example.
+4. Set `data-submission-endpoint` in both HTML copies to the real public HTTPS
+   endpoint when approved. It remains empty for this P3 handoff.
+5. Add the real hosted URL to CORS allowed origins and verify the Origin exact
+   match. The static pages must not contain a guessed endpoint.
+6. Test mock delivery first:
+   set `FREE_AUDIT_SMTP_MOCK=1` and choose
+   `FREE_AUDIT_SMTP_MOCK_RESULT=accepted|confirmed_failed|uncertain`.
+   Remove mock mode before live SMTP verification.
+7. Reconcile provider/SMTP evidence against `request_id` and the exact subject
+   containing that ID. Never resend an `accepted` or `uncertain` request.
+   Retry a `confirmed_failed` request only with the same request ID.
+
 ## Do not change without approval
 
 - Do not index or add the page to navigation unless requested.

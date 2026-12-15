@@ -126,3 +126,23 @@ remain unchanged.
   retried submissions.
 - The provider, verified sender, Reply-To behavior and retention policy are
   not yet configured.
+
+## P3 delivery implementation status
+
+P3 is complete as a local implementation and remains undeployed. The PHP
+endpoint validates origin, JSON size, fields, values and source page; applies
+an IP rate limit and a request-ID lock; writes private JSONL delivery and
+duplicate logs; and sends through native SMTP or a mock result. Credentials
+and private runtime paths are not stored in Git.
+
+The public endpoint URL placeholder is
+`https://api.leftright.systems/free-audit.php`. The static
+`data-submission-endpoint` remains empty until a real PHP-capable host and URL
+are configured. Allowed origins and private setup are documented in
+`AGENT_HANDOFF.md` and `free-audit-decisions.md`. BanaHosting's static
+`docs/` location must not be assumed to execute PHP.
+
+Uncertain or accepted outcomes cannot be retried by the browser or endpoint:
+accepted and uncertain locks prevent resend; confirmed failures may be retried
+with the same request ID. Delivery reconciliation uses the private request-ID
+delivery log and the SMTP/provider record for the matching subject.

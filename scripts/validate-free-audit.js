@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { spawnSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 const failures = [];
@@ -47,6 +48,12 @@ for (const [relativePath, label] of pages) {
   check(html.includes('function buildSubmissionPayload'), `${label}: submission payload builder missing`);
   check(html.includes('mailto:info@leftright.systems'), `${label}: mailto recipient missing`);
   check(html.includes('fetch(endpoint'), `${label}: optional endpoint POST missing`);
+  check(html.includes('sessionStorage') && html.includes('submissionRequestId'), `${label}: session request ID missing`);
+  check(/request_id\s*:\s*submissionRequestId/.test(html), `${label}: request ID missing from submission payload`);
+  check(html.includes('status === \'accepted\'') || html.includes('data.status===\'accepted\''), `${label}: accepted-only success handling missing`);
+  check(html.includes('confirmed_failed'), `${label}: confirmed-failure handling missing`);
+  check(html.includes('Uncertain outcome') || html.includes('Resultado incierto') || html.includes('uncertain'), `${label}: uncertain-outcome handling missing`);
+  check(html.includes('Abrir borrador de correo') || html.includes('Open email draft'), `${label}: mailto fallback action missing`);
   check(html.includes('name="workflow_evidence"'), `${label}: workflow evidence input missing`);
   check(html.includes('name="workflow_evidence_source"'), `${label}: workflow evidence source missing`);
   check(html.includes('name="workflow_evidence_unresolved"'), `${label}: workflow unresolved indicator missing`);
@@ -148,6 +155,39 @@ pairs.forEach(([rootAsset, docsAsset]) => {
 });
 
 check(!fs.existsSync(path.join(root, 'sitemap.xml')) && !fs.existsSync(path.join(root, 'docs/sitemap.xml')), 'A questionnaire page is unexpectedly exposed by a sitemap file');
+
+const endpointPath = 'server/php/free-audit.php';
+const endpoint = read(endpointPath);
+check(endpoint.includes('REQUEST_METHOD'), 'P3 endpoint: method validation missing');
+check(endpoint.includes('HTTP_ORIGIN'), 'P3 endpoint: Origin/CORS validation missing');
+check(endpoint.includes('payload_too_large'), 'P3 endpoint: payload-size rejection missing');
+check(endpoint.includes('invalid_request_id'), 'P3 endpoint: request ID validation missing');
+check(endpoint.includes('invalid_language'), 'P3 endpoint: language validation missing');
+check(endpoint.includes('invalid_email'), 'P3 endpoint: email validation missing');
+check(endpoint.includes('invalid_answer_fields'), 'P3 endpoint: allowed-answer field validation missing');
+check(endpoint.includes("status' => 'accepted"), 'P3 endpoint: accepted status missing');
+check(endpoint.includes("status' => 'confirmed_failed"), 'P3 endpoint: confirmed-failure status missing');
+check(endpoint.includes("status' => 'uncertain"), 'P3 endpoint: uncertain status missing');
+check(endpoint.includes('freeAuditSendSmtp'), 'P3 endpoint: native SMTP adapter missing');
+check(endpoint.includes('AUTH LOGIN'), 'P3 endpoint: authenticated SMTP missing');
+check(endpoint.includes('STARTTLS'), 'P3 endpoint: STARTTLS support missing');
+check(endpoint.includes('delivery.log.jsonl'), 'P3 endpoint: private delivery log missing');
+check(endpoint.includes('duplicates.log.jsonl'), 'P3 endpoint: duplicate/no-resend log missing');
+check(endpoint.includes('locks'), 'P3 endpoint: idempotency lock directory missing');
+check(endpoint.includes("duplicate_no_resend"), 'P3 endpoint: duplicate/no-resend behavior missing');
+
+const phpConfigExample = read('server/config/free-audit.config.example.php');
+const envExample = read('server/config/free-audit.env.example');
+check(phpConfigExample.includes('SMTP_PASSWORD_PLACEHOLDER'), 'P3 PHP config example: password placeholder missing');
+check(phpConfigExample.includes('/absolute/path/outside/public-web-root'), 'P3 PHP config example: private location documentation missing');
+check(envExample.includes('SMTP_PASSWORD_PLACEHOLDER'), 'P3 env example: password placeholder missing');
+check(!/smtp_password\s*=\s*(?!SMTP_PASSWORD_PLACEHOLDER)[^\r\n]+/i.test(envExample), 'P3 env example may contain a live password');
+check(!phpConfigExample.includes('smtp.gmail.com'), 'P3 config example unexpectedly contains a provider credential suggestion');
+
+const php = spawnSync('php', ['-l', endpointPath], { cwd: root, encoding: 'utf8' });
+if (!php.error && php.status !== null) {
+  check(php.status === 0, `P3 endpoint PHP syntax: ${String(php.stderr || php.stdout).trim()}`);
+}
 
 try {
   const packageJson = JSON.parse(read('package.json'));

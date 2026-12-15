@@ -1,1 +1,4 @@
 node_modules/
+server/config/free-audit.config.php
+server/config/free-audit.env
+**/*.env.local

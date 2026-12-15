@@ -70,9 +70,11 @@
     .indicator-list legend{margin-bottom:6px;font-size:14px;font-weight:600}
     .indicator-list label{display:flex!important;align-items:flex-start;gap:8px;font-weight:400!important}
     .indicator-list input{width:18px;min-height:auto!important;height:18px;margin:2px 0 0}
-    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-    .suggestion-chip{min-height:38px;padding:8px 11px;border:1px solid var(--h);border-radius:2px;background:#fff;color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
-    .suggestion-chip:hover,.suggestion-chip:focus-visible{border-color:var(--p);background:var(--ca)}
+    .suggestion-label{margin:2px 0 8px;color:var(--m);font:500 10px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .suggestion-chip{min-height:40px;padding:9px 12px;border:1px solid var(--ca);border-radius:2px;background:var(--ca);color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
+    .suggestion-chip:hover{border-color:var(--p);background:#edf3f1}
+    .suggestion-chip:active{background:var(--p);color:#fff}
     .suggestion-chip:focus-visible,.primary:focus-visible,.secondary:focus-visible,.text-action:focus-visible,.submit-action:focus-visible,.copy-action:focus-visible,.answer-field:focus-visible{outline:2px solid var(--p);outline-offset:2px}
     .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
     .actions .primary{margin-left:auto}
@@ -363,6 +365,7 @@
 
       function addSuggestions(suggestions, input) {
         if (!suggestions || !suggestions.length) return;
+        chat.appendChild(el('p', 'suggestion-label', 'Opciones sugeridas — podés editarlas'));
         const chips = el('div', 'suggestion-chips');
         suggestions.forEach(suggestion => {
           const button = el('button', 'suggestion-chip', suggestion);

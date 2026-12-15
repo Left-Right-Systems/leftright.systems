@@ -3,9 +3,9 @@
 ## Objective
 
 Continue the implementation of the hidden bilingual free-audit experience for
-Left Right Systems. The first proof of concept is implemented; further work
-should improve completion quality, validation, accessibility and delivery,
-not replace the current architecture without approval.
+Left Right Systems. P0 is implemented on `feature/free-audit-questionnaire`;
+further work should improve delivery, validation and accessibility without
+changing the approved P0 behavior without approval.
 
 ## Source of truth
 
@@ -32,29 +32,51 @@ Read these files before changing the implementation:
 Matching root copies exist for the repository's current static-site workflow.
 Edit the `docs/` copies first, verify them, then mirror synchronized files.
 
-## Current behavior
+## P0 status
 
 - The page is not in the site menu.
 - The HTML includes `noindex,nofollow,noarchive`.
-- The conversational UI starts automatically.
-- The normal HTML form is a fallback and is visually hidden during library use.
-- Each text question has clickable suggestions.
-- Variability and priority use radio controls.
-- The final result is an orientation, not a compliance or security finding.
-- Submitting opens a pre-filled `mailto:` message for
-  `info@leftright.systems`.
-- No submission is stored or sent to a backend.
+- The Spanish and English implementations use the approved question order.
+- The first question asks for the task to improve.
+- Priority is a required single choice with Other and a brief description.
+- The workflow, variability, AI use, AI tool, tools and approvals follow the
+  approved branches.
+- Unknown variability asks one optional difficult-case question.
+- AI tool is asked only for Yes, Testing or Tried and stopped.
+- Tools and approvals are separate optional questions.
+- No and believe-it-can-be-done-without-AI offer Continue or Choose another
+  task. Choosing another task resets derived answers and returns to task.
+- Skip, uncertainty and unanswered approval requirements remain unknown.
+- The preliminary result appears before review consent or email.
+- Stable/rules, stable plus interpretation, investigation-heavy and unknown
+  findings preserve approval constraints.
+- The result includes finding, evidence used, what to verify and one measure.
+- Review consent is optional; a valid reply email appears only when review is
+  requested.
+- Answers have preview and edit controls before mailto submission.
+- Suggestions fill editable fields and do not auto-submit.
+- The ordinary HTML form remains the fallback.
+- Submission remains `mailto:` to `info@leftright.systems`; no backend or
+  database is used.
+- Sensitive-information and privacy notices are present in both languages.
 
-## Immediate priorities
+## P1 priorities
 
-1. Complete a browser test for every branch and submit state.
-2. Add accessible labels and keyboard testing to suggestion chips.
-3. Preserve custom input when a user types instead of selecting a suggestion.
-4. Decide whether `name` and `company` fields belong in the final implementation.
-5. Validate email format and required fields before the mailto is generated.
-6. Decide whether to send the response by email only or add secure storage.
-7. Replace hypothetical preliminary findings with approved diagnostic rules.
-8. Add a privacy notice and retention statement before backend or CRM storage.
+1. Decide and implement a server-side endpoint or hosted form handler.
+2. Decide provider, verified sender, Reply-To policy and retention period.
+3. Confirm accepted receipt and failure behavior.
+4. Retain answers on failure and offer retry.
+5. Complete browser, keyboard and screen-reader tests for both languages.
+6. Validate every required field and conditional email branch.
+7. Track first answer, workflow description, result shown and review sent by
+   language.
+
+## P2 priorities
+
+1. Add CRM or database storage only after P1 decisions are complete.
+2. Decide whether to index or add these pages to navigation.
+3. Add richer evidence inputs and evidence collection.
+4. Extend test coverage and continue completion-rate optimization.
 
 ## Do not change without approval
 

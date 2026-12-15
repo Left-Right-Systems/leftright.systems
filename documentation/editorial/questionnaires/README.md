@@ -18,25 +18,64 @@ The free-audit questionnaire has Spanish and English implementations:
 
 Both are excluded from the menu and marked `noindex,nofollow,noarchive`.
 
-It uses the pinned Conversational Form browser package and falls back to a
-normal HTML form if the library is unavailable. Submissions generate a
-pre-filled email for `info@leftright.systems` with the subject
-`Workshop de oportunidades`.
+## P0 implementation status
+
+The P0 flow is implemented on `feature/free-audit-questionnaire`. It preserves
+the pinned Conversational Form assets and the ordinary HTML fallback. P0 does
+not require a backend: a review request prepares a `mailto:` draft for
+`info@leftright.systems`; it does not store or automatically send answers.
+
+The exact implementation behavior is:
+
+1. Ask for the task before the priority and workflow.
+2. Ask the priority as one choice, with a required brief follow-up for Other.
+3. Ask for the current workflow, then variability, in that order.
+4. Ask one optional difficult-case question only for unknown variability.
+5. Ask existing-AI-use status. No, and believe-it-can-be-done-without-AI,
+   branch to Continue with this task or Choose another task.
+6. Ask the AI tool, step and unresolved result only for Yes, Testing or Tried
+   and stopped.
+7. Ask tools and approvals separately and optionally.
+8. Show a preliminary result with a finding, evidence used, what to verify and
+   one measurement before asking for review or contact.
+9. Apply stable/rules, stable plus interpretation, investigation-heavy,
+   unknown variability and approval constraints in the result.
+10. Ask for review consent. Request a valid reply email only when review is
+    requested.
+11. Preview all answers, allow field editing, and prepare a mailto draft.
+
+Suggestions fill editable fields but never submit them automatically. Switch to
+another task clears task-derived answers and restarts the task question.
+Sensitive-information and privacy notices are shown before review submission.
+
+## Remaining work
+
+### P1
+
+- Decide and configure a server-side endpoint or hosted form handler.
+- Confirm the verified sender and Reply-To policy.
+- Confirm receipt behavior and add a visible accepted/failure state.
+- Retain answers on failure and offer retry.
+- Decide provider and answer-retention policy.
+- Validate and test every branch in both languages.
+- Add completion metrics for first answer, workflow, result shown and review
+  sent separately by language.
+
+### P2
+
+- Add CRM or database storage only after P1 provider and retention decisions.
+- Public index/menu strategy for the hidden diagnostic pages.
+- Expanded evidence inputs and more detailed test coverage.
+- Accessibility audit and completion-rate optimization.
 
 ## Implemented structure
 
 1. Informational introduction explaining rules, workflows and agents.
-2. Conversational questions for:
-   - process to improve;
-   - current workflow;
-   - process variability;
-   - priority;
-   - tools and approvals;
-   - email.
-3. Clickable suggestions for every text question except email.
-4. One-choice controls for variability and priority.
-5. A preliminary, non-diagnostic report.
-6. A mailto CTA that includes the answers and source page.
+2. Approved bilingual question order with dynamic branching.
+3. Editable suggestion examples for text answers.
+4. Radio controls for every single-choice question.
+5. A preliminary result and required answer preview/edit flow.
+6. A mailto CTA that includes answers, result and source page.
 
 ## SEO and GEO strategy
 

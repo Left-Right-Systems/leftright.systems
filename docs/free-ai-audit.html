@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="googlebot" content="noindex,nofollow,noarchive">
   <title>Diagnóstico gratuito de procesos con IA — Left Right Systems</title>
-  <meta name="description" content="Diagnóstico inicial para identificar qué proceso conviene automatizar, qué tipo de solución encaja y qué controles necesita.">
+  <meta name="description" content="Diagnóstico inicial para identificar qué proceso conviene mejorar y qué enfoque encaja con el recorrido real.">
   <link rel="stylesheet" href="assets/conversational-form/conversational-form.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,29 @@
     .diagnostic-shell h2{margin:0 0 8px;font-size:24px}
     .diagnostic-shell>.note{margin:0 0 16px;color:var(--m);font-size:14px}
     #chat{min-height:510px}
+    .question-progress{margin:0 0 12px;color:var(--m);font:500 11px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    .question-title{margin:0 0 8px;font-size:26px;line-height:1.15}
+    .question-prompt{margin:0 0 18px;color:var(--m);line-height:1.5}
+    .answer-field{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--h);border-radius:4px;background:#fff;color:var(--i);font:16px Onest,Arial,sans-serif}
+    textarea.answer-field{min-height:110px;resize:vertical}
+    .choice-list{display:grid;gap:8px;margin:0 0 18px;padding:0;border:0}
+    .choice-list label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--h);border-radius:6px;background:#fff;cursor:pointer}
+    .choice-list input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--p)}
+    .follow-up{margin:14px 0 18px}
+    .follow-up label{display:grid;gap:6px;font-size:14px;font-weight:600}
+    .follow-up[hidden]{display:none}
+    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .suggestion-chip{min-height:38px;padding:8px 11px;border:1px solid var(--h);border-radius:20px;background:#fff;color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
+    .suggestion-chip:hover,.suggestion-chip:focus-visible{border-color:var(--p);background:var(--ca)}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .primary,.secondary,.text-action,.mailto-action{min-height:46px;padding:11px 16px;border:0;border-radius:3px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+    .primary,.mailto-action{background:var(--p);color:#fff}
+    .secondary{border:1px solid var(--h);background:#fff;color:var(--i)}
+    .text-action{border:0;background:transparent;color:var(--pd)}
+    .primary:hover,.primary:focus-visible,.mailto-action:hover,.mailto-action:focus-visible{background:var(--pd)}
+    .error{margin:8px 0 0;color:#9b2525;font-size:14px}
+    .notice{margin:16px 0;padding:12px;border:1px solid var(--h);border-left:3px solid var(--s);background:var(--ca);color:var(--i);font-size:13px;line-height:1.45}
+    .privacy{margin:14px 0 0;color:var(--m);font-size:12px;line-height:1.45}
     #diagnostic{display:grid;gap:14px}
     #diagnostic.cf-source-form{position:absolute!important;left:-100000px!important;top:-100000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
     #diagnostic label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -57,15 +80,19 @@
     #diagnostic fieldset label{display:flex;align-items:center;gap:8px;margin:8px 0}
     #diagnostic fieldset input{width:auto;min-height:auto}
     #diagnostic button{min-height:46px;border:0;border-radius:2px;background:var(--p);color:#fff;font:600 14px Onest,Arial,sans-serif;cursor:pointer}
-    #report{margin-top:16px;padding:16px;border-left:3px solid var(--s);background:var(--ca)}
-    #report h3{margin:0 0 8px}
-    #report ul{margin:0;padding-left:18px}
-    #report a{display:inline-block;margin-top:12px;color:var(--pd);font-weight:600}
-    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-    .suggestion-chip{min-height:38px;padding:8px 11px;border:1px solid var(--h);border-radius:20px;background:#fff;color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
-    .suggestion-chip:hover,.suggestion-chip:focus-visible{border-color:var(--p);background:var(--ca)}
+    .result-card{margin-top:4px;padding:16px;border:1px solid var(--h);border-left:3px solid var(--s);background:var(--ca)}
+    .result-card h3{margin:0 0 12px}
+    .result-card h4{margin:14px 0 6px}
+    .result-card p,.result-card li{line-height:1.48}
+    .result-card ul{margin:6px 0 12px;padding-left:18px}
+    .preview-list{margin:12px 0;padding:0;border-top:1px solid var(--h)}
+    .preview-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--h)}
+    .preview-row dt{font-weight:600;font-size:13px}
+    .preview-row dd{grid-column:1;margin:4px 0 0;color:var(--m);white-space:pre-wrap}
+    .preview-row button{grid-column:2;grid-row:1 / span 2;align-self:start}
     @media(max-width:900px){.layout{grid-template-columns:1fr;width:min(100% - 36px,680px);padding:36px 0}.diagnostic-shell{min-height:560px}#chat{min-height:460px}}
   </style>
+  <noscript><style>#chat{display:none!important}#diagnostic[hidden]{display:grid!important}#diagnostic.cf-source-form{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;opacity:1!important}</style></noscript>
 </head>
 <body>
   <header class="site-header">
@@ -94,185 +121,728 @@
       <h2>Diagnóstico de oportunidades</h2>
       <p class="note">Herramienta de orientación. No sustituye una auditoría técnica ni garantiza un resultado.</p>
       <div id="chat" aria-live="polite"></div>
-      <form id="diagnostic" hidden>
-        <label>¿Qué proceso querés mejorar?
-          <input name="process" cf-questions="¿Qué proceso querés mejorar?" required>
-        </label>
-        <label>¿Cómo lo resuelve hoy el equipo?
-          <textarea name="flow" cf-questions="Contame cómo se resuelve hoy un caso típico." required></textarea>
+
+      <form id="diagnostic" action="mailto:info@leftright.systems" method="post" enctype="text/plain" hidden>
+        <h3>Formulario alternativo</h3>
+        <label>¿Qué tarea querés mejorar?
+          <input name="task" required>
         </label>
         <fieldset>
-          <legend>¿Cuánto cambia el recorrido de un caso a otro?</legend>
-          <label><input type="radio" name="variability" value="rules" cf-questions="¿Cuánto cambia el recorrido de un caso a otro?" required> Casi siempre seguimos los mismos pasos</label>
-          <label><input type="radio" name="variability" value="interpretation"> Los pasos son parecidos, pero hay que interpretar lo que llega</label>
-          <label><input type="radio" name="variability" value="investigation"> Decidimos el siguiente paso según lo que encontramos</label>
-          <label><input type="radio" name="variability" value="depends"> Depende del caso</label>
-        </fieldset>
-        <fieldset>
-          <legend>¿Qué querés mejorar primero?</legend>
-          <label><input type="radio" name="priority" value="speed" cf-questions="¿Qué querés mejorar primero?" required> Resolver más rápido</label>
+          <legend>¿Qué te gustaría mejorar primero?</legend>
+          <label><input type="radio" name="priority" value="speed" required> Resolver más rápido</label>
           <label><input type="radio" name="priority" value="manual"> Reducir trabajo manual</label>
           <label><input type="radio" name="priority" value="errors"> Evitar errores</label>
           <label><input type="radio" name="priority" value="capacity"> Atender más casos</label>
+          <label><input type="radio" name="priority" value="other"> Otro</label>
+          <label>Descripción breve si elegiste Otro
+            <input name="priority_other">
+          </label>
         </fieldset>
-        <label>Herramientas y aprobaciones
-          <textarea name="systems" cf-questions="¿Con qué herramientas trabajan y qué decisiones requieren aprobación?"></textarea>
+        <label>¿Cómo resuelve hoy tu equipo un caso típico?
+          <textarea name="flow" required></textarea>
         </label>
-        <label>Email para responder
-          <input type="email" name="email" cf-questions="¿A qué email te podemos responder?" required>
+        <fieldset>
+          <legend>¿Qué suele cambiar de un caso a otro?</legend>
+          <label><input type="radio" name="variability" value="rules" required> Casi siempre sigue los mismos pasos</label>
+          <label><input type="radio" name="variability" value="interpretation"> Algunos pasos son similares pero requieren interpretación</label>
+          <label><input type="radio" name="variability" value="investigation"> El siguiente paso depende de una investigación</label>
+          <label><input type="radio" name="variability" value="unknown"> No estoy seguro / no sé cuánto cambia</label>
+        </fieldset>
+        <label>Opcional: contame brevemente un caso difícil o una excepción
+          <textarea name="difficult_case"></textarea>
         </label>
-        <button type="submit">Enviar para revisión</button>
+        <fieldset>
+          <legend>¿Ya usan IA en alguna parte de esta tarea?</legend>
+          <label><input type="radio" name="ai_use" value="yes"> Sí</label>
+          <label><input type="radio" name="ai_use" value="testing"> Estamos probando</label>
+          <label><input type="radio" name="ai_use" value="stopped"> Probamos y dejamos de usarla</label>
+          <label><input type="radio" name="ai_use" value="no"> No</label>
+          <label><input type="radio" name="ai_use" value="believes_without_ai"> Creemos que se puede resolver sin IA</label>
+          <label><input type="radio" name="ai_use" value="not_sure"> No estoy seguro</label>
+          <label><input type="radio" name="ai_use" value="skip"> Prefiero omitirlo</label>
+        </fieldset>
+        <label>¿Qué herramienta usaron, en qué paso y qué quedó pendiente?
+          <textarea name="ai_tool"></textarea>
+        </label>
+        <label>¿Qué herramientas usan en esta tarea?
+          <textarea name="tools"></textarea>
+        </label>
+        <label>¿Qué paso necesita aprobación?
+          <textarea name="approvals"></textarea>
+        </label>
+        <fieldset>
+          <legend>¿Querés que revisemos tu caso?</legend>
+          <label><input type="radio" name="review" value="yes"> Sí</label>
+          <label><input type="radio" name="review" value="no" checked> No</label>
+        </fieldset>
+        <label>Email válido para recibir una respuesta (solo si pedís revisión)
+          <input type="email" name="email">
+        </label>
+        <p class="notice"><strong>Información sensible:</strong> no incluyas contraseñas, secretos, datos personales, médicos, financieros ni otros datos sensibles. Saneá los ejemplos antes de enviarlos.</p>
+        <p class="privacy">Al solicitar revisión, tus respuestas se incluirán en un borrador de email para que vos decidas si enviarlo. No se envían ni se almacenan automáticamente en este sitio.</p>
+        <button type="submit">Preparar borrador por email</button>
       </form>
-      <section id="report" hidden aria-live="polite"></section>
     </aside>
   </main>
+
   <script src="assets/conversational-form/conversational-form.min.js"></script>
   <script>
-    const form = document.querySelector('#diagnostic');
-    const chat = document.querySelector('#chat');
-    const report = document.querySelector('#report');
-    const startButton = document.querySelector('#start-audit');
+    (function () {
+      const chat = document.querySelector('#chat');
+      const form = document.querySelector('#diagnostic');
+      const startButton = document.querySelector('#start-audit');
+      const state = {};
+      let current = 'task';
+      let editing = false;
+      let history = [];
 
-    function buildDiagnosis(values) {
-      const path = values.variability === 'rules'
-        ? 'Automatización convencional basada en reglas'
-        : values.variability === 'interpretation'
-          ? 'Workflow con una tarea de IA acotada'
-          : 'Agente con herramientas acotadas y límites de ejecución';
-      const priority = {
-        speed: 'resolver más rápido',
-        manual: 'reducir trabajo manual',
-        errors: 'evitar errores',
-        capacity: 'atender más casos'
-      }[values.priority] || 'acotar la mejora';
-      return { path, priority };
-    }
+      const copy = {
+        back: 'Atrás',
+        next: 'Continuar',
+        edit: 'Editar',
+        required: 'Esta respuesta es obligatoria.',
+        otherRequired: 'Agregá una descripción breve.',
+        validEmail: 'Ingresá un email válido.',
+        skip: 'Omitir',
+        resultNext: 'Siguiente',
+      };
 
-    function renderReport(values) {
-      const result = buildDiagnosis(values);
-      report.hidden = false;
-      report.replaceChildren();
-      const heading = document.createElement('h3');
-      heading.textContent = 'Orientación preliminar';
-      const paragraph = document.createElement('p');
-      paragraph.textContent = `El punto de partida sugerido es ${result.path}. La prioridad indicada es ${result.priority}. Antes de implementarlo, habría que validar el recorrido real, los permisos y cómo medir una resolución correcta.`;
-      const emailButton = document.createElement('a');
-      const body = [
-        'Consulta de diagnóstico',
-        '',
-        `Proceso: ${values.process}`,
-        `Cómo lo resuelve hoy: ${values.flow}`,
-        `Variabilidad: ${values.variability}`,
-        `Prioridad: ${values.priority}`,
-        `Herramientas y aprobaciones: ${values.systems || 'No informado'}`,
-        `Email de contacto: ${values.email}`,
-        `Orientación preliminar: ${result.path}`,
-        `Origen: free-ai-audit.html`
-      ].join('\n');
-      emailButton.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Workshop de oportunidades')}&body=${encodeURIComponent(body)}`;
-      emailButton.textContent = 'Enviar consulta por email';
-      report.append(heading, paragraph, emailButton);
-    }
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      renderReport(Object.fromEntries(new FormData(form)));
-    });
+      function textValue(value) {
+        return (value && String(value).trim()) ? String(value).trim() : 'No informado';
+      }
 
-    let wizard = null;
-    const suggestionGroups = [
-      { question: '¿Qué proceso querés mejorar?', suggestions: ['Atender reclamos de pedidos', 'Responder consultas comerciales', 'Procesar solicitudes de compra', 'Preparar reportes operativos'] },
-      { question: 'Contame cómo se resuelve hoy un caso típico.', suggestions: ['Una persona busca datos en varios sistemas', 'Se revisan reglas y excepciones manualmente', 'Se redacta una respuesta personalizada', 'Se deriva a otra persona para aprobar'] },
-      { question: '¿Cuánto cambia el recorrido de un caso a otro?', suggestions: ['Casi siempre seguimos los mismos pasos', 'Los pasos son parecidos, pero hay que interpretar lo que llega', 'Decidimos el siguiente paso según lo que encontramos', 'Depende del caso'] },
-      { question: '¿Qué querés mejorar primero?', suggestions: ['Resolver más rápido', 'Reducir trabajo manual', 'Evitar errores', 'Atender más casos'] },
-      { question: '¿Con qué herramientas trabajan y qué decisiones requieren aprobación?', suggestions: ['CRM y sistema de inventario', 'Correo y planilla de gestión', 'ERP y aprobaciones internas', 'Herramientas propias con permisos por rol'] },
-      { question: '¿A qué email te podemos responder?', suggestions: [] }
-    ];
+      function resetState() {
+        Object.keys(state).forEach(key => delete state[key]);
+        state.aiBranch = 'continue';
+        state.review = 'no';
+        history = [];
+        editing = false;
+        current = 'task';
+      }
 
-    function observeChatQuestions() {
-      const chatElement = document.querySelector('#chat');
-      if (!chatElement) return;
-      const observer = new MutationObserver(() => {
-        for (const paragraph of chatElement.querySelectorAll('p')) {
-          if (paragraph.dataset.suggestionsAdded) continue;
-          const group = suggestionGroups.find(item => paragraph.textContent.trim() === item.question);
-          if (!group || !group.suggestions.length) continue;
-          paragraph.dataset.suggestionsAdded = 'true';
-          const chips = document.createElement('div');
-          chips.className = 'suggestion-chips';
-          for (const suggestion of group.suggestions) {
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'suggestion-chip';
-            chip.textContent = suggestion;
-            chip.addEventListener('click', () => {
-              const input = chatElement.querySelector('input, textarea');
-              if (input) {
-                input.value = suggestion;
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                requestAnimationFrame(() => {
-                  chatElement.querySelector('cf-input-button')?.click();
-                });
-              } else {
-                const choice = [...chatElement.querySelectorAll('button, label, cf-radio-button')]
-                  .find(element => element.textContent.trim() === suggestion);
-                choice?.click();
-              }
-            });
-            chips.appendChild(chip);
+      function resetForNewTask() {
+        ['task','priority','priorityOther','flow','variability','difficult','aiUse','aiTool','tools','approvals','review','email','aiBranch']
+          .forEach(key => delete state[key]);
+        state.aiBranch = 'continue';
+        state.review = 'no';
+        history = [];
+        editing = false;
+        current = 'task';
+      }
+
+      function setHeader(title, prompt, progress) {
+        chat.replaceChildren();
+        if (progress) chat.appendChild(el('p', 'question-progress', progress));
+        chat.appendChild(el('h3', 'question-title', title));
+        if (prompt) chat.appendChild(el('p', 'question-prompt', prompt));
+      }
+
+      function addSuggestions(suggestions, input) {
+        if (!suggestions || !suggestions.length) return;
+        const chips = el('div', 'suggestion-chips');
+        suggestions.forEach(suggestion => {
+          const button = el('button', 'suggestion-chip', suggestion);
+          button.type = 'button';
+          button.addEventListener('click', () => {
+            input.value = suggestion;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+          });
+          chips.appendChild(button);
+        });
+        chat.appendChild(chips);
+      }
+
+      function addActions(onNext, onBack) {
+        const actions = el('div', 'actions');
+        if (onBack) {
+          const back = el('button', 'secondary', copy.back);
+          back.type = 'button';
+          back.addEventListener('click', onBack);
+          actions.appendChild(back);
+        }
+        const next = el('button', 'primary', editing ? copy.edit : copy.next);
+        next.type = 'button';
+        next.addEventListener('click', onNext);
+        actions.appendChild(next);
+        chat.appendChild(actions);
+      }
+
+      function finishEditOr(nextStep) {
+        if (editing) {
+          editing = false;
+          if (nextStep === 'difficult' || nextStep === 'aiTool') {
+            current = nextStep;
+          } else if (nextStep === 'email' && state.review === 'yes') {
+            current = 'email';
+          } else if (nextStep === 'finalNo') {
+            current = 'finalNo';
+          } else {
+            current = 'preview';
           }
-          paragraph.insertAdjacentElement('afterend', chips);
+          render();
+          return;
         }
-      });
-      observer.observe(chatElement, { childList: true, subtree: true });
-    }
+        history.push(current);
+        current = nextStep;
+        render();
+      }
 
-    function startConversation() {
-      document.querySelector('.diagnostic-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (wizard || !window.cf?.ConversationalForm) return;
-      form.hidden = true;
-      form.classList.add('cf-source-form');
-      wizard = new window.cf.ConversationalForm({
-        formEl: form,
-        context: chat,
-        theme: 'light',
-        showProgressBar: true,
-        hideUserInputOnNoneTextInput: true,
-        preventAutoFocus: false,
-        submitCallback: () => {
-          const values = Object.fromEntries(new FormData(form));
-          renderReport(values);
+      function goBack(defaultStep) {
+        if (editing) {
+          editing = false;
+          current = 'preview';
+          render();
+          return;
         }
-      });
-      window.cf.Dictionary.set('input-placeholder', 'human', 'Escribí tu respuesta aquí...');
-      window.cf.Dictionary.set('group-placeholder', 'human', 'Escribí para filtrar...');
-      window.cf.Dictionary.set('input-placeholder-error', 'human', 'Tu respuesta no es válida...');
-      window.cf.Dictionary.set('input-placeholder-required', 'human', 'Esta respuesta es obligatoria...');
-      window.cf.Dictionary.set('input-no-filter', 'human', 'No encontramos resultados para ‛{input-value}‛');
-      window.cf.Dictionary.set('user-reponse-and', 'human', ' y ');
-      window.cf.Dictionary.set('user-reponse-missing', 'human', 'Falta una respuesta...');
-      window.cf.Dictionary.set('user-reponse-missing-group', 'human', 'No seleccionaste ninguna opción...');
-      window.cf.Dictionary.set('input', 'robot', 'Escribí tu respuesta.');
-      window.cf.Dictionary.set('text', 'robot', 'Escribí tu respuesta.');
-      window.cf.Dictionary.set('textarea', 'robot', 'Escribí tu respuesta.');
-      window.cf.Dictionary.set('checkbox', 'robot', 'Podés seleccionar varias opciones.');
-      window.cf.Dictionary.set('name', 'robot', '¿Cómo te llamás?');
-      window.cf.Dictionary.set('email', 'robot', '¿Cuál es tu email?');
-      window.cf.Dictionary.set('password', 'robot', 'Escribí tu contraseña.');
-      window.cf.Dictionary.set('tel', 'robot', '¿Cuál es tu teléfono?');
-      window.cf.Dictionary.set('radio', 'robot', 'Elegí una de estas opciones.');
-      window.cf.Dictionary.set('select', 'robot', 'Elegí una de estas opciones.');
-      window.cf.Dictionary.set('file', 'robot', 'Seleccioná un archivo.');
-      observeChatQuestions();
-    }
+        if (history.length) {
+          current = history.pop();
+        } else if (defaultStep) {
+          current = defaultStep;
+        }
+        render();
+      }
 
-    startButton.addEventListener('click', startConversation);
-    if (window.cf?.ConversationalForm) {
+      function renderTask() {
+        setHeader('¿Qué tarea querés mejorar?', 'Algunas tareas se resuelven mejor con reglas simples o con un cambio en el proceso. Nombrá la tarea antes de hablar de una herramienta.', 'Pregunta 1 de 9');
+        const input = el('textarea', 'answer-field');
+        input.name = 'task';
+        input.placeholder = 'Por ejemplo: responder reclamos de pedidos';
+        input.value = state.task || '';
+        input.setAttribute('aria-label', '¿Qué tarea querés mejorar?');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.task = input.value);
+        addSuggestions(['Atender reclamos de pedidos','Responder consultas comerciales','Procesar solicitudes de compra','Preparar reportes operativos'], input);
+        const error = el('p', 'error');
+        chat.appendChild(error);
+        addActions(() => {
+          if (!input.value.trim()) { error.textContent = copy.required; input.focus(); return; }
+          state.task = input.value.trim();
+          finishEditOr('priority');
+        });
+        input.focus();
+      }
+
+      function renderPriority() {
+        setHeader('¿Qué te gustaría mejorar primero?', 'Elegí una opción.', 'Pregunta 2 de 9');
+        const choices = [
+          ['speed','Resolver más rápido'],
+          ['manual','Reducir trabajo manual'],
+          ['errors','Evitar errores'],
+          ['capacity','Atender más casos'],
+          ['other','Otro']
+        ];
+        const list = el('fieldset', 'choice-list');
+        choices.forEach(([value, label]) => {
+          const row = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = 'priority';
+          radio.value = value;
+          radio.checked = state.priority === value;
+          radio.addEventListener('change', () => {
+            state.priority = value;
+            otherWrap.hidden = value !== 'other';
+            if (value !== 'other') otherInput.value = '';
+            if (value === 'other') otherInput.focus();
+          });
+          row.append(radio, document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+
+        const otherWrap = el('div', 'follow-up');
+        otherWrap.hidden = state.priority !== 'other';
+        const label = el('label');
+        label.appendChild(document.createTextNode('Descripción breve'));
+        const otherInput = el('input', 'answer-field');
+        otherInput.value = state.priorityOther || '';
+        otherInput.placeholder = 'Qué mejora concreta buscás';
+        otherInput.setAttribute('aria-label', 'Descripción breve de la prioridad');
+        label.appendChild(otherInput);
+        otherWrap.appendChild(label);
+        chat.appendChild(otherWrap);
+        otherInput.addEventListener('input', () => state.priorityOther = otherInput.value);
+
+        const error = el('p', 'error');
+        chat.appendChild(error);
+        addActions(() => {
+          if (!state.priority) { error.textContent = 'Elegí una prioridad.'; return; }
+          if (state.priority === 'other' && !otherInput.value.trim()) { error.textContent = copy.otherRequired; otherInput.focus(); return; }
+          state.priorityOther = state.priority === 'other' ? otherInput.value.trim() : '';
+          finishEditOr('flow');
+        }, () => goBack());
+      }
+
+      function renderFlow() {
+        setHeader('¿Cómo resuelve hoy tu equipo un caso típico?', 'Indicá qué inicia la tarea, qué revisa el equipo y qué cuenta como terminado. Usá un ejemplo saneado.', 'Pregunta 3 de 9');
+        const input = el('textarea', 'answer-field');
+        input.placeholder = 'Qué inicia, qué revisa el equipo y qué cuenta como terminado';
+        input.value = state.flow || '';
+        input.setAttribute('aria-label', '¿Cómo resuelve hoy tu equipo un caso típico?');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.flow = input.value);
+        addSuggestions(['Una persona busca datos en varios sistemas','Se revisan reglas y excepciones manualmente','Se redacta una respuesta personalizada','Se deriva a otra persona para aprobar'], input);
+        const error = el('p', 'error');
+        chat.appendChild(error);
+        addActions(() => {
+          if (!input.value.trim()) { error.textContent = copy.required; input.focus(); return; }
+          state.flow = input.value.trim();
+          finishEditOr('variability');
+        }, () => goBack());
+        input.focus();
+      }
+
+      function renderVariability() {
+        setHeader('¿Qué suele cambiar de un caso a otro?', 'Elegí una opción.', 'Pregunta 4 de 9');
+        const choices = [
+          ['rules','Casi siempre sigue los mismos pasos'],
+          ['interpretation','Los pasos son parecidos, pero hay que interpretar lo que llega'],
+          ['investigation','Decidimos el siguiente paso según lo que encontramos'],
+          ['unknown','No estoy seguro / no sé cuánto cambia']
+        ];
+        const list = el('fieldset', 'choice-list');
+        choices.forEach(([value,label]) => {
+          const row = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = 'variability';
+          radio.value = value;
+          radio.checked = state.variability === value;
+          radio.addEventListener('change', () => state.variability = value);
+          row.append(radio, document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        const error = el('p', 'error');
+        chat.appendChild(error);
+        addActions(() => {
+          if (!state.variability) { error.textContent = 'Elegí una opción.'; return; }
+          finishEditOr(state.variability === 'unknown' ? 'difficult' : 'aiUse');
+        }, () => goBack());
+      }
+
+      function renderDifficult() {
+        setHeader('¿Qué suele cambiar en un caso difícil?', 'Esta pregunta es opcional.', 'Seguimiento por incertidumbre');
+        const input = el('textarea', 'answer-field');
+        input.placeholder = 'Contame brevemente un caso difícil o una excepción';
+        input.value = state.difficult || '';
+        input.setAttribute('aria-label', 'Caso difícil o excepción');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.difficult = input.value);
+        addSuggestions(['Una excepción cambia los datos obligatorios','Hay que investigar otra área','Hay documentos incompletos','Hay que decidir si se escala'], input);
+        addActions(() => {
+          state.difficult = input.value.trim();
+          finishEditOr('aiUse');
+        }, () => goBack());
+      }
+
+      function renderAiUse() {
+        setHeader('¿Ya usan IA en alguna parte de esta tarea?', 'Esta respuesta es opcional.', 'Pregunta 5 de 9');
+        const choices = [
+          ['yes','Sí'],
+          ['testing','Estamos probando'],
+          ['stopped','Probamos y dejamos de usarla'],
+          ['no','No'],
+          ['believes_without_ai','Creemos que se puede resolver sin IA'],
+          ['not_sure','No estoy seguro'],
+          ['skip','Omitir']
+        ];
+        const list = el('fieldset', 'choice-list');
+        choices.forEach(([value,label]) => {
+          const row = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = 'ai_use';
+          radio.value = value;
+          radio.checked = state.aiUse === value;
+          radio.addEventListener('change', () => {
+            state.aiUse = value;
+            if (value !== 'yes' && value !== 'testing' && value !== 'stopped') state.aiTool = '';
+          });
+          row.append(radio, document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        const notice = el('p', 'privacy', 'Podés omitirla; no saberlo o no haber usado IA no impide continuar.');
+        chat.appendChild(notice);
+        addActions(() => {
+          finishEditOr(nextAfterAiUse());
+        }, () => goBack());
+      }
+
+      function nextAfterAiUse() {
+        if (state.aiUse === 'yes' || state.aiUse === 'testing' || state.aiUse === 'stopped') return 'aiTool';
+        if (state.aiUse === 'no' || state.aiUse === 'believes_without_ai') return 'aiBranch';
+        return 'tools';
+      }
+
+      function renderAiBranch() {
+        setHeader(state.aiUse === 'no' ? 'No usan IA en esta tarea' : 'Prefieren resolverlo sin IA', 'Podés seguir con esta tarea o volver al principio con una tarea distinta.');
+        const list = el('fieldset', 'choice-list');
+        [
+          ['continue','Seguir con esta tarea'],
+          ['otherTask','Revisar otra tarea']
+        ].forEach(([value,label]) => {
+          const row = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = 'ai_branch';
+          radio.value = value;
+          radio.checked = (state.aiBranch || 'continue') === value;
+          radio.addEventListener('change', () => state.aiBranch = value);
+          row.append(radio, document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        addActions(() => {
+          if ((state.aiBranch || 'continue') === 'otherTask') {
+            resetForNewTask();
+            render();
+          } else {
+            finishEditOr('tools');
+          }
+        }, () => goBack());
+      }
+
+      function renderAiTool() {
+        setHeader('¿Qué herramienta usaron, en qué paso y qué quedó pendiente?', 'Esta respuesta es opcional.', 'Pregunta 6 de 9');
+        const input = el('textarea', 'answer-field');
+        input.placeholder = 'Herramienta, paso del recorrido y resultado pendiente';
+        input.value = state.aiTool || '';
+        input.setAttribute('aria-label', '¿Qué herramienta usaron, en qué paso y qué quedó pendiente?');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.aiTool = input.value);
+        addSuggestions(['ChatGPT al redactar respuestas; quedó pendiente validar datos','Copilot al preparar reportes; quedó pendiente la revisión final','Modelo interno al clasificar casos; quedó pendiente resolver excepciones'], input);
+        addActions(() => {
+          state.aiTool = input.value.trim();
+          finishEditOr('tools');
+        }, () => goBack());
+      }
+
+      function renderTools() {
+        setHeader('¿Qué herramientas usan en esta tarea?', 'Esta pregunta es opcional. Saltala si ya describiste las herramientas.', 'Pregunta 7a de 9');
+        const input = el('textarea', 'answer-field');
+        input.placeholder = 'CRM, correo, planilla, ERP u otras herramientas';
+        input.value = state.tools || '';
+        input.setAttribute('aria-label', '¿Qué herramientas usan en esta tarea?');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.tools = input.value);
+        addSuggestions(['CRM y sistema de inventario','Correo y planilla de gestión','ERP y herramientas internas','Herramientas propias con permisos por rol'], input);
+        addActions(() => {
+          state.tools = input.value.trim();
+          finishEditOr('approvals');
+        }, () => goBack());
+      }
+
+      function renderApprovals() {
+        setHeader('¿Qué paso necesita aprobación?', 'Esta pregunta es opcional. Si no respondes, las aprobaciones quedan como desconocidas.', 'Pregunta 7b de 9');
+        const input = el('textarea', 'answer-field');
+        input.placeholder = 'Qué decisión o acción requiere aprobación';
+        input.value = state.approvals || '';
+        input.setAttribute('aria-label', '¿Qué paso necesita aprobación?');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.approvals = input.value);
+        addSuggestions(['Aprobación antes de responder al cliente','Validación antes de modificar pedidos','Firma final antes de publicar un reporte','Permiso por rol para ejecutar pagos'], input);
+        addActions(() => {
+          state.approvals = input.value.trim();
+          finishEditOr('result');
+        }, () => goBack());
+      }
+
+      function priorityLabel() {
+        if (state.priority === 'speed') return 'Resolver más rápido';
+        if (state.priority === 'manual') return 'Reducir trabajo manual';
+        if (state.priority === 'errors') return 'Evitar errores';
+        if (state.priority === 'capacity') return 'Atender más casos';
+        if (state.priority === 'other') return `Otro: ${state.priorityOther || 'No informado'}`;
+        return 'No informado';
+      }
+
+      function variabilityLabel() {
+        if (state.variability === 'rules') return 'Casi siempre sigue los mismos pasos';
+        if (state.variability === 'interpretation') return 'Los pasos son parecidos, pero hay que interpretar lo que llega';
+        if (state.variability === 'investigation') return 'Decidimos el siguiente paso según lo que encontramos';
+        if (state.variability === 'unknown') return 'No estoy seguro / no sé cuánto cambia';
+        return 'No informado';
+      }
+
+      function aiUseLabel() {
+        const labels = {
+          yes:'Sí', testing:'Estamos probando', stopped:'Probamos y dejamos de usarla', no:'No',
+          believes_without_ai:'Creemos que se puede resolver sin IA', not_sure:'No estoy seguro', skip:'Omitido'
+        };
+        return labels[state.aiUse] || 'Desconocido';
+      }
+
+      function buildResult() {
+        let finding;
+        let verify;
+        let measurement;
+        if (state.variability === 'rules') {
+          finding = 'Los pasos parecen mayormente estables. La evidencia permite considerar primero reglas simples o una integración convencional que elimine pasos manuales.';
+          verify = 'Verificá con casos representativos si las entradas, las condiciones y el resultado terminado están definidos de forma consistente.';
+          measurement = 'Medí la mediana de tiempo por caso y la cantidad de derivaciones manuales en 10 casos antes y después.';
+        } else if (state.variability === 'interpretation') {
+          finding = 'Los pasos parecen mayormente estables, pero una parte requiere interpretar texto, documentos o contexto. Conviene probar una tarea acotada de IA dentro del workflow existente.';
+          verify = 'Verificá con casos representativos qué dato o decisión depende de interpretación y cuándo debe intervenir una persona.';
+          measurement = 'Medí el porcentaje de casos resueltos correctamente por el paso acotado sobre al menos 20 casos.';
+        } else if (state.variability === 'investigation') {
+          finding = 'El trabajo parece investigación-heavy: el siguiente paso cambia según lo que se descubre. Compará un caso típico con una excepción antes de considerar un agente con herramientas acotadas.';
+          verify = 'Verificá qué información puede descubrirse, qué herramientas pueden usarse y cómo se detiene o escala una investigación.';
+          measurement = 'Medí el porcentaje de casos resueltos sin escalamiento y el tiempo total por caso, separado para casos típicos y excepciones.';
+        } else {
+          finding = 'La variabilidad es desconocida. Falta evidencia para clasificar el caso como estable, interpretación o investigación. Compará casos típicos y excepciones antes de elegir.';
+          verify = 'Verificá con al menos 10 casos típicos y difíciles qué pasos cambian, qué datos faltan y qué resultado cuenta como correcto.';
+          measurement = 'Medí cuántos casos representativos pueden describirse de punta a punta y cuántos quedan sin clasificación.';
+        }
+
+        if (state.aiUse === 'no' || state.aiUse === 'believes_without_ai') {
+          finding += ' La preferencia expresada por resolverlo sin IA debe guiar las opciones consideradas.';
+        }
+        if (state.aiTool && (state.aiUse === 'yes' || state.aiUse === 'testing' || state.aiUse === 'stopped')) {
+          finding += ' También se considera la experiencia previa o actual y lo que quedó pendiente.';
+        }
+
+        const evidence = [
+          `Tarea: ${textValue(state.task)}`,
+          `Recorrido: ${textValue(state.flow)}`,
+          `Variabilidad: ${variabilityLabel()}`,
+          `Prioridad: ${priorityLabel()}`,
+          `Uso de IA: ${aiUseLabel()}`
+        ];
+        if (state.aiTool) evidence.push(`Herramienta y pendiente: ${textValue(state.aiTool)}`);
+        evidence.push(`Herramientas: ${textValue(state.tools)}`);
+        evidence.push(`Aprobaciones: ${textValue(state.approvals)}${state.approvals ? '' : ' (desconocidas)'}`);
+
+        let approvalConstraint = 'No hay una respuesta sobre aprobaciones. Antes de implementar, hay que identificar quién aprueba y qué acción puede ejecutar el sistema.';
+        if (state.approvals) approvalConstraint = `La recomendación debe preservar esta restricción: ${state.approvals.trim()}. Ninguna ejecución automática debería superar esa aprobación.`;
+
+        return { finding, evidence, verify, measurement, approvalConstraint };
+      }
+
+      function renderResult() {
+        const result = buildResult();
+        setHeader('Resultado preliminar');
+        const card = el('article', 'result-card');
+        card.appendChild(el('h3', null, 'Hallazgo'));
+        card.appendChild(el('p', null, result.finding));
+        card.appendChild(el('h4', null, 'Evidencia usada'));
+        const evidenceList = el('ul');
+        result.evidence.forEach(item => evidenceList.appendChild(el('li', null, item)));
+        card.appendChild(evidenceList);
+        card.appendChild(el('h4', null, 'Qué verificar'));
+        card.appendChild(el('p', null, result.verify));
+        card.appendChild(el('p', null, result.approvalConstraint));
+        card.appendChild(el('h4', null, 'Una medida para probar'));
+        card.appendChild(el('p', null, result.measurement));
+        chat.appendChild(card);
+        addActions(() => finishEditOr('review'), () => goBack());
+      }
+
+      function renderReview() {
+        setHeader('¿Querés que revisemos tu caso?', 'Es opcional. Si respondés que no, no te pediremos un email.', 'Después del resultado');
+        const list = el('fieldset', 'choice-list');
+        [
+          ['yes','Sí, quiero enviar el caso para revisión'],
+          ['no','No por ahora']
+        ].forEach(([value,label]) => {
+          const row = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = 'review';
+          radio.value = value;
+          radio.checked = (state.review || 'no') === value;
+          radio.addEventListener('change', () => state.review = value);
+          row.append(radio, document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        addActions(() => {
+          if (!state.review) state.review = 'no';
+          finishEditOr(state.review === 'yes' ? 'email' : 'finalNo');
+        }, () => goBack());
+      }
+
+      function renderEmail() {
+        setHeader('¿Qué email válido permite recibir la respuesta?', 'Solo lo usamos como dirección de contacto en el borrador de revisión.');
+        const input = el('input', 'answer-field');
+        input.type = 'email';
+        input.placeholder = 'nombre@empresa.com';
+        input.value = state.email || '';
+        input.setAttribute('autocomplete', 'email');
+        input.setAttribute('aria-label', 'Email válido para recibir una respuesta');
+        chat.appendChild(input);
+        input.addEventListener('input', () => state.email = input.value);
+        chat.appendChild(el('p', 'notice', 'Información sensible: no incluyas contraseñas, secretos, datos personales, médicos, financieros ni ejemplos con datos reales. Usá ejemplos saneados.'));
+        const error = el('p', 'error');
+        chat.appendChild(error);
+        addActions(() => {
+          if (!input.checkValidity() || !input.value.trim()) { error.textContent = copy.validEmail; input.focus(); return; }
+          state.email = input.value.trim();
+          finishEditOr('preview');
+        }, () => goBack());
+        input.focus();
+      }
+
+      function previewRows() {
+        const rows = [
+          ['Tarea','task','task',textValue(state.task)],
+          ['Prioridad','priority','priority',priorityLabel()],
+          ['Recorrido actual','flow','flow',textValue(state.flow)],
+          ['Variabilidad','variability','variability',variabilityLabel()],
+          ['Caso difícil','difficult','difficult',state.difficult ? textValue(state.difficult) : 'No informado / no se pidió'],
+          ['Uso de IA','aiUse','aiUse',aiUseLabel()],
+          ['Herramienta de IA','aiTool','aiTool',state.aiTool ? textValue(state.aiTool) : 'No informado'],
+          ['Herramientas','tools','tools',state.tools ? textValue(state.tools) : 'No informado'],
+          ['Aprobaciones','approvals','approvals',state.approvals ? textValue(state.approvals) : 'Desconocidas'],
+          ['Revisión','review','review',state.review === 'yes' ? 'Sí' : 'No'],
+          ['Email','email','email',state.email ? textValue(state.email) : 'No solicitado']
+        ];
+        return rows;
+      }
+
+      function buildMailto() {
+        const result = buildResult();
+        const body = [
+          'Solicitud de revisión - diagnóstico gratuito',
+          '',
+          `Tarea: ${textValue(state.task)}`,
+          `Prioridad: ${priorityLabel()}`,
+          `Cómo resuelve hoy el equipo: ${textValue(state.flow)}`,
+          `Variabilidad: ${variabilityLabel()}`,
+          `Caso difícil: ${state.difficult ? textValue(state.difficult) : 'No informado'}`,
+          `Uso de IA: ${aiUseLabel()}`,
+          `Herramienta de IA y pendiente: ${state.aiTool ? textValue(state.aiTool) : 'No informado'}`,
+          `Herramientas: ${state.tools ? textValue(state.tools) : 'No informado'}`,
+          `Aprobaciones: ${state.approvals ? textValue(state.approvals) : 'Desconocidas'}`,
+          `Email de respuesta: ${textValue(state.email)}`,
+          '',
+          'Resultado preliminar',
+          `Hallazgo: ${result.finding}`,
+          `Evidencia usada: ${result.evidence.join('; ')}`,
+          `Qué verificar: ${result.verify}`,
+          `Restricción de aprobación: ${result.approvalConstraint}`,
+          `Una medida para probar: ${result.measurement}`,
+          '',
+          'Origen: free-ai-audit.html'
+        ].join('\n');
+        return `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico — ' + textValue(state.task))}&body=${encodeURIComponent(body)}`;
+      }
+
+      function renderPreview() {
+        setHeader('Vista previa de tus respuestas');
+        const list = el('dl', 'preview-list');
+        previewRows().forEach(([label,key,editKey,value]) => {
+          const row = el('div', 'preview-row');
+          row.appendChild(el('dt', null, label));
+          row.appendChild(el('dd', null, value));
+          const button = el('button', 'text-action', copy.edit);
+          button.type = 'button';
+          button.addEventListener('click', () => {
+            editing = true;
+            current = editKey;
+            render();
+          });
+          row.appendChild(button);
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        chat.appendChild(el('p', 'notice', 'Privacidad: las respuestas se preparan en tu dispositivo y se incluyen solo en el borrador de email que vos controlás. No se envían ni se almacenan automáticamente en este sitio.'));
+        chat.appendChild(el('p', 'privacy', 'Al abrir el borrador, podés revisarlo y enviarlo desde tu app de correo. Esta página no puede confirmar que el email fue recibido.'));
+
+        const actions = el('div', 'actions');
+        const edit = el('button', 'secondary', 'Editar respuestas');
+        edit.type = 'button';
+        edit.addEventListener('click', () => { editing = false; current = 'task'; history = []; render(); });
+        actions.appendChild(edit);
+        if (state.review === 'yes') {
+          const mailto = el('a', 'mailto-action', 'Preparar borrador por email');
+          mailto.href = buildMailto();
+          mailto.addEventListener('click', () => {
+            if (!mailto.dataset.retryAdded) {
+              mailto.dataset.retryAdded = 'true';
+              const retry = el('button', 'secondary', 'Reintentar borrador');
+              retry.type = 'button';
+              retry.addEventListener('click', () => { mailto.href = buildMailto(); window.location.href = mailto.href; });
+              actions.appendChild(retry);
+            }
+          });
+          actions.appendChild(mailto);
+        } else {
+          chat.appendChild(el('p', 'privacy', 'No solicitaste revisión, por lo que no se ofrece un borrador de email.'));
+        }
+        chat.appendChild(actions);
+      }
+
+      function renderFinalNo() {
+        setHeader('No se solicitará revisión');
+        chat.appendChild(el('p', 'question-prompt', 'El resultado sigue disponible arriba. No pedimos tu email y no se enviaron respuestas.'));
+        const result = buildResult();
+        const card = el('article', 'result-card');
+        card.appendChild(el('h3', null, 'Hallazgo'));
+        card.appendChild(el('p', null, result.finding));
+        card.appendChild(el('h4', null, 'Qué verificar'));
+        card.appendChild(el('p', null, result.verify));
+        card.appendChild(el('p', null, result.approvalConstraint));
+        card.appendChild(el('h4', null, 'Una medida para probar'));
+        card.appendChild(el('p', null, result.measurement));
+        chat.appendChild(card);
+        chat.appendChild(el('p', 'privacy', 'Las respuestas siguen solo en esta sesión del navegador. No se almacenan ni se enviaron.'));
+        const actions = el('div', 'actions');
+        const edit = el('button', 'secondary', 'Editar respuestas');
+        edit.type = 'button';
+        edit.addEventListener('click', () => { editing = false; current = 'task'; history = []; render(); });
+        actions.appendChild(edit);
+        chat.appendChild(actions);
+      }
+
+      function render() {
+        if (current === 'task') renderTask();
+        else if (current === 'priority') renderPriority();
+        else if (current === 'flow') renderFlow();
+        else if (current === 'variability') renderVariability();
+        else if (current === 'difficult') renderDifficult();
+        else if (current === 'aiUse') renderAiUse();
+        else if (current === 'aiBranch') renderAiBranch();
+        else if (current === 'aiTool') renderAiTool();
+        else if (current === 'tools') renderTools();
+        else if (current === 'approvals') renderApprovals();
+        else if (current === 'result') renderResult();
+        else if (current === 'review') renderReview();
+        else if (current === 'email') renderEmail();
+        else if (current === 'preview') renderPreview();
+        else if (current === 'finalNo') renderFinalNo();
+      }
+
+      function startConversation() {
+        document.querySelector('.diagnostic-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        resetState();
+        form.hidden = true;
+        form.classList.add('cf-source-form');
+        chat.hidden = false;
+        render();
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = new FormData(form);
+        if (values.get('review') === 'yes' && !values.get('email')) return;
+        const body = [...values.entries()].map(([key,value]) => `${key}: ${value}`).join('\n');
+        window.location.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico')}&body=${encodeURIComponent(body)}`;
+      });
+
+      startButton.addEventListener('click', startConversation);
       startConversation();
-    } else {
-      form.hidden = false;
-    }
+    })();
   </script>
 </body>
 </html>

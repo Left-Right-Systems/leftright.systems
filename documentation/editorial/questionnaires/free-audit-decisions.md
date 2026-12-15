@@ -1,6 +1,6 @@
 # Free audit questionnaire decisions
 
-Approved content direction · 15 December 2026 · Implementation pending
+Approved content direction · 15 December 2026 · P0 implemented on feature/free-audit-questionnaire
 
 The first question is **“¿Qué tarea querés mejorar?” / “What task would you like to improve?”** Ask the visitor to name the task before asking about AI. This keeps the conversation grounded in their work and helps avoid framing the problem around a tool.
 

@@ -138,6 +138,6 @@ El caso de correo ilustra la arquitectura. El proyecto descrito implementa contr
 ### Fuentes y límites de verificación
 
 - [Repositorio público indicado por Martín](https://gitlab.com/martinrosbier/mcp-tool-control). El índice web no pudo abrirlo directamente durante la revisión anterior. El enlace se mantuvo como destino elegido por el autor.
-- [Documentación del paquete publicado, indexada por Socket](https://socket.dev/npm/package/mcp-tool-control). La búsqueda recuperó la descripción pública del paquete, incluyendo las tres herramientas, aprobación fuera de MCP, plan de uso único y host de referencia. En ese momento el índice mostró 1.3.1. No se volvió a confirmar como versión actual para este handoff.
+- [Documentación del paquete publicado, indexada por Socket](https://socket.dev/npm/package/mcp-tool-control). La búsqueda recuperó la descripción pública del paquete, incluyendo las tres herramientas, aprobación fuera de MCP, plan de uso único y host de referencia. En ese momento el índice mostró 1.3.1. No se volvió a confirmar como versión actual para esta referencia.
 - [Arquitectura de MCP](https://modelcontextprotocol.io/docs/learn/architecture) · [Herramientas](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Autorización](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
 - [Open Source Initiative, definición](https://opensource.org/osd) · [TypeScript, sitio oficial](https://www.typescriptlang.org/).

@@ -44,6 +44,9 @@ for (const [relativePath, label] of pages) {
   check(html.includes('assets/conversational-form/conversational-form.min.css'), `${label}: pinned CSS asset missing`);
   check(html.includes('assets/conversational-form/conversational-form.min.js'), `${label}: pinned JS asset missing`);
   check(html.includes('data-submission-endpoint=""'), `${label}: endpoint option missing`);
+  check(html.includes('grid-template-columns:112px minmax(0,1fr)'), `${label}: criteria title rail not aligned`);
+  check(html.includes('border-radius:2px'), `${label}: brand 2px radius missing`);
+  check(!html.includes('border-radius:16px'), `${label}: oversized 16px shell radius remains`);
   check(html.includes('function buildMailto()'), `${label}: mailto builder missing`);
   check(html.includes('function buildSubmissionPayload'), `${label}: submission payload builder missing`);
   check(html.includes('mailto:info@leftright.systems'), `${label}: mailto recipient missing`);

@@ -61,6 +61,36 @@ The reusable editorial material is separated into maintainable working records:
 5. Validate every claim, example and service offer independently before it
    becomes public copy.
 
+## New strategy document audit
+
+The file `Left Right Systems - Estrategia editorial.md` contains multiple
+content types that must not be reused as if they had the same status:
+
+- confirmed editorial principles;
+- backlog definitions;
+- LinkedIn drafts in Spanish and English;
+- complete blog drafts;
+- hypothetical metrics and examples;
+- public claims about experience and service history;
+- commercial proposals that are not yet approved.
+
+Required reconciliations:
+
+1. Move the source into `documentation/editorial/source/` and preserve it as
+   recoverable editorial source material.
+2. Extract complete drafts only into `content/drafts/`, marked as draft.
+3. Keep the stable voice in `voice/left-right-systems.md`.
+4. Keep confirmed evidence in `research/`.
+5. Keep offers only in `commercial/offers.md`.
+6. Do not publish the institutional post until experience, clients, years,
+   MCP, biometric security, banking, insurance and Terraform claims are
+   authorized and documented.
+7. Do not publish the free-audit CTA until scope and conditions are approved.
+8. Do not claim `mcp-tool-control` is open source under a specific license
+   until the repository license is independently verified.
+9. Normalize responsibility names: use `Daniel Lerner` consistently when the
+   person is the intended owner.
+
 ## External guidance used
 
 - [Diátaxis](https://diataxis.fr/) recommends organizing documentation around

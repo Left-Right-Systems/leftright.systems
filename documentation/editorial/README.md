@@ -12,6 +12,8 @@ website pages.
 - [`commercial/`](./commercial/) - offers, CTAs and conversion decisions.
 - [`questionnaires/`](./questionnaires/) - lead-capture copy and implementation
   specifications.
+- [`source/`](./source/) - consolidated source documents that require
+  reconciliation.
 
 ## Source hierarchy
 

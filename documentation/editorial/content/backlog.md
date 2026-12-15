@@ -26,6 +26,9 @@ Los cuatro temas asignados a Dani por el usuario son #07, #10, #11 y #12. Los de
 
 **Estado actual:** el concepto se publicó en español con otro título:
 [`Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones?`](./published/01-abandono-es.md).
+Hay además un borrador LinkedIn recuperado y un borrador de blog más amplio
+en la fuente editorial consolidada; ambos deben revisarse antes de reemplazar
+la versión publicada.
 
 ### 03. Tu dashboard muestra qué pasó. ¿La IA puede explicar por qué?
 

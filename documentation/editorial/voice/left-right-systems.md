@@ -51,3 +51,25 @@ to implement, what to measure and what to avoid.
 - Final free audit scope and conditions.
 - Approval of the publication CTA.
 - Whether each article is for blog, LinkedIn or both.
+
+## Publication cadence
+
+- Prefer a sequence of two technical or application posts for each
+  culture or methodology post.
+- Treat this ratio as a guideline, not a rigid rule.
+- For LinkedIn, aim for 100–180 words, one idea and one genuine question.
+- For the blog, develop the problem, alternatives, architecture, limits and
+  measurement over as much length as the topic requires.
+- Keep culture posts useful on LinkedIn without forcing them into a blog.
+
+## Publication checks
+
+Before publication, confirm:
+
+- the team story and deck examples against their protagonists;
+- every quantitative claim against a source or documented experience;
+- technical accuracy, promises and CTA;
+- privacy, compliance and security claims;
+- the human review and responsibility model;
+- title, accessibility and final links;
+- the lead, publication and follow-up metrics.

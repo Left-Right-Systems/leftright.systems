@@ -1,0 +1,10 @@
+{
+  "name": "leftright-systems-site",
+  "private": true,
+  "scripts": {
+    "serve": "python -m http.server 8000"
+  },
+  "dependencies": {
+    "conversational-form": "1.0.2"
+  }
+}

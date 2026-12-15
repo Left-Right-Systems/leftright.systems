@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="googlebot" content="noindex,nofollow,noarchive">
+  <title>Free process automation diagnostic — Left Right Systems</title>
+  <meta name="description" content="Initial diagnostic to identify which process to improve and which automation approach fits it.">
+  <link rel="stylesheet" href="assets/conversational-form/conversational-form.min.css">
+  <style>
+    :root{--c:#f2f4f1;--ca:#e6ebe7;--i:#111816;--m:#59635f;--h:#c8d0cc;--p:#165b5f;--pd:#10474a;--s:#c7e54a}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif}
+    .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);border-bottom:1px solid var(--h)}
+    .site-brand{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none;font:500 17px/1 Onest,Arial,sans-serif}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,520px);gap:clamp(32px,6vw,88px);width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(48px,8vh,96px) 0}
+    .kicker{color:var(--p);font:400 12px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+    h1{max-width:10ch;margin:20px 0 24px;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:500}
+    .intro{max-width:680px;color:var(--m);font-size:clamp(18px,2vw,22px);line-height:1.5}
+    .criteria{display:grid;gap:12px;margin:32px 0;padding:0;list-style:none}
+    .criteria li{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--h)}
+    .criteria strong{color:var(--p)}
+    .start{min-height:48px;margin-top:28px;padding:12px 18px;border:0;border-radius:2px;background:var(--p);color:#fff;font:600 15px/1.4 Onest,Arial,sans-serif;cursor:pointer}
+    .diagnostic-shell{align-self:start;min-height:620px;padding:18px;background:#fff;border:1px solid var(--h);border-radius:16px}
+    #chat{min-height:510px}
+    #diagnostic{display:grid;gap:14px}
+    #diagnostic label{display:grid;gap:6px;font-size:14px;font-weight:500}
+    #diagnostic input,#diagnostic textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--h);border-radius:4px}
+    #diagnostic fieldset{border:1px solid var(--h)}
+    #diagnostic fieldset label{display:flex;align-items:center;gap:8px}
+    #diagnostic fieldset input{width:auto;min-height:auto}
+    #diagnostic.cf-source-form{position:absolute!important;left:-100000px!important;top:-100000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .suggestion-chip{min-height:38px;padding:8px 11px;border:1px solid var(--h);border-radius:20px;background:#fff;color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer}
+    #report{margin-top:16px;padding:16px;border-left:3px solid var(--s);background:var(--ca)}
+    #report a{display:inline-block;margin-top:12px;color:var(--pd);font-weight:600}
+    @media(max-width:900px){.layout{grid-template-columns:1fr;width:min(100% - 36px,680px);padding:36px 0}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><a class="site-brand" href="index.html">leftright.systems</a></header>
+  <main class="layout">
+    <section>
+      <div class="kicker">Initial diagnostic · No obligation</div>
+      <h1>Which process should we automate first?</h1>
+      <p class="intro">Before choosing an agent, integration or conventional solution, identify the real workflow, approval decisions and sources of delay.</p>
+      <ul class="criteria">
+        <li><strong>01 · Rules</strong><span>Structured data and a predictable workflow can be solved with explicit rules.</span></li>
+        <li><strong>02 · Workflow</strong><span>A known workflow includes a step that needs to interpret text or context.</span></li>
+        <li><strong>03 · Agent</strong><span>The next step depends on what an investigation discovers.</span></li>
+      </ul>
+      <button class="start" id="start-audit" type="button">Start diagnostic</button>
+    </section>
+    <aside class="diagnostic-shell">
+      <h2>Opportunity diagnostic</h2>
+      <p>This is an orientation tool. It does not replace a technical audit or guarantee a result.</p>
+      <div id="chat" aria-live="polite"></div>
+      <form id="diagnostic" hidden>
+        <label>Which process would you like to improve?
+          <input name="process" cf-questions="Which process would you like to improve?" required>
+        </label>
+        <label>How does the team resolve a typical case today?
+          <textarea name="flow" cf-questions="Tell us how a typical case is resolved today." required></textarea>
+        </label>
+        <fieldset>
+          <legend>How much does the workflow vary from case to case?</legend>
+          <label><input type="radio" name="variability" value="rules" cf-questions="How much does the workflow vary from case to case?" required> Almost every case follows the same steps</label>
+          <label><input type="radio" name="variability" value="interpretation"> The steps are similar, but incoming information must be interpreted</label>
+          <label><input type="radio" name="variability" value="investigation"> We decide the next step based on what we find</label>
+          <label><input type="radio" name="variability" value="depends"> It depends on the case</label>
+        </fieldset>
+        <fieldset>
+          <legend>What would you like to improve first?</legend>
+          <label><input type="radio" name="priority" value="speed" cf-questions="What would you like to improve first?" required> Resolve cases faster</label>
+          <label><input type="radio" name="priority" value="manual"> Reduce manual work</label>
+          <label><input type="radio" name="priority" value="errors"> Prevent errors</label>
+          <label><input type="radio" name="priority" value="capacity"> Handle more cases</label>
+        </fieldset>
+        <label>Tools and approvals
+          <textarea name="systems" cf-questions="Which tools do you use, and which decisions require approval?"></textarea>
+        </label>
+        <label>Email for our response
+          <input type="email" name="email" cf-questions="What email should we use to respond?" required>
+        </label>
+        <button type="submit">Send for review</button>
+      </form>
+      <section id="report" hidden aria-live="polite"></section>
+    </aside>
+  </main>
+  <script src="assets/conversational-form/conversational-form.min.js"></script>
+  <script>
+    const form = document.querySelector('#diagnostic');
+    const chat = document.querySelector('#chat');
+    const report = document.querySelector('#report');
+    let wizard = null;
+    const suggestionGroups = [
+      { question: 'Which process would you like to improve?', suggestions: ['Handle order claims', 'Answer sales questions', 'Process purchase requests', 'Prepare operations reports'] },
+      { question: 'Tell us how a typical case is resolved today.', suggestions: ['A person searches for data across systems', 'Rules and exceptions are reviewed manually', 'A custom response is written', 'The case is sent to another person for approval'] },
+      { question: 'How much does the workflow vary from case to case?', suggestions: ['Almost every case follows the same steps', 'The steps are similar, but incoming information must be interpreted', 'We decide the next step based on what we find', 'It depends on the case'] },
+      { question: 'What would you like to improve first?', suggestions: ['Resolve cases faster', 'Reduce manual work', 'Prevent errors', 'Handle more cases'] },
+      { question: 'Which tools do you use, and which decisions require approval?', suggestions: ['CRM and inventory system', 'Email and a management spreadsheet', 'ERP and internal approvals', 'Custom tools with role-based permissions'] },
+      { question: 'What email should we use to respond?', suggestions: [] }
+    ];
+    function observeChatQuestions() {
+      const chatElement = document.querySelector('#chat');
+      const observer = new MutationObserver(() => {
+        for (const paragraph of chatElement.querySelectorAll('p')) {
+          if (paragraph.dataset.suggestionsAdded) continue;
+          const group = suggestionGroups.find(item => paragraph.textContent.trim() === item.question);
+          if (!group || !group.suggestions.length) continue;
+          paragraph.dataset.suggestionsAdded = 'true';
+          const chips = document.createElement('div');
+          chips.className = 'suggestion-chips';
+          for (const suggestion of group.suggestions) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'suggestion-chip';
+            chip.textContent = suggestion;
+            chip.addEventListener('click', () => {
+              const input = chatElement.querySelector('input, textarea');
+              if (input) {
+                input.value = suggestion;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                requestAnimationFrame(() => chatElement.querySelector('cf-input-button')?.click());
+              }
+            });
+            chips.appendChild(chip);
+          }
+          paragraph.insertAdjacentElement('afterend', chips);
+        }
+      });
+      observer.observe(chatElement, { childList: true, subtree: true });
+    }
+    function startConversation() {
+      if (wizard || !window.cf?.ConversationalForm) return;
+      form.classList.add('cf-source-form');
+      wizard = new window.cf.ConversationalForm({
+        formEl: form,
+        context: chat,
+        theme: 'light',
+        submitCallback: () => {
+          const values = Object.fromEntries(new FormData(form));
+          report.hidden = false;
+          report.innerHTML = '<h3>Preliminary orientation</h3><p>Review the submitted process, permissions and measurement plan before implementation.</p>';
+          const link = document.createElement('a');
+          link.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Opportunity workshop')}&body=${encodeURIComponent(JSON.stringify(values, null, 2))}`;
+          link.textContent = 'Send inquiry by email';
+          report.append(link);
+        }
+      });
+      window.cf.Dictionary.set('input-placeholder', 'human', 'Type your answer here...');
+      window.cf.Dictionary.set('group-placeholder', 'human', 'Type to filter...');
+      window.cf.Dictionary.set('input-placeholder-error', 'human', 'Your answer is not valid...');
+      window.cf.Dictionary.set('input-placeholder-required', 'human', 'This answer is required...');
+      window.cf.Dictionary.set('input-no-filter', 'human', 'No results found for ‛{input-value}‛');
+      window.cf.Dictionary.set('user-reponse-and', 'human', ' and ');
+      window.cf.Dictionary.set('user-reponse-missing', 'human', 'Missing answer...');
+      window.cf.Dictionary.set('user-reponse-missing-group', 'human', 'Nothing selected...');
+      window.cf.Dictionary.set('input', 'robot', 'Type your answer.');
+      window.cf.Dictionary.set('text', 'robot', 'Type your answer.');
+      window.cf.Dictionary.set('textarea', 'robot', 'Type your answer.');
+      window.cf.Dictionary.set('checkbox', 'robot', 'Select as many as you want.');
+      window.cf.Dictionary.set('name', 'robot', 'What is your name?');
+      window.cf.Dictionary.set('email', 'robot', 'What is your email?');
+      window.cf.Dictionary.set('password', 'robot', 'Provide a password.');
+      window.cf.Dictionary.set('tel', 'robot', 'What is your phone number?');
+      window.cf.Dictionary.set('radio', 'robot', 'Select one of these options.');
+      window.cf.Dictionary.set('select', 'robot', 'Choose one of these options.');
+      window.cf.Dictionary.set('file', 'robot', 'Select a file.');
+      observeChatQuestions();
+    }
+    document.querySelector('#start-audit').addEventListener('click', () => {
+      document.querySelector('.diagnostic-shell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      startConversation();
+    });
+    startConversation();
+  </script>
+</body>
+</html>

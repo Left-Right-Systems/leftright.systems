@@ -50,6 +50,13 @@ Estas frases se registran como material comercial recibido, pendiente de adaptar
 
 El recorrido del pitch iba del recurso open source al cuestionario y de ahí al servicio. En el calendario se propuso una acción principal por nota. Algunos lectores pueden llegar directamente a una auditoría o a una integración desde un artículo sobre su problema.
 
+## Current CTA decision
+
+The current contact path is an email CTA. Keep the subject
+`Workshop de oportunidades` and direct readers to
+`info@leftright.systems`. Do not describe the CTA as a free audit unless scope
+and conditions are explicitly approved and published.
+
 ### Una diferencia entre ramas que conviene conservar
 
 En el contexto editorial disponible al cierre aparece también **equipo mixto por horas** como tercer pitch de otra formulación comercial. El tercer pitch que Martín pegó en este hilo fue **servidor open source + starter kit** y el calendario aprobado a partir de ese material quedó organizado con el repositorio, el cuestionario, la auditoría y el setup con mantenimiento. El modelo por horas se registra como alternativa de otra rama, sin asignarle una nueva nota en este calendario.

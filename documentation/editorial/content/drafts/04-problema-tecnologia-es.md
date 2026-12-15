@@ -35,6 +35,6 @@ Empezaríamos por un tipo de consulta que se repita, como los pedidos para confi
 
 La prueba depende del cambio elegido. Si ajustamos el circuito de aprobación, revisaríamos cuánto tiempo quedan pendientes las solicitudes y con qué frecuencia hay que pedir información adicional. Si probamos un asistente, verificaríamos cuántos borradores se pueden usar con cambios menores y si el precio, la vigencia y la disponibilidad coinciden con los datos de origen. Esa revisión, junto con el costo de mantener la solución, nos permite decidir si conviene extenderla a otras consultas.
 
-Si hay un proceso en tu operación que sigue acumulando demoras a pesar de las herramientas que ya usa el equipo, **pedinos una auditoría inicial gratuita**. Podemos empezar por un caso reciente, recorrer cómo se resolvió y ver qué cambio conviene evaluar primero.
+Si hay un proceso en tu operación que sigue acumulando demoras a pesar de las herramientas que ya usa el equipo, [contanos el caso por email](mailto:info@leftright.systems?subject=Workshop%20de%20oportunidades). Podemos empezar por un caso reciente, recorrer cómo se resolvió y ver qué cambio conviene evaluar primero.
 
 # \#InteligenciaArtificial \#ConsultoriaIA \#Tecnologia \#Sistemas \#ImplementacionIA

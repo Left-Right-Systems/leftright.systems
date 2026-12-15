@@ -82,14 +82,29 @@ Required reconciliations:
 3. Keep the stable voice in `voice/left-right-systems.md`.
 4. Keep confirmed evidence in `research/`.
 5. Keep offers only in `commercial/offers.md`.
-6. Do not publish the institutional post until experience, clients, years,
-   MCP, biometric security, banking, insurance and Terraform claims are
-   authorized and documented.
-7. Do not publish the free-audit CTA until scope and conditions are approved.
-8. Do not claim `mcp-tool-control` is open source under a specific license
-   until the repository license is independently verified.
-9. Normalize responsibility names: use `Daniel Lerner` consistently when the
-   person is the intended owner.
+6. Institutional claims were approved for publication.
+7. Article 01 and its LinkedIn post are published as mirrors. They are not
+   separate content decisions.
+8. The current CTA opens an email using the subject `Workshop de oportunidades`;
+   keep this behavior unless the team explicitly changes it.
+9. MCP is confirmed open source for editorial use; no additional license
+   verification was requested.
+10. Article evidence should receive an independent source review before new
+   claims are added or existing claims are changed.
+11. Editorial responsibility remains pending where no owner is confirmed.
+
+## Evidence review result
+
+An initial source review found:
+
+- Baymard’s published page supports the 17% long or complicated checkout
+  claim in its US shopper segment.
+- J-PAL supports the 15.7 percentage-point result for dependent FAFSA
+  participants receiving assistance and information.
+- GOV.UK supports the completed-over-started measurement framework and
+  save-and-return guidance. The previous `/measuring-completion-rate` link
+  was stale; the published article and maintainable drafts now use the
+  `/measuring-success/measuring-completion-rate` URL.
 
 ## External guidance used
 

@@ -19,9 +19,8 @@ and link the source research, voice guidance and commercial CTA used for it.
 |---|---|---|---|---|
 | 01 | Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones? | Spanish | [`published/01-abandono-es.md`](./published/01-abandono-es.md) | Published |
 
-The English blog currently contains placeholder entries and no published
-article. The other Spanish and English blog slots are placeholders until real
-content is created.
+Article 01 is mirrored on the Spanish blog and LinkedIn. A matching English
+article is not published and the English blog currently contains placeholders.
 
 ## Draft inventory
 

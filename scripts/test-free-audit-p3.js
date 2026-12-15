@@ -1,5 +1,7 @@
 const http = require('http');
 const crypto = require('crypto');
+const { spawn } = require('child_process');
+const path = require('path');
 
 const endpoint = 'http://127.0.0.1:8091/free-audit.php';
 let passed = 0;
@@ -83,7 +85,21 @@ function assert(condition, message) {
 }
 
 (async () => {
-  console.log('P3 mock endpoint required at ' + endpoint);
+  const mock = spawn(process.execPath, [path.join(__dirname, 'free-audit-mock-server.js')], {
+    cwd: path.resolve(__dirname, '..'),
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+  const ready = new Promise(resolve => {
+    mock.stdout.on('data', chunk => {
+      if (String(chunk).includes('Free-audit mock endpoint')) resolve();
+    });
+  });
+  mock.stderr.on('data', chunk => process.stderr.write(chunk));
+  await Promise.race([
+    ready,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Mock endpoint did not start')), 3000))
+  ]);
+  console.log('P3 mock endpoint started at ' + endpoint);
   try {
     const acceptedId = requestId();
     const accepted = await post(payload('es', acceptedId), 'accepted');
@@ -108,5 +124,6 @@ function assert(condition, message) {
   }
 
   console.log(`P3 mock tests: ${passed} passed, ${failed} failed`);
+  mock.kill();
   process.exitCode = failed ? 1 : 0;
 })();

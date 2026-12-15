@@ -28,22 +28,22 @@ not require a backend: a review request uses `mailto:` as a fallback for
 The exact implementation behavior is:
 
 1. Ask for the task before the priority and workflow.
-2. Ask the priority as one choice, with a required brief follow-up for Other.
+2. Ask the priority as multiple choices, with a required brief follow-up for Other.
 3. Ask for the current workflow, then variability, in that order.
 4. Ask one optional difficult-case question only for unknown variability.
 5. Ask existing-AI-use status. No, and believe-it-can-be-done-without-AI,
    branch to Continue with this task or Choose another task.
 6. Ask the AI tool, step and unresolved result only for Yes, Testing or Tried
    and stopped.
-7. Ask tools and approvals together as one optional 6-of-7 question.
+7. Ask tools and approvals together as one optional question.
 8. Show a preliminary result with a finding, evidence used, what to verify and
-   one measurement before asking for review or contact.
+   one measurement before the preview.
 9. Apply stable/rules, stable plus interpretation, investigation-heavy,
    unknown variability and approval constraints in the result.
-10. Ask for review consent with No selected by default. Request a valid reply email only when review is
-    requested.
-11. Preview all answers, allow field editing, show that confirming sends a new
-    email, and submit through the configured endpoint or remain unconfigured.
+10. Go directly from the result to the preview.
+11. Preview all answers, collect a valid reply email and allow field editing.
+12. Show that confirming sends a new email, and submit through the configured
+    endpoint or remain unconfigured.
 
 Suggestions fill editable fields but never submit them automatically. Switch to
 another task clears task-derived answers and restarts the task question.

@@ -38,21 +38,20 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 - The HTML includes `noindex,nofollow,noarchive`.
 - The Spanish and English implementations use the approved question order.
 - The first question asks for the task to improve.
-- Priority is a required single choice with Other and a brief description.
+- Priority is a required multi-select with Other and a brief description.
 - The workflow, variability, AI use, AI tool, tools and approvals follow the
   approved branches.
 - Unknown variability asks one optional difficult-case question.
 - AI tool is asked only for Yes, Testing or Tried and stopped.
-- Tools and approvals are merged into one optional 6-of-7 question.
+- Tools and approvals are merged into one optional question.
 - No and believe-it-can-be-done-without-AI offer Continue or Choose another
   task. Choosing another task resets derived answers and returns to task.
 - Skip, uncertainty and unanswered approval requirements remain unknown.
-- The preliminary result appears before review consent or email.
+- The preliminary result appears before the preview and reply email.
 - Stable/rules, stable plus interpretation, investigation-heavy and unknown
   findings preserve approval constraints.
 - The result includes finding, evidence used, what to verify and one measure.
-- Review consent is optional; a valid reply email appears only when review is
-  requested.
+- The reply email is collected directly in the preview.
 - Answers have preview and edit controls before server submission or mailto fallback.
 - Suggestions fill editable fields and do not auto-submit.
 - The ordinary HTML form remains the fallback.
@@ -67,8 +66,8 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 2. ✅ Spanish and English track privacy-safe events for question completion,
    result, preview, review, mailto fallback and endpoint submission.
 3. ✅ Conversation headings receive focus and the chat is a labeled live region.
-4. ✅ The fallback form makes email conditional on review consent.
-5. ✅ The review preview offers copy and retry/copy status.
+4. ✅ The fallback form requires a reply email for direct submission.
+5. ✅ The preview offers copy, edit and automatic-send status.
 6. Pending provider decision: choose the endpoint, verified sender, Reply-To
    policy and retention period.
 7. Pending external verification: accepted receipt and server-side retry
@@ -83,7 +82,7 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 1. ✅ The workflow and difficult-case stages collect optional evidence text.
 2. ✅ Evidence source, unresolved and unknown indicators are available in both
    languages and remain optional.
-3. ✅ Evidence and evidence status are included in the preview, mailto draft,
+3. ✅ Evidence and evidence status are included in the preview,
    copy/export text and optional endpoint payload.
 4. ✅ Privacy-safe P2 instrumentation hooks record questionnaire start, first
    answer, workflow completion, branch selection, result completion and review

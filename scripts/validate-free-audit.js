@@ -57,8 +57,6 @@ for (const [relativePath, label] of pages) {
   check(html.includes('status === \'accepted\'') || html.includes('data.status===\'accepted\''), `${label}: accepted-only success handling missing`);
   check(html.includes('confirmed_failed'), `${label}: confirmed-failure handling missing`);
   check(html.includes('Uncertain outcome') || html.includes('Resultado incierto') || html.includes('uncertain'), `${label}: uncertain-outcome handling missing`);
-  check(!html.includes('Abrir borrador de correo') && !html.includes('Open email draft'), `${label}: obsolete email-draft action is still present`);
-  check(html.includes('Pregunta 7 de 7') || html.includes('Question 7 of 7'), `${label}: seven-step review progress missing`);
   check(html.includes('se enviará un email nuevo') || html.includes('a new email will be sent'), `${label}: automatic-send notice missing`);
   check(!html.includes('Pregunta 7a') && !html.includes('7b') && !html.includes('Question 7a') && !html.includes('7b'), `${label}: split tools/approval step remains`);
   check(html.includes('name="workflow_evidence"'), `${label}: workflow evidence input missing`);
@@ -108,9 +106,8 @@ checkOrder(spanish, [
   '¿Cómo resuelve hoy tu equipo un caso típico?',
   '¿Qué suele cambiar de un caso a otro?',
   '¿Ya usan IA en alguna parte de esta tarea?',
-  '¿Qué herramientas usan y qué pasos necesitan aprobación?',
-  '¿Querés que revisemos tu caso?'
-], 'Spanish 7-step question order');
+  '¿Qué herramientas usan y qué pasos necesitan aprobación?'
+], 'Spanish 6-step question order');
 
 checkOrder(english, [
   'What task would you like to improve?',
@@ -118,16 +115,14 @@ checkOrder(english, [
   'How does your team handle a typical case today?',
   'What usually changes from one case to the next?',
   'Do you already use AI for any part of this task?',
-  'What tools do you use and which steps need approval?',
-  'Would you like us to review your case?'
-], 'English 7-step question order');
+  'What tools do you use and which steps need approval?'
+], 'English 6-step question order');
 
 for (const [html, label] of [[spanish, 'Spanish'], [english, 'English']]) {
   check(/<input name="task" required>/.test(html), `${label}: fallback task field is not required`);
   check(html.includes('name="priority"') && html.includes('type="checkbox"'), `${label}: fallback priority must allow multiple choices`);
   check(html.includes('Array.isArray(state.priority)') || html.includes('Array.isArray(state.priority)'), `${label}: multi-select priority state missing`);
   check(/<textarea name="flow" required>/.test(html), `${label}: fallback workflow field is not required`);
-  check(html.includes("fallbackEmail.required = selected?.value === 'yes'") || html.includes("fallbackEmail.required=selected?.value==='yes'"), `${label}: fallback reply email is not conditional on review consent`);
 
   check(html.includes("state.aiUse === 'yes'") || html.includes("state.aiUse==='yes'"), `${label}: AI tool branch definition missing`);
   check(html.includes("state.aiUse === 'no'") || html.includes("state.aiUse==='no'"), `${label}: no-AI branch definition missing`);

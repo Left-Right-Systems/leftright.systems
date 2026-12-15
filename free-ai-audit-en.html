@@ -241,12 +241,7 @@
             <textarea name="approvals"></textarea>
           </label>
         </fieldset>
-        <fieldset>
-          <legend>Would you like us to review your case?</legend>
-          <label><input type="radio" name="review" value="no" checked> No — we will not ask for an email</label>
-          <label><input type="radio" name="review" value="yes"> Yes — send the case for review</label>
-        </fieldset>
-        <label>Valid reply email (only if review is requested)
+        <label>Valid reply email
           <input type="email" name="email">
         </label>
         <p class="notice"><strong>Sensitive information:</strong> do not include passwords, secrets, personal, medical, financial or other sensitive data. Sanitize examples before sending.</p>
@@ -335,7 +330,6 @@
       function resetState() {
         Object.keys(state).forEach(key=>delete state[key]);
         state.aiBranch='continue';
-        state.review='no';
         history=[];
         editing=false;
         current='task';
@@ -343,7 +337,6 @@
       function resetForNewTask() {
         ['task','priority','priorityOther','flow','workflowEvidence','workflowEvidenceSource','workflowEvidenceUnresolved','workflowEvidenceUnknown','variability','difficult','difficultEvidence','difficultEvidenceSource','difficultEvidenceUnresolved','difficultEvidenceUnknown','aiUse','aiTool','tools','approvals','review','email','aiBranch'].forEach(key=>delete state[key]);
         state.aiBranch='continue';
-        state.review='no';
         submissionRequestId=getSubmissionRequestId(true);
         history=[];
         editing=false;
@@ -460,10 +453,6 @@
           editing=false;
           if(nextStep==='difficult'||nextStep==='aiTool') {
             current=nextStep;
-          } else if(nextStep==='email'&&state.review==='yes') {
-            current='email';
-          } else if(nextStep==='finalNo') {
-            current='finalNo';
           } else {
             current='preview';
           }
@@ -811,48 +800,7 @@
         card.appendChild(el('h4',null,'One measure to try'));
         card.appendChild(el('p',null,result.measurement));
         chat.appendChild(card);
-        addActions(()=>finishEditOr('review'),()=>goBack());
-      }
-
-      function renderReview() {
-        setHeader('Would you like us to review your case?','Choose one option. If you choose No, we will not ask for an email.','Question 7 of 7');
-        const list=el('fieldset','choice-list');
-        [['no','No — we will not ask for an email'],['yes','Yes — send the case for review']].forEach(([value,label])=>{
-          const row=el('label');
-          const radio=el('input');
-          radio.type='radio';radio.name='review';radio.value=value;radio.checked=(state.review||'no')===value;
-          radio.addEventListener('change',()=>{
-            state.review=value;
-            trackEvent('review_requested',{answer:value});
-          });
-          row.append(radio,document.createTextNode(label));list.appendChild(row);
-        });
-        chat.appendChild(list);
-        addActions(()=>{
-          if(!state.review) state.review='no';
-          finishEditOr(state.review==='yes'?'email':'finalNo');
-        },()=>goBack());
-      }
-
-      function renderEmail() {
-        setHeader('What is a valid reply email?','We use it only as the contact address for a reply. You can review all answers next.','Question 7 of 7');
-        const input=el('input','answer-field');
-        input.type='email';
-        input.placeholder='name@company.com';
-        input.value=state.email||'';
-        input.setAttribute('autocomplete','email');
-        input.setAttribute('aria-label','Valid reply email');
-        chat.appendChild(input);
-        input.addEventListener('input',()=>state.email=input.value);
-        chat.appendChild(el('p','notice','Sensitive information: do not include passwords, secrets, personal, medical, financial or real client data. Use sanitized examples.'));
-        const error=el('p','error');
-        chat.appendChild(error);
-        addActions(()=>{
-          if(!input.checkValidity()||!input.value.trim()){error.textContent=copy.validEmail;input.focus();return;}
-          state.email=input.value.trim();
-          finishEditOr('preview');
-        },()=>goBack());
-        input.focus();
+        addActions(()=>finishEditOr('preview'),()=>goBack());
       }
 
       function previewRows() {
@@ -868,7 +816,6 @@
           ['AI tool','aiTool','aiTool',state.aiTool?textValue(state.aiTool):'Not provided'],
           ['Tools','tools','tools',state.tools?textValue(state.tools):'Not provided'],
           ['Approvals','approvals','approvals',state.approvals?textValue(state.approvals):'Unknown'],
-          ['Review','review','review',state.review==='yes'?'Yes':'No'],
           ['Email','email','email',state.email?textValue(state.email):'Not requested']
         ];
       }
@@ -975,7 +922,6 @@
 
       function renderPreview() {
         setHeader('Preview your answers');
-        trackEvent('preview_shown',{review:state.review||'no'});
         chat.appendChild(el('p','notice','When you confirm Send review, a new email will be sent to the team. You can edit your answers before sending.'));
         const list=el('dl','preview-list');
         previewRows().forEach(([label,key,editKey,value])=>{
@@ -989,6 +935,21 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
+        const emailWrap=el('div','follow-up');
+        const emailLabel=el('label');
+        emailLabel.appendChild(document.createTextNode('Valid reply email'));
+        const emailInput=el('input','answer-field');
+        emailInput.type='email';
+        emailInput.placeholder='name@company.com';
+        emailInput.value=state.email||'';
+        emailInput.setAttribute('autocomplete','email');
+        emailInput.setAttribute('aria-label','Valid reply email');
+        emailLabel.appendChild(emailInput);
+        emailWrap.appendChild(emailLabel);
+        chat.appendChild(emailWrap);
+        emailInput.addEventListener('input',()=>state.email=emailInput.value);
+        const previewError=el('p','error');
+        chat.appendChild(previewError);
         chat.appendChild(el('p','notice','Privacy: your answers are prepared on your device and sent only if you confirm the submission. When configured, a new email is sent to the team; otherwise you can copy the answers.'));
         chat.appendChild(el('p','privacy','Success is shown only when the endpoint confirms acceptance. An uncertain outcome must not be retried blindly.'));
         const actions=el('div','actions');
@@ -996,7 +957,7 @@
         edit.type='button';
         edit.addEventListener('click',()=>{editing=false;current='task';history=[];render();});
         actions.appendChild(edit);
-        if(state.review==='yes') {
+        {
           const status=el('p','submission-status');
           chat.appendChild(status);
 
@@ -1010,10 +971,16 @@
               status.textContent='Answers copied. You can paste them into an email.';
             }catch(error){
               status.className='submission-status error-status';
-              status.textContent='Automatic copy failed. Use the email draft or select the preview.';
+              status.textContent='Automatic copy failed. You can select and copy the answers manually.';
             }
           });
           submit.addEventListener('click',async()=>{
+            if(!emailInput.checkValidity()||!emailInput.value.trim()){
+              previewError.textContent='Enter a valid email address.';
+              emailInput.focus();
+              return;
+            }
+            state.email=emailInput.value.trim();
             const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
             trackEvent('review_submit_requested',{delivery:endpoint?'endpoint':'mailto'});
             if(!endpoint){
@@ -1051,46 +1018,21 @@
                 return;
               }
               status.className='submission-status error-status';
-              status.textContent='The delivery outcome could not be confirmed. Do not resend or discard the answers; keep them and use copy or the email draft.';
+              status.textContent='The delivery outcome could not be confirmed. Do not resend or discard the answers; keep them and use Copy answers.';
               submit.disabled=true;
               submit.textContent='Uncertain outcome';
               trackEvent('review_submission_failed',{delivery:'endpoint',outcome:data.status==='uncertain'?'uncertain':'unknown'});
             }catch(error){
               status.className='submission-status error-status';
-              status.textContent='It could not be confirmed whether delivery arrived. Do not resend or discard the answers; keep them and use copy or the email draft.';
+              status.textContent='It could not be confirmed whether delivery arrived. Do not resend or discard the answers; keep them and use Copy answers.';
               trackEvent('review_submission_failed',{delivery:'endpoint',outcome:'uncertain'});
               submit.disabled=true;
               submit.textContent='Uncertain outcome';
             }
           });
           actions.appendChild(copy);
-          actions.appendChild(mailtoFallback);
           actions.appendChild(submit);
-        } else {
-          chat.appendChild(el('p','privacy','You did not request review, so no email draft is offered.'));
         }
-        chat.appendChild(actions);
-      }
-
-      function renderFinalNo() {
-        setHeader('Review not requested');
-        chat.appendChild(el('p','question-prompt','The result remains available below. We did not ask for your email and your answers were not sent.'));
-        const result=buildResult();
-        const card=el('article','result-card');
-        card.appendChild(el('h3',null,'Finding'));
-        card.appendChild(el('p',null,result.finding));
-        card.appendChild(el('h4',null,'What to verify'));
-        card.appendChild(el('p',null,result.verify));
-        card.appendChild(el('p',null,result.approvalConstraint));
-        card.appendChild(el('h4',null,'One measure to try'));
-        card.appendChild(el('p',null,result.measurement));
-        chat.appendChild(card);
-        chat.appendChild(el('p','privacy','Answers remain only in this browser session. They were not stored or sent.'));
-        const actions=el('div','actions');
-        const edit=el('button','secondary','Edit answers');
-        edit.type='button';
-        edit.addEventListener('click',()=>{editing=false;current='task';history=[];render();});
-        actions.appendChild(edit);
         chat.appendChild(actions);
       }
 
@@ -1105,10 +1047,7 @@
         else if(current==='aiTool') renderAiTool();
         else if(current==='tools') renderTools();
         else if(current==='result') renderResult();
-        else if(current==='review') renderReview();
-        else if(current==='email') renderEmail();
         else if(current==='preview') renderPreview();
-        else if(current==='finalNo') renderFinalNo();
       }
 
       function startConversation() {
@@ -1125,19 +1064,12 @@
       }
 
       const fallbackEmail=form.querySelector('input[name="email"]');
-      const fallbackReview=[...form.querySelectorAll('input[name="review"]')];
-      function syncFallbackEmail(){
-        const selected=fallbackReview.find(radio=>radio.checked);
-        if(fallbackEmail) fallbackEmail.required=selected?.value==='yes';
-      }
-      fallbackReview.forEach(radio=>radio.addEventListener('change',syncFallbackEmail));
-      syncFallbackEmail();
+      if(fallbackEmail) fallbackEmail.required=true;
 
       form.addEventListener('submit',event=>{
         event.preventDefault();
         if(!form.reportValidity()) return;
         const values=new FormData(form);
-        if(values.get('review')==='yes'&&!values.get('email')) return;
         const body=[...values.entries()].map(([key,value])=>`${key}: ${value}`).join('\n');
         const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
         if(endpoint){
@@ -1206,18 +1138,18 @@
               alert('Review accepted. We will reply to the email you provided.');
             }else if(data.status==='confirmed_failed'&&data.retry_allowed===true){
               trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'confirmed_failed'});
-              alert('The server confirmed that delivery failed. Retry with the same request ID or use the email draft.');
+              alert('The server confirmed that delivery failed. Retry with the same request ID.');
             }else{
               const submitButton=form.querySelector('[type="submit"]');
               if(submitButton) submitButton.disabled=true;
               trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
-              alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the email draft.');
+              alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the answers available.');
             }
           }).catch(()=>{
             const submitButton=form.querySelector('[type="submit"]');
             if(submitButton) submitButton.disabled=true;
             trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
-            alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the email draft.');
+            alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the answers available.');
           });
         }else{
           trackEvent('review_submit_requested',{delivery:'mailto',source:'fallback'});

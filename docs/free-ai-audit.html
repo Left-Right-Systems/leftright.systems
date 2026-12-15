@@ -247,8 +247,11 @@
       let history = [];
       let sessionStarted = false;
 
-      function getSubmissionRequestId() {
+      function getSubmissionRequestId(forceNew = false) {
         const key = 'leftright-free-audit-request-id-es';
+        if (forceNew) {
+          try { window.sessionStorage.removeItem(key); } catch (error) {}
+        }
         try {
           const saved = window.sessionStorage.getItem(key);
           if (saved && /^FA-[A-Za-z0-9_-]{20,80}$/.test(saved)) return saved;
@@ -266,7 +269,7 @@
         try { window.sessionStorage.setItem(key, requestId); } catch (error) {}
         return requestId;
       }
-      const submissionRequestId = getSubmissionRequestId();
+      let submissionRequestId = getSubmissionRequestId();
 
       const copy = {
         back: 'Atrás',
@@ -326,6 +329,7 @@
           .forEach(key => delete state[key]);
         state.aiBranch = 'continue';
         state.review = 'no';
+        submissionRequestId = getSubmissionRequestId(true);
         history = [];
         editing = false;
         current = 'task';

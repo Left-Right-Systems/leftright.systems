@@ -50,6 +50,7 @@ for (const [relativePath, label] of pages) {
   check(html.includes('fetch(endpoint'), `${label}: optional endpoint POST missing`);
   check(html.includes('sessionStorage') && html.includes('submissionRequestId'), `${label}: session request ID missing`);
   check(/request_id\s*:\s*submissionRequestId/.test(html), `${label}: request ID missing from submission payload`);
+  check(html.includes("getSubmissionRequestId(true)") || html.includes('getSubmissionRequestId(true)'), `${label}: new-task request ID rotation missing`);
   check(html.includes('status === \'accepted\'') || html.includes('data.status===\'accepted\''), `${label}: accepted-only success handling missing`);
   check(html.includes('confirmed_failed'), `${label}: confirmed-failure handling missing`);
   check(html.includes('Uncertain outcome') || html.includes('Resultado incierto') || html.includes('uncertain'), `${label}: uncertain-outcome handling missing`);

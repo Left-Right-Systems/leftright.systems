@@ -157,6 +157,9 @@ P3 is implemented locally without credentials, deployment or live email:
 7. Reconcile provider/SMTP evidence against `request_id` and the exact subject
    containing that ID. Never resend an `accepted` or `uncertain` request.
    Retry a `confirmed_failed` request only with the same request ID.
+8. Starting a different task creates a new session request ID. Retries keep the
+   current request ID so the server can verify that the canonical payload has
+   not changed.
 
 ## Do not change without approval
 

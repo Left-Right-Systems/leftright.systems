@@ -648,7 +648,7 @@
       }
 
       function renderAiTool() {
-        setHeader('Which tool did you use, at what step, and what did it leave unresolved?','This answer is optional.','Optional follow-up');
+        setHeader('Which tool did you use, at what step, and what did it leave unresolved?','This answer is optional.','Question 6 of 7');
         const input=el('textarea','answer-field');
         input.placeholder='Tool, workflow step and unresolved result';
         input.value=state.aiTool||'';
@@ -663,7 +663,7 @@
       }
 
       function renderTools() {
-        setHeader('What tools do you use and which steps need approval?','These answers are optional. Skip them if you do not have that information.','Question 6 of 7');
+        setHeader('What tools do you use and which steps need approval?','These answers are optional. Skip them if you do not have that information.',state.aiUse==='yes'||state.aiUse==='testing'||state.aiUse==='stopped'?'Question 7 of 7':'Question 6 of 7');
         const input=el('textarea','answer-field');
         input.placeholder='CRM, email, spreadsheet, ERP or other tools';
         input.value=state.tools||'';

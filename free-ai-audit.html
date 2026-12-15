@@ -724,7 +724,7 @@
       }
 
       function renderAiTool() {
-        setHeader('¿Qué herramienta usaron, en qué paso y qué quedó pendiente?', 'Esta respuesta es opcional.', 'Seguimiento opcional');
+        setHeader('¿Qué herramienta usaron, en qué paso y qué quedó pendiente?', 'Esta respuesta es opcional.', 'Pregunta 6 de 7');
         const input = el('textarea', 'answer-field');
         input.placeholder = 'Herramienta, paso del recorrido y resultado pendiente';
         input.value = state.aiTool || '';
@@ -739,7 +739,7 @@
       }
 
       function renderTools() {
-        setHeader('¿Qué herramientas usan y qué pasos necesitan aprobación?', 'Estas preguntas son opcionales. Podés omitirlas si no tenés esa información.', 'Pregunta 6 de 7');
+        setHeader('¿Qué herramientas usan y qué pasos necesitan aprobación?', 'Estas preguntas son opcionales. Podés omitirlas si no tenés esa información.', state.aiUse === 'yes' || state.aiUse === 'testing' || state.aiUse === 'stopped' ? 'Pregunta 7 de 7' : 'Pregunta 6 de 7');
         const input = el('textarea', 'answer-field');
         input.placeholder = 'CRM, correo, planilla, ERP u otras herramientas';
         input.value = state.tools || '';

@@ -32,6 +32,8 @@
     body{margin:0;background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif}
     .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);border-bottom:1px solid var(--h)}
     .site-brand{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none;font:500 17px/1 Onest,Arial,sans-serif}
+    .back-to-site{color:var(--p);font:500 11px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+    .back-to-site:hover,.back-to-site:focus-visible{border-bottom-color:var(--p)}
     .site-brand svg{width:28px;height:28px;color:var(--p)}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,520px);gap:clamp(32px,6vw,88px);width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(48px,8vh,96px) 0}
     .kicker{color:var(--p);font:400 12px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
@@ -72,6 +74,7 @@
     .suggestion-chip:hover,.suggestion-chip:focus-visible{border-color:var(--p);background:var(--ca)}
     .suggestion-chip:focus-visible,.primary:focus-visible,.secondary:focus-visible,.text-action:focus-visible,.submit-action:focus-visible,.copy-action:focus-visible,.answer-field:focus-visible{outline:2px solid var(--p);outline-offset:2px}
     .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .actions .primary{margin-left:auto}
     .primary,.secondary,.text-action,.mailto-action{min-height:46px;padding:11px 16px;border:0;border-radius:2px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
     .primary,.mailto-action{background:var(--p);color:#fff}
     .secondary{border:1px solid var(--h);background:#fff;color:var(--i)}
@@ -126,6 +129,7 @@
       </svg>
       <span>leftright.systems</span>
     </a>
+    <a class="back-to-site" href="index.html">Back to site</a>
   </header>
   <main class="layout">
     <section>

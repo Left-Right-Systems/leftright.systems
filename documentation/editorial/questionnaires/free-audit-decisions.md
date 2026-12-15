@@ -86,3 +86,50 @@ Analytics hooks are privacy-safe: they may record start, first answer, workflow
 completion, branch selection, result completion and review sent, but must not
 include free-text answers. Public indexing/navigation and CRM/database provider
 or richer server-side evidence storage remain external decisions.
+
+## Questionnaire UX and research decisions
+
+### Navigation and progress
+
+- Do not include a full site menu in the hidden questionnaire. It should be a
+  focused task, not a browsing page.
+- Keep the LeftRight Systems brand and a clear text Back-to-site link. This is
+  a safe exit without exposing the hidden page in the site navigation.
+- Ask one question per screen or use the same staged-disclosure pattern so the
+  process stays understandable and less overwhelming.
+- Show a clear step number and the current question; keep Back and Continue
+  controls consistent across steps.
+
+### Choice and input design
+
+- Keep mutually exclusive answers as visible radio choices in a vertical list.
+- Use full-width choice cards with the brand 2px radius and clear selected
+  state.
+- Text fields remain editable and suggestions are examples, not submitted
+  answers.
+- Only show secondary evidence questions when they are relevant to the
+  visitor's answers.
+- Keep one primary action per step. The primary action should be right-aligned;
+  Back should remain left-aligned.
+
+### Brand treatment
+
+- Use the existing 2px radius, neutral border, green and lime accent system,
+  IBM Plex Mono labels and Onest text.
+- Avoid rounded-pill controls, oversized shell radii and decorative shadows.
+- Keep the left-column scenario titles in a stable label rail so green labels
+  do not wrap beneath the number and compete with the description.
+
+### Research basis
+
+- [Nielsen Norman Group: Wizards](https://www.nngroup.com/articles/wizards/)
+  recommends staged disclosure, a clear mental model, current-step context and
+  usable Back/Continue patterns.
+- [Nielsen Norman Group: Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/)
+  recommends deferring secondary options and making the next level obvious.
+- [GOV.UK Question Pages](https://design-system.service.gov.uk/patterns/question-pages/)
+  recommends one question per page, one explicit primary action, a Back link,
+  optional labels and uncertainty options.
+- [Nielsen Norman Group: Checkboxes vs. Radio Buttons](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/)
+  recommends radio buttons for mutually exclusive choices, vertical layout and
+  an explicit neutral/other choice when needed.

@@ -10,3 +10,5 @@ proof-of-concept plans and engineering handoffs.
   diagnostic proof of concept
 - [`../editorial/questionnaires/README.md`](../editorial/questionnaires/README.md)
   - active questionnaire copy and hidden-page publication status
+- [`../editorial/questionnaires/AGENT_HANDOFF.md`](../editorial/questionnaires/AGENT_HANDOFF.md)
+  - ready-to-use implementation and progress instructions for another agent

@@ -7,6 +7,7 @@ questionnaire can support diagnosis without defining a service or price.
 ## Current questionnaires
 
 - [`article-09.md`](./article-09.md)
+- [`free-audit-decisions.md`](./free-audit-decisions.md) — approved question order, branching and direct email submission
 
 ## Hidden diagnostic page
 

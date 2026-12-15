@@ -1,0 +1,38 @@
+# Free audit questionnaire decisions
+
+Approved content direction · 15 December 2026 · Implementation pending
+
+The first question is **“¿Qué tarea querés mejorar?” / “What task would you like to improve?”** Ask the visitor to name the task before asking about AI. This keeps the conversation grounded in their work and helps avoid framing the problem around a tool.
+
+## Bilingual question order
+
+| Step | Español | English | Behavior |
+|---|---|---|---|
+| 1 | ¿Qué tarea querés mejorar? | What task would you like to improve? | Required short text. Examples may fill an editable answer. |
+| 2 | ¿Qué te gustaría mejorar primero? | What would you like to improve first? | Required single choice. Speed, manual work, errors, more cases, or other. Ask for a brief description if they choose other. |
+| 3 | ¿Cómo resuelve hoy tu equipo un caso típico? | How does your team handle a typical case today? | Required text. Prompt for what starts the task, what the team checks and what counts as done. Ask for a sanitized example. |
+| 4 | ¿Qué suele cambiar de un caso a otro? | What usually changes from one case to the next? | Required single choice with an uncertainty option. If unsure, offer one optional question about a difficult case. |
+| 5 | ¿Ya usan IA en alguna parte de esta tarea? | Do you already use AI for any part of this task? | Optional. Yes, testing, tried and stopped, no, think it can be handled without AI, not sure, or skip. |
+| 6 | ¿Qué herramienta usaron, en qué paso y qué quedó pendiente? | Which tool did you use, at what step, and what did it leave unresolved? | Optional follow-up only for yes, testing, or tried and stopped. |
+| 7a | ¿Qué herramientas usan en esta tarea? | What tools do you use for this task? | Optional. Skip if the visitor already described the tools. |
+| 7b | ¿Qué paso necesita aprobación? | Which step needs approval? | Optional and separate from tools. An unanswered question leaves approval requirements unknown. |
+| After the result | ¿Querés que revisemos tu caso? | Would you like us to review your case? | Optional. Ask for a valid reply email only if they want to send the case. |
+
+Use one question at a time. Keep suggestions as editable examples. Radio controls provide the choices for single-choice questions. Start with “Algunas tareas se resuelven mejor con reglas simples o con un cambio en el proceso” / “Some tasks are easier to improve with simple rules or a change to the process.”
+
+## Branching and preliminary result
+
+- After “No” or “Creemos que se puede resolver sin IA,” offer **Seguir con esta tarea / Continue with this task** or **Revisar otra tarea / Choose another task**. Continue toward the result on the default path. If they switch, return to question 1 and clear answers derived from the previous task. Ask about AI again only after they describe the new task.
+- Skip or uncertainty about AI use continues through the ordinary flow. Keep skipped information unknown.
+- Mostly stable steps can suggest rules or a conventional integration. Stable steps with an interpretation problem can suggest testing that one step. Investigation-heavy work calls for comparing a typical case with an exception before suggesting an agent. Unknown variability calls for more evidence. Preserve approval requirements in the recommendation.
+- Consider current or prior AI use and what remains unresolved. A stated preference for an approach without AI should guide the options considered. Ground the preliminary result in the workflow. Both languages show the same finding, what to verify and one measure to try.
+
+## Direct submission decision
+
+Show the preliminary result before requesting contact details. If the visitor requests review, let them preview the answers, collect a reply email, and send the answers directly to `info@leftright.systems` using a server-side endpoint or hosted form handler. Use the site's verified sender and the validated visitor email as Reply-To. Confirm receipt after the submission is accepted. Retain the answers on failure and offer retry. Include a notice about sensitive information. Decide the provider and retention policy before shipping. No CRM is required for this flow.
+
+The current bilingual proof of concept still prepares a mailto draft. This document records the approved target behavior. Preserve `noindex,nofollow,noarchive` and the ordinary HTML fallback during implementation.
+
+## Evidence and measurement
+
+Earlier questions can frame later answers. Relevant branches and a short core flow reduce the number of questions each visitor must answer. Completion rates for this particular questionnaire still need measurement. Track first answer, workflow description, result shown, and review sent separately for each language. [Pew Research Center](https://www.pewresearch.org/writing-survey-questions/) · [GOV.UK Forms routes](https://www.forms.service.gov.uk/about/using-routes) · [Cochrane questionnaire review](https://www.cochrane.org/evidence/MR000008_how-can-response-postal-or-web-questionnaires-be-increased)

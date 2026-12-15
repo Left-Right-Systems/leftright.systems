@@ -57,7 +57,10 @@ for (const [relativePath, label] of pages) {
   check(html.includes('status === \'accepted\'') || html.includes('data.status===\'accepted\''), `${label}: accepted-only success handling missing`);
   check(html.includes('confirmed_failed'), `${label}: confirmed-failure handling missing`);
   check(html.includes('Uncertain outcome') || html.includes('Resultado incierto') || html.includes('uncertain'), `${label}: uncertain-outcome handling missing`);
-  check(html.includes('Abrir borrador de correo') || html.includes('Open email draft'), `${label}: mailto fallback action missing`);
+  check(!html.includes('Abrir borrador de correo') && !html.includes('Open email draft'), `${label}: obsolete email-draft action is still present`);
+  check(html.includes('Pregunta 7 de 7') || html.includes('Question 7 of 7'), `${label}: seven-step review progress missing`);
+  check(html.includes('se enviará un email nuevo') || html.includes('a new email will be sent'), `${label}: automatic-send notice missing`);
+  check(!html.includes('Pregunta 7a') && !html.includes('7b') && !html.includes('Question 7a') && !html.includes('7b'), `${label}: split tools/approval step remains`);
   check(html.includes('name="workflow_evidence"'), `${label}: workflow evidence input missing`);
   check(html.includes('name="workflow_evidence_source"'), `${label}: workflow evidence source missing`);
   check(html.includes('name="workflow_evidence_unresolved"'), `${label}: workflow unresolved indicator missing`);
@@ -105,11 +108,9 @@ checkOrder(spanish, [
   '¿Cómo resuelve hoy tu equipo un caso típico?',
   '¿Qué suele cambiar de un caso a otro?',
   '¿Ya usan IA en alguna parte de esta tarea?',
-  '¿Qué herramienta usaron, en qué paso y qué quedó pendiente?',
-  '¿Qué herramientas usan en esta tarea?',
-  '¿Qué paso necesita aprobación?',
+  '¿Qué herramientas usan y qué pasos necesitan aprobación?',
   '¿Querés que revisemos tu caso?'
-], 'Spanish question order');
+], 'Spanish 7-step question order');
 
 checkOrder(english, [
   'What task would you like to improve?',
@@ -117,11 +118,9 @@ checkOrder(english, [
   'How does your team handle a typical case today?',
   'What usually changes from one case to the next?',
   'Do you already use AI for any part of this task?',
-  'Which tool did you use, at what step, and what did it leave unresolved?',
-  'What tools do you use for this task?',
-  'Which step needs approval?',
+  'What tools do you use and which steps need approval?',
   'Would you like us to review your case?'
-], 'English question order');
+], 'English 7-step question order');
 
 for (const [html, label] of [[spanish, 'Spanish'], [english, 'English']]) {
   check(/<input name="task" required>/.test(html), `${label}: fallback task field is not required`);

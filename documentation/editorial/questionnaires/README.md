@@ -22,8 +22,8 @@ Both are excluded from the menu and marked `noindex,nofollow,noarchive`.
 
 The P0 flow is implemented on `feature/free-audit-questionnaire`. It preserves
 the pinned Conversational Form assets and the ordinary HTML fallback. P0 does
-not require a backend: a review request prepares a `mailto:` draft for
-`info@leftright.systems`; it does not store or automatically send answers.
+not require a backend: a review request uses `mailto:` as a fallback for
+`info@leftright.systems`; it does not store answers automatically.
 
 The exact implementation behavior is:
 
@@ -35,14 +35,15 @@ The exact implementation behavior is:
    branch to Continue with this task or Choose another task.
 6. Ask the AI tool, step and unresolved result only for Yes, Testing or Tried
    and stopped.
-7. Ask tools and approvals separately and optionally.
+7. Ask tools and approvals together as one optional 6-of-7 question.
 8. Show a preliminary result with a finding, evidence used, what to verify and
    one measurement before asking for review or contact.
 9. Apply stable/rules, stable plus interpretation, investigation-heavy,
    unknown variability and approval constraints in the result.
-10. Ask for review consent. Request a valid reply email only when review is
+10. Ask for review consent with No selected by default. Request a valid reply email only when review is
     requested.
-11. Preview all answers, allow field editing, and prepare a mailto draft.
+11. Preview all answers, allow field editing, show that confirming sends a new
+    email, and submit through the configured endpoint or remain unconfigured.
 
 Suggestions fill editable fields but never submit them automatically. Switch to
 another task clears task-derived answers and restarts the task question.

@@ -14,9 +14,8 @@ The first question is **“¿Qué tarea querés mejorar?” / “What task would
 | 4 | ¿Qué suele cambiar de un caso a otro? | What usually changes from one case to the next? | Required single choice with an uncertainty option. If unsure, offer one optional question about a difficult case. |
 | 5 | ¿Ya usan IA en alguna parte de esta tarea? | Do you already use AI for any part of this task? | Optional. Yes, testing, tried and stopped, no, think it can be handled without AI, not sure, or skip. |
 | 6 | ¿Qué herramienta usaron, en qué paso y qué quedó pendiente? | Which tool did you use, at what step, and what did it leave unresolved? | Optional follow-up only for yes, testing, or tried and stopped. |
-| 7a | ¿Qué herramientas usan en esta tarea? | What tools do you use for this task? | Optional. Skip if the visitor already described the tools. |
-| 7b | ¿Qué paso necesita aprobación? | Which step needs approval? | Optional and separate from tools. An unanswered question leaves approval requirements unknown. |
-| After the result | ¿Querés que revisemos tu caso? | Would you like us to review your case? | Optional. Ask for a valid reply email only if they want to send the case. |
+| 6 | ¿Qué herramientas usan y qué pasos necesitan aprobación? | What tools do you use and which steps need approval? | Optional merged question. Tools and approval requirements may remain unknown. |
+| After the result | ¿Querés que revisemos tu caso? | Would you like us to review your case? | Optional. Default to No; ask for a valid reply email only if they choose Yes. |
 
 Use one question at a time. Keep suggestions as editable examples. Radio controls provide the choices for single-choice questions. Start with “Algunas tareas se resuelven mejor con reglas simples o con un cambio en el proceso” / “Some tasks are easier to improve with simple rules or a change to the process.”
 
@@ -99,10 +98,17 @@ or richer server-side evidence storage remain external decisions.
   process stays understandable and less overwhelming.
 - Show a clear step number and the current question; keep Back and Continue
   controls consistent across steps.
+- Use 7 for the core question count. Conditional AI-tool, difficult-case and
+  task-switch screens remain follow-ups and do not inflate the core total.
 
 ### Choice and input design
 
 - Keep mutually exclusive answers as visible radio choices in a vertical list.
+- Use radio choices for improvement priority and review consent because each
+  question has one answer. Checkboxes are for independent secondary states
+  such as evidence unresolved or evidence unknown.
+- Default review consent to No. It says explicitly that no email will be asked.
+  The Yes option asks for a new email and case review.
 - Use full-width choice cards with the brand 2px radius and clear selected
   state.
 - Text fields remain editable and suggestions are examples, not submitted

@@ -43,7 +43,7 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
   approved branches.
 - Unknown variability asks one optional difficult-case question.
 - AI tool is asked only for Yes, Testing or Tried and stopped.
-- Tools and approvals are separate optional questions.
+- Tools and approvals are merged into one optional 6-of-7 question.
 - No and believe-it-can-be-done-without-AI offer Continue or Choose another
   task. Choosing another task resets derived answers and returns to task.
 - Skip, uncertainty and unanswered approval requirements remain unknown.
@@ -53,7 +53,7 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 - The result includes finding, evidence used, what to verify and one measure.
 - Review consent is optional; a valid reply email appears only when review is
   requested.
-- Answers have preview and edit controls before mailto submission.
+- Answers have preview and edit controls before server submission or mailto fallback.
 - Suggestions fill editable fields and do not auto-submit.
 - The ordinary HTML form remains the fallback.
 - Submission remains `mailto:` to `info@leftright.systems`; no backend or

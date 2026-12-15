@@ -232,23 +232,26 @@
         <label>Which tool did you use, at what step, and what did it leave unresolved?
           <textarea name="ai_tool"></textarea>
         </label>
-        <label>What tools do you use for this task?
-          <textarea name="tools"></textarea>
-        </label>
-        <label>Which step needs approval?
-          <textarea name="approvals"></textarea>
-        </label>
+        <fieldset>
+          <legend>What tools do you use and which steps need approval?</legend>
+          <label>Tools used
+            <textarea name="tools"></textarea>
+          </label>
+          <label>Step that needs approval
+            <textarea name="approvals"></textarea>
+          </label>
+        </fieldset>
         <fieldset>
           <legend>Would you like us to review your case?</legend>
-          <label><input type="radio" name="review" value="yes"> Yes</label>
-          <label><input type="radio" name="review" value="no" checked> No</label>
+          <label><input type="radio" name="review" value="no" checked> No — we will not ask for an email</label>
+          <label><input type="radio" name="review" value="yes"> Yes — send the case for review</label>
         </fieldset>
         <label>Valid reply email (only if review is requested)
           <input type="email" name="email">
         </label>
         <p class="notice"><strong>Sensitive information:</strong> do not include passwords, secrets, personal, medical, financial or other sensitive data. Sanitize examples before sending.</p>
-        <p class="privacy">If you request review, your answers are included in an email draft for you to decide whether to send. They are not sent or stored automatically by this site.</p>
-        <button type="submit">Prepare email draft</button>
+        <p class="privacy">If you request review, your answers are used to prepare the team submission. Without the server configured, the form may open your email app as a fallback. They are not stored automatically by this site.</p>
+        <button type="submit">Send review</button>
       </form>
     </aside>
   </main>
@@ -484,7 +487,7 @@
       }
 
       function renderTask() {
-        setHeader('What task would you like to improve?','Some tasks are easier to improve with simple rules or a change to the process. Name the task before discussing a tool.','Question 1 of 9');
+        setHeader('What task would you like to improve?','Some tasks are easier to improve with simple rules or a change to the process. Name the task before discussing a tool.','Question 1 of 7');
         const input=el('textarea','answer-field');
         input.placeholder='For example: handle order claims';
         input.value=state.task||'';
@@ -503,7 +506,7 @@
       }
 
       function renderPriority() {
-        setHeader('What would you like to improve first?','Choose one option.','Question 2 of 9');
+        setHeader('What would you like to improve first?','Choose one option.','Question 2 of 7');
         const choices=[
           ['speed','Resolve cases faster'],['manual','Reduce manual work'],['errors','Prevent errors'],['capacity','Handle more cases'],['other','Other']
         ];
@@ -545,7 +548,7 @@
       }
 
       function renderFlow() {
-        setHeader('How does your team handle a typical case today?','Describe what starts the task, what the team checks and what counts as done. Use a sanitized example.','Question 3 of 9');
+        setHeader('How does your team handle a typical case today?','Describe what starts the task, what the team checks and what counts as done. Use a sanitized example.','Question 3 of 7');
         const input=el('textarea','answer-field');
         input.placeholder='What starts the task, what the team checks and what counts as done';
         input.value=state.flow||'';
@@ -565,7 +568,7 @@
       }
 
       function renderVariability() {
-        setHeader('What usually changes from one case to the next?','Choose one option.','Question 4 of 9');
+        setHeader('What usually changes from one case to the next?','Choose one option.','Question 4 of 7');
         const choices=[
           ['rules','Almost every case follows the same steps'],
           ['interpretation','The steps are similar, but incoming information must be interpreted'],
@@ -606,7 +609,7 @@
       }
 
       function renderAiUse() {
-        setHeader('Do you already use AI for any part of this task?','This answer is optional.','Question 5 of 9');
+        setHeader('Do you already use AI for any part of this task?','This answer is optional.','Question 5 of 7');
         const choices=[
           ['yes','Yes'],['testing','Testing'],['stopped','Tried and stopped'],['no','No'],
           ['believes_without_ai','Think it can be handled without AI'],['not_sure','Not sure'],['skip','Skip']
@@ -651,7 +654,7 @@
       }
 
       function renderAiTool() {
-        setHeader('Which tool did you use, at what step, and what did it leave unresolved?','This answer is optional.','Question 6 of 9');
+        setHeader('Which tool did you use, at what step, and what did it leave unresolved?','This answer is optional.','Optional follow-up');
         const input=el('textarea','answer-field');
         input.placeholder='Tool, workflow step and unresolved result';
         input.value=state.aiTool||'';
@@ -666,7 +669,7 @@
       }
 
       function renderTools() {
-        setHeader('What tools do you use for this task?','This answer is optional. Skip it if you already described the tools.','Question 7a of 9');
+        setHeader('What tools do you use and which steps need approval?','These answers are optional. Skip them if you do not have that information.','Question 6 of 7');
         const input=el('textarea','answer-field');
         input.placeholder='CRM, email, spreadsheet, ERP or other tools';
         input.value=state.tools||'';
@@ -674,23 +677,17 @@
         chat.appendChild(input);
         input.addEventListener('input',()=>state.tools=input.value);
         addSuggestions(['CRM and inventory system','Email and a management spreadsheet','ERP and internal tools','Custom tools with role-based permissions'],input);
+        chat.appendChild(el('p','suggestion-label','Approval step'));
+        const approvalInput=el('textarea','answer-field');
+        approvalInput.placeholder='Which decision or action requires approval';
+        approvalInput.value=state.approvals||'';
+        approvalInput.setAttribute('aria-label','Which step needs approval?');
+        chat.appendChild(approvalInput);
+        approvalInput.addEventListener('input',()=>state.approvals=approvalInput.value);
+        addSuggestions(['Approval before responding to the customer','Validation before changing an order','Final sign-off before publishing a report','Role permission before executing payments'],approvalInput);
         addActions(()=>{
           state.tools=input.value.trim();
-          finishEditOr('approvals');
-        },()=>goBack());
-      }
-
-      function renderApprovals() {
-        setHeader('Which step needs approval?','This answer is optional. If unanswered, approval requirements remain unknown.','Question 7b of 9');
-        const input=el('textarea','answer-field');
-        input.placeholder='Which decision or action requires approval';
-        input.value=state.approvals||'';
-        input.setAttribute('aria-label','Which step needs approval?');
-        chat.appendChild(input);
-        input.addEventListener('input',()=>state.approvals=input.value);
-        addSuggestions(['Approval before responding to the customer','Validation before changing an order','Final sign-off before publishing a report','Role permission before executing payments'],input);
-        addActions(()=>{
-          state.approvals=input.value.trim();
+          state.approvals=approvalInput.value.trim();
           finishEditOr('result');
         },()=>goBack());
       }
@@ -809,9 +806,9 @@
       }
 
       function renderReview() {
-        setHeader('Would you like us to review your case?','This is optional. If you say no, we will not ask for an email.','After the result');
+        setHeader('Would you like us to review your case?','Choose one option. If you choose No, we will not ask for an email.','Question 7 of 7');
         const list=el('fieldset','choice-list');
-        [['yes','Yes, I want to send the case for review'],['no','Not now']].forEach(([value,label])=>{
+        [['no','No — we will not ask for an email'],['yes','Yes — send the case for review']].forEach(([value,label])=>{
           const row=el('label');
           const radio=el('input');
           radio.type='radio';radio.name='review';radio.value=value;radio.checked=(state.review||'no')===value;
@@ -970,6 +967,7 @@
       function renderPreview() {
         setHeader('Preview your answers');
         trackEvent('preview_shown',{review:state.review||'no'});
+        chat.appendChild(el('p','notice','When you confirm Send review, a new email will be sent to the team. You can edit your answers before sending.'));
         const list=el('dl','preview-list');
         previewRows().forEach(([label,key,editKey,value])=>{
           const row=el('div','preview-row');
@@ -982,8 +980,8 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
-        chat.appendChild(el('p','notice','Privacy: answers are prepared on your device. Without a configured endpoint they remain under your control in the email draft; with an endpoint they are sent only when the endpoint is called.'));
-        chat.appendChild(el('p','privacy','Opening the draft lets you review it and send it from your email app. Success is shown only when the endpoint confirms acceptance; an uncertain outcome must not be retried blindly.'));
+        chat.appendChild(el('p','notice','Privacy: your answers are prepared on your device and sent only if you confirm the submission. When configured, a new email is sent to the team; otherwise you can copy the answers.'));
+        chat.appendChild(el('p','privacy','Success is shown only when the endpoint confirms acceptance. An uncertain outcome must not be retried blindly.'));
         const actions=el('div','actions');
         const edit=el('button','secondary','Edit answers');
         edit.type='button';
@@ -1006,21 +1004,13 @@
               status.textContent='Automatic copy failed. Use the email draft or select the preview.';
             }
           });
-          const mailtoFallback=el('button','secondary','Open email draft');
-          mailtoFallback.type='button';
-          mailtoFallback.addEventListener('click',()=>{
-            trackEvent('review_draft_opened',{delivery:'mailto',source:'endpoint_fallback'});
-            window.location.href=buildMailto();
-          });
-
           submit.addEventListener('click',async()=>{
             const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
             trackEvent('review_submit_requested',{delivery:endpoint?'endpoint':'mailto'});
             if(!endpoint){
-              status.textContent='Your email app will open with a draft. This page cannot confirm that the email was received.';
-              trackEvent('review_draft_opened');
-              trackEvent('review_sent',{delivery:'mailto',status:'draft_opened'});
-              window.location.href=buildMailto();
+              status.className='submission-status error-status';
+              status.textContent='Automatic delivery is not configured yet. Your answers remain available and you can copy them.';
+              trackEvent('review_submission_failed',{delivery:'mailto',outcome:'endpoint_not_configured'});
               return;
             }
             submit.disabled=true;
@@ -1105,7 +1095,6 @@
         else if(current==='aiBranch') renderAiBranch();
         else if(current==='aiTool') renderAiTool();
         else if(current==='tools') renderTools();
-        else if(current==='approvals') renderApprovals();
         else if(current==='result') renderResult();
         else if(current==='review') renderReview();
         else if(current==='email') renderEmail();

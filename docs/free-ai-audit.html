@@ -232,23 +232,26 @@
         <label>¿Qué herramienta usaron, en qué paso y qué quedó pendiente?
           <textarea name="ai_tool"></textarea>
         </label>
-        <label>¿Qué herramientas usan en esta tarea?
-          <textarea name="tools"></textarea>
-        </label>
-        <label>¿Qué paso necesita aprobación?
-          <textarea name="approvals"></textarea>
-        </label>
+        <fieldset>
+          <legend>¿Qué herramientas usan y qué pasos necesitan aprobación?</legend>
+          <label>Herramientas usadas
+            <textarea name="tools"></textarea>
+          </label>
+          <label>Paso que necesita aprobación
+            <textarea name="approvals"></textarea>
+          </label>
+        </fieldset>
         <fieldset>
           <legend>¿Querés que revisemos tu caso?</legend>
-          <label><input type="radio" name="review" value="yes"> Sí</label>
-          <label><input type="radio" name="review" value="no" checked> No</label>
+          <label><input type="radio" name="review" value="no" checked> No — no pediremos un email</label>
+          <label><input type="radio" name="review" value="yes"> Sí — enviar el caso para revisión</label>
         </fieldset>
         <label>Email válido para recibir una respuesta (solo si pedís revisión)
           <input type="email" name="email">
         </label>
         <p class="notice"><strong>Información sensible:</strong> no incluyas contraseñas, secretos, datos personales, médicos, financieros ni otros datos sensibles. Saneá los ejemplos antes de enviarlos.</p>
-        <p class="privacy">Al solicitar revisión, tus respuestas se incluirán en un borrador de email para que vos decidas si enviarlo. No se envían ni se almacenan automáticamente en este sitio.</p>
-        <button type="submit">Preparar borrador por email</button>
+        <p class="privacy">Al solicitar revisión, tus respuestas se usarán para preparar el envío al equipo. Sin el servidor configurado, el formulario puede abrir tu app de correo como alternativa. No se almacenan automáticamente en este sitio.</p>
+        <button type="submit">Enviar revisión</button>
       </form>
     </aside>
   </main>
@@ -523,7 +526,7 @@
       }
 
       function renderTask() {
-        setHeader('¿Qué tarea querés mejorar?', 'Algunas tareas se resuelven mejor con reglas simples o con un cambio en el proceso. Nombrá la tarea antes de hablar de una herramienta.', 'Pregunta 1 de 9');
+        setHeader('¿Qué tarea querés mejorar?', 'Algunas tareas se resuelven mejor con reglas simples o con un cambio en el proceso. Nombrá la tarea antes de hablar de una herramienta.', 'Pregunta 1 de 7');
         const input = el('textarea', 'answer-field');
         input.name = 'task';
         input.placeholder = 'Por ejemplo: responder reclamos de pedidos';
@@ -543,7 +546,7 @@
       }
 
       function renderPriority() {
-        setHeader('¿Qué te gustaría mejorar primero?', 'Elegí una opción.', 'Pregunta 2 de 9');
+        setHeader('¿Qué te gustaría mejorar primero?', 'Elegí una opción.', 'Pregunta 2 de 7');
         const choices = [
           ['speed','Resolver más rápido'],
           ['manual','Reducir trabajo manual'],
@@ -594,7 +597,7 @@
       }
 
       function renderFlow() {
-        setHeader('¿Cómo resuelve hoy tu equipo un caso típico?', 'Indicá qué inicia la tarea, qué revisa el equipo y qué cuenta como terminado. Usá un ejemplo saneado.', 'Pregunta 3 de 9');
+        setHeader('¿Cómo resuelve hoy tu equipo un caso típico?', 'Indicá qué inicia la tarea, qué revisa el equipo y qué cuenta como terminado. Usá un ejemplo saneado.', 'Pregunta 3 de 7');
         const input = el('textarea', 'answer-field');
         input.placeholder = 'Qué inicia, qué revisa el equipo y qué cuenta como terminado';
         input.value = state.flow || '';
@@ -614,7 +617,7 @@
       }
 
       function renderVariability() {
-        setHeader('¿Qué suele cambiar de un caso a otro?', 'Elegí una opción.', 'Pregunta 4 de 9');
+        setHeader('¿Qué suele cambiar de un caso a otro?', 'Elegí una opción.', 'Pregunta 4 de 7');
         const choices = [
           ['rules','Casi siempre sigue los mismos pasos'],
           ['interpretation','Los pasos son parecidos, pero hay que interpretar lo que llega'],
@@ -659,7 +662,7 @@
       }
 
       function renderAiUse() {
-        setHeader('¿Ya usan IA en alguna parte de esta tarea?', 'Esta respuesta es opcional.', 'Pregunta 5 de 9');
+        setHeader('¿Ya usan IA en alguna parte de esta tarea?', 'Esta respuesta es opcional.', 'Pregunta 5 de 7');
         const choices = [
           ['yes','Sí'],
           ['testing','Estamos probando'],
@@ -727,7 +730,7 @@
       }
 
       function renderAiTool() {
-        setHeader('¿Qué herramienta usaron, en qué paso y qué quedó pendiente?', 'Esta respuesta es opcional.', 'Pregunta 6 de 9');
+        setHeader('¿Qué herramienta usaron, en qué paso y qué quedó pendiente?', 'Esta respuesta es opcional.', 'Seguimiento opcional');
         const input = el('textarea', 'answer-field');
         input.placeholder = 'Herramienta, paso del recorrido y resultado pendiente';
         input.value = state.aiTool || '';
@@ -742,7 +745,7 @@
       }
 
       function renderTools() {
-        setHeader('¿Qué herramientas usan en esta tarea?', 'Esta pregunta es opcional. Saltala si ya describiste las herramientas.', 'Pregunta 7a de 9');
+        setHeader('¿Qué herramientas usan y qué pasos necesitan aprobación?', 'Estas preguntas son opcionales. Podés omitirlas si no tenés esa información.', 'Pregunta 6 de 7');
         const input = el('textarea', 'answer-field');
         input.placeholder = 'CRM, correo, planilla, ERP u otras herramientas';
         input.value = state.tools || '';
@@ -750,23 +753,17 @@
         chat.appendChild(input);
         input.addEventListener('input', () => state.tools = input.value);
         addSuggestions(['CRM y sistema de inventario','Correo y planilla de gestión','ERP y herramientas internas','Herramientas propias con permisos por rol'], input);
+        chat.appendChild(el('p', 'suggestion-label', 'Aprobaciones'));
+        const approvalInput = el('textarea', 'answer-field');
+        approvalInput.placeholder = 'Qué decisión o acción requiere aprobación';
+        approvalInput.value = state.approvals || '';
+        approvalInput.setAttribute('aria-label', '¿Qué paso necesita aprobación?');
+        chat.appendChild(approvalInput);
+        approvalInput.addEventListener('input', () => state.approvals = approvalInput.value);
+        addSuggestions(['Aprobación antes de responder al cliente','Validación antes de modificar pedidos','Firma final antes de publicar un reporte','Permiso por rol para ejecutar pagos'], approvalInput);
         addActions(() => {
           state.tools = input.value.trim();
-          finishEditOr('approvals');
-        }, () => goBack());
-      }
-
-      function renderApprovals() {
-        setHeader('¿Qué paso necesita aprobación?', 'Esta pregunta es opcional. Si no respondes, las aprobaciones quedan como desconocidas.', 'Pregunta 7b de 9');
-        const input = el('textarea', 'answer-field');
-        input.placeholder = 'Qué decisión o acción requiere aprobación';
-        input.value = state.approvals || '';
-        input.setAttribute('aria-label', '¿Qué paso necesita aprobación?');
-        chat.appendChild(input);
-        input.addEventListener('input', () => state.approvals = input.value);
-        addSuggestions(['Aprobación antes de responder al cliente','Validación antes de modificar pedidos','Firma final antes de publicar un reporte','Permiso por rol para ejecutar pagos'], input);
-        addActions(() => {
-          state.approvals = input.value.trim();
+          state.approvals = approvalInput.value.trim();
           finishEditOr('result');
         }, () => goBack());
       }
@@ -895,11 +892,11 @@
       }
 
       function renderReview() {
-        setHeader('¿Querés que revisemos tu caso?', 'Es opcional. Si respondés que no, no te pediremos un email.', 'Después del resultado');
+        setHeader('¿Querés que revisemos tu caso?', 'Elegí una opción. Si elegís No, no te pediremos un email.', 'Pregunta 7 de 7');
         const list = el('fieldset', 'choice-list');
         [
-          ['yes','Sí, quiero enviar el caso para revisión'],
-          ['no','No por ahora']
+          ['no','No — no pediremos un email'],
+          ['yes','Sí — enviar el caso para revisión']
         ].forEach(([value,label]) => {
           const row = el('label');
           const radio = el('input');
@@ -1064,6 +1061,7 @@
       function renderPreview() {
         setHeader('Vista previa de tus respuestas');
         trackEvent('preview_shown', { review: state.review || 'no' });
+        chat.appendChild(el('p', 'notice', 'Al confirmar el envío, se enviará un email nuevo al equipo. Podés editar tus respuestas antes de enviar.'));
         const list = el('dl', 'preview-list');
         previewRows().forEach(([label,key,editKey,value]) => {
           const row = el('div', 'preview-row');
@@ -1080,8 +1078,8 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
-        chat.appendChild(el('p', 'notice', 'Privacidad: las respuestas se preparan en tu dispositivo. Sin un endpoint configurado quedan bajo tu control en el borrador de email; con un endpoint solo se envían al llamarlo.'));
-        chat.appendChild(el('p', 'privacy', 'Al abrir el borrador, podés revisarlo y enviarlo desde tu app de correo. El éxito se muestra solo cuando el endpoint confirma aceptación; un fallo incierto no permite reintentar ciegamente.'));
+        chat.appendChild(el('p', 'notice', 'Privacidad: tus respuestas se preparan en tu dispositivo y solo se envían si confirmás el envío. Con el servidor configurado, se envía un email nuevo; sin él, todavía podés copiar las respuestas.'));
+        chat.appendChild(el('p', 'privacy', 'El éxito se muestra solo cuando el servidor confirma aceptación. Un fallo incierto no permite reintentar ciegamente.'));
 
         const actions = el('div', 'actions');
         const edit = el('button', 'secondary', 'Editar respuestas');
@@ -1106,21 +1104,13 @@
               status.textContent = 'No se pudo copiar automáticamente. Usá el borrador de email o seleccioná la vista previa.';
             }
           });
-          const mailtoFallback = el('button', 'secondary', 'Abrir borrador de correo');
-          mailtoFallback.type = 'button';
-          mailtoFallback.addEventListener('click', () => {
-            trackEvent('review_draft_opened', { delivery: 'mailto', source: 'endpoint_fallback' });
-            window.location.href = buildMailto();
-          });
-
           submit.addEventListener('click', async () => {
             const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
             trackEvent('review_submit_requested', { delivery: endpoint ? 'endpoint' : 'mailto' });
             if (!endpoint) {
-              status.textContent = 'Se abrirá tu app de correo con un borrador. Esta página no puede confirmar que el email fue recibido.';
-              trackEvent('review_draft_opened');
-              trackEvent('review_sent', { delivery: 'mailto', status: 'draft_opened' });
-              window.location.href = buildMailto();
+              status.className = 'submission-status error-status';
+              status.textContent = 'El envío automático todavía no está configurado. Tus respuestas siguen disponibles y podés copiarlas.';
+              trackEvent('review_submission_failed', { delivery: 'mailto', outcome: 'endpoint_not_configured' });
               return;
             }
 
@@ -1166,7 +1156,6 @@
             }
           });
           actions.appendChild(copy);
-          actions.appendChild(mailtoFallback);
           actions.appendChild(submit);
         } else {
           chat.appendChild(el('p', 'privacy', 'No solicitaste revisión, por lo que no se ofrece un borrador de email.'));
@@ -1206,7 +1195,6 @@
         else if (current === 'aiBranch') renderAiBranch();
         else if (current === 'aiTool') renderAiTool();
         else if (current === 'tools') renderTools();
-        else if (current === 'approvals') renderApprovals();
         else if (current === 'result') renderResult();
         else if (current === 'review') renderReview();
         else if (current === 'email') renderEmail();

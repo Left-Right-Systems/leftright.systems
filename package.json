@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "serve": "python -m http.server 8000",
-    "validate:free-audit": "node scripts/validate-free-audit.js"
+    "serve:free-audit-mock": "node scripts/free-audit-mock-server.js",
+    "validate:free-audit": "node scripts/validate-free-audit.js",
+    "test:free-audit-p3": "node scripts/test-free-audit-p3.js"
   },
   "dependencies": {
     "conversational-form": "1.0.2"

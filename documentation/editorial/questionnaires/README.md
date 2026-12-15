@@ -146,3 +146,15 @@ Uncertain or accepted outcomes cannot be retried by the browser or endpoint:
 accepted and uncertain locks prevent resend; confirmed failures may be retried
 with the same request ID. Delivery reconciliation uses the private request-ID
 delivery log and the SMTP/provider record for the matching subject.
+
+Local P3 tools:
+
+- `npm run serve:free-audit-mock` starts a mock endpoint on
+  `http://127.0.0.1:8091/free-audit.php`.
+- `npm run test:free-audit-p3` verifies accepted, confirmed-failure, uncertain
+  and duplicate behavior without SMTP.
+- `npm run validate:free-audit` verifies page, payload, noindex and asset parity.
+
+Live setup still requires BanaHosting PHP placement, private credentials,
+private runtime paths and the real public endpoint. No live SMTP or deployment
+is performed by these local tools.

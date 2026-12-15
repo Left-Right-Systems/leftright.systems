@@ -160,6 +160,8 @@ P3 is implemented locally without credentials, deployment or live email:
 8. Starting a different task creates a new session request ID. Retries keep the
    current request ID so the server can verify that the canonical payload has
    not changed.
+9. Local P3 mock tools are available:
+   `npm run serve:free-audit-mock` and `npm run test:free-audit-p3`.
 
 ## Do not change without approval
 

@@ -95,3 +95,13 @@ Sensitive-information and privacy notices are shown before review submission.
 - English pages route to `free-ai-audit-en.html`.
 - The final action generates an email and does not store submissions in a
   database or send them to a backend.
+
+## P1 delivery status
+
+- Both pages support an optional `data-submission-endpoint` configuration.
+- Without an endpoint, review submission opens a `mailto:` draft and clearly
+  explains that delivery cannot be confirmed.
+- With an endpoint, the page POSTs JSON and distinguishes accepted, failed and
+  retried submissions.
+- The provider, verified sender, Reply-To behavior and retention policy are
+  not yet configured.

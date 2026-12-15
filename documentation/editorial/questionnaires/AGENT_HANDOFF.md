@@ -62,14 +62,19 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 
 ## P1 priorities
 
-1. Decide and implement a server-side endpoint or hosted form handler.
-2. Decide provider, verified sender, Reply-To policy and retention period.
-3. Confirm accepted receipt and failure behavior.
-4. Retain answers on failure and offer retry.
-5. Complete browser, keyboard and screen-reader tests for both languages.
-6. Validate every required field and conditional email branch.
-7. Track first answer, workflow description, result shown and review sent by
-   language.
+1. ✅ The browser flow now exposes an optional `data-submission-endpoint`
+   configuration for a server or hosted form handler.
+2. ✅ Spanish and English track privacy-safe events for question completion,
+   result, preview, review, mailto fallback and endpoint submission.
+3. ✅ Conversation headings receive focus and the chat is a labeled live region.
+4. ✅ The fallback form makes email conditional on review consent.
+5. ✅ The review preview offers copy and retry/copy status.
+6. Pending provider decision: choose the endpoint, verified sender, Reply-To
+   policy and retention period.
+7. Pending external verification: accepted receipt and server-side retry
+   behavior require a real endpoint.
+8. Pending browser acceptance: complete full keyboard and screen-reader tests
+   for both languages.
 
 ## P2 priorities
 

@@ -70,6 +70,11 @@
     .error{margin:8px 0 0;color:#9b2525;font-size:14px}
     .notice{margin:16px 0;padding:12px;border:1px solid var(--h);border-left:3px solid var(--s);background:var(--ca);color:var(--i);font-size:13px;line-height:1.45}
     .privacy{margin:14px 0 0;color:var(--m);font-size:12px;line-height:1.45}
+    .submission-status{margin:12px 0;padding:12px;border:1px solid var(--h);border-left:3px solid var(--s);background:var(--ca);font-size:13px;line-height:1.45}
+    .submission-status.error-status{border-left-color:#9b2525}
+    .submit-action,.copy-action{min-height:46px;padding:11px 16px;border:0;border-radius:3px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+    .submit-action{background:var(--p);color:#fff}
+    .copy-action{border:1px solid var(--h);background:#fff;color:var(--i)}
     #diagnostic{display:grid;gap:14px}
     #diagnostic.cf-source-form{position:absolute!important;left:-100000px!important;top:-100000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
     #diagnostic label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -94,7 +99,7 @@
   </style>
   <noscript><style>#chat{display:none!important}#diagnostic[hidden]{display:grid!important}#diagnostic.cf-source-form{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;opacity:1!important}</style></noscript>
 </head>
-<body>
+<body data-submission-endpoint="">
   <header class="site-header">
     <a class="site-brand" href="index.html" aria-label="leftright.systems — inicio">
       <svg aria-hidden="true" viewBox="0 0 717 814" fill="none">
@@ -120,7 +125,7 @@
     <aside class="diagnostic-shell" id="diagnostic-shell">
       <h2>Diagnóstico de oportunidades</h2>
       <p class="note">Herramienta de orientación. No sustituye una auditoría técnica ni garantiza un resultado.</p>
-      <div id="chat" aria-live="polite"></div>
+      <div id="chat" role="region" aria-label="Diagnóstico conversacional" aria-live="polite"></div>
 
       <form id="diagnostic" action="mailto:info@leftright.systems" method="post" enctype="text/plain" hidden>
         <h3>Formulario alternativo</h3>
@@ -207,6 +212,17 @@
         resultNext: 'Siguiente',
       };
 
+      function trackEvent(name, properties = {}) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: name,
+          language: 'es',
+          page: 'free-ai-audit',
+          ...properties
+        });
+        document.dispatchEvent(new CustomEvent('leftright:' + name, { detail: properties }));
+      }
+
       function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -240,8 +256,11 @@
       function setHeader(title, prompt, progress) {
         chat.replaceChildren();
         if (progress) chat.appendChild(el('p', 'question-progress', progress));
-        chat.appendChild(el('h3', 'question-title', title));
+        const heading = el('h3', 'question-title', title);
+        heading.tabIndex = -1;
+        chat.appendChild(heading);
         if (prompt) chat.appendChild(el('p', 'question-prompt', prompt));
+        heading.focus({ preventScroll: false });
       }
 
       function addSuggestions(suggestions, input) {
@@ -270,12 +289,14 @@
         }
         const next = el('button', 'primary', editing ? copy.edit : copy.next);
         next.type = 'button';
+        next.setAttribute('aria-label', editing ? copy.edit : copy.next);
         next.addEventListener('click', onNext);
         actions.appendChild(next);
         chat.appendChild(actions);
       }
 
       function finishEditOr(nextStep) {
+        trackEvent('question_answered', { step: current });
         if (editing) {
           editing = false;
           if (nextStep === 'difficult' || nextStep === 'aiTool') {
@@ -630,6 +651,7 @@
 
       function renderResult() {
         const result = buildResult();
+        trackEvent('result_shown', { variability: state.variability || 'unknown' });
         setHeader('Resultado preliminar');
         const card = el('article', 'result-card');
         card.appendChild(el('h3', null, 'Hallazgo'));
@@ -660,7 +682,10 @@
           radio.name = 'review';
           radio.value = value;
           radio.checked = (state.review || 'no') === value;
-          radio.addEventListener('change', () => state.review = value);
+          radio.addEventListener('change', () => {
+            state.review = value;
+            trackEvent('review_requested', { answer: value });
+          });
           row.append(radio, document.createTextNode(label));
           list.appendChild(row);
         });
@@ -737,8 +762,52 @@
         return `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico — ' + textValue(state.task))}&body=${encodeURIComponent(body)}`;
       }
 
+      function buildSubmissionPayload() {
+        const result = buildResult();
+        return {
+          language: 'es',
+          page: 'free-ai-audit',
+          email: textValue(state.email),
+          answers: {
+            task: textValue(state.task),
+            priority: priorityLabel(),
+            workflow: textValue(state.flow),
+            variability: variabilityLabel(),
+            difficultCase: textValue(state.difficult),
+            aiUse: aiUseLabel(),
+            aiTool: textValue(state.aiTool),
+            tools: textValue(state.tools),
+            approvals: textValue(state.approvals)
+          },
+          preliminaryResult: result,
+          submittedAt: new Date().toISOString()
+        };
+      }
+
+      function buildCopyText() {
+        const payload = buildSubmissionPayload();
+        return [
+          `Tarea: ${payload.answers.task}`,
+          `Prioridad: ${payload.answers.priority}`,
+          `Recorrido: ${payload.answers.workflow}`,
+          `Variabilidad: ${payload.answers.variability}`,
+          `Caso difícil: ${payload.answers.difficultCase}`,
+          `Uso de IA: ${payload.answers.aiUse}`,
+          `Herramienta de IA: ${payload.answers.aiTool}`,
+          `Herramientas: ${payload.answers.tools}`,
+          `Aprobaciones: ${payload.answers.approvals}`,
+          `Email: ${payload.email}`,
+          '',
+          `Hallazgo: ${payload.preliminaryResult.finding}`,
+          `Qué verificar: ${payload.preliminaryResult.verify}`,
+          `Restricción de aprobación: ${payload.preliminaryResult.approvalConstraint}`,
+          `Una medida: ${payload.preliminaryResult.measurement}`
+        ].join('\n');
+      }
+
       function renderPreview() {
         setHeader('Vista previa de tus respuestas');
+        trackEvent('preview_shown', { review: state.review || 'no' });
         const list = el('dl', 'preview-list');
         previewRows().forEach(([label,key,editKey,value]) => {
           const row = el('div', 'preview-row');
@@ -764,18 +833,57 @@
         edit.addEventListener('click', () => { editing = false; current = 'task'; history = []; render(); });
         actions.appendChild(edit);
         if (state.review === 'yes') {
-          const mailto = el('a', 'mailto-action', 'Preparar borrador por email');
-          mailto.href = buildMailto();
-          mailto.addEventListener('click', () => {
-            if (!mailto.dataset.retryAdded) {
-              mailto.dataset.retryAdded = 'true';
-              const retry = el('button', 'secondary', 'Reintentar borrador');
-              retry.type = 'button';
-              retry.addEventListener('click', () => { mailto.href = buildMailto(); window.location.href = mailto.href; });
-              actions.appendChild(retry);
+          const status = el('p', 'submission-status');
+          chat.appendChild(status);
+
+          const submit = el('button', 'submit-action', 'Enviar revisión');
+          submit.type = 'button';
+
+          const copy = el('button', 'copy-action', 'Copiar respuestas');
+          copy.type = 'button';
+          copy.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(buildCopyText());
+              status.textContent = 'Respuestas copiadas. Podés pegarlas en un email.';
+            } catch (error) {
+              status.className = 'submission-status error-status';
+              status.textContent = 'No se pudo copiar automáticamente. Usá el borrador de email o seleccioná la vista previa.';
             }
           });
-          actions.appendChild(mailto);
+
+          submit.addEventListener('click', async () => {
+            const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
+            trackEvent('review_submit_requested', { delivery: endpoint ? 'endpoint' : 'mailto' });
+            if (!endpoint) {
+              status.textContent = 'Se abrirá tu app de correo con un borrador. Esta página no puede confirmar que el email fue recibido.';
+              trackEvent('review_draft_opened');
+              window.location.href = buildMailto();
+              return;
+            }
+
+            submit.disabled = true;
+            submit.textContent = 'Enviando...';
+            status.textContent = 'Enviando la revisión...';
+            try {
+              const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(buildSubmissionPayload())
+              });
+              if (!response.ok) throw new Error('Submission failed');
+              status.className = 'submission-status';
+              status.textContent = 'Revisión aceptada. Te responderemos al email indicado.';
+              trackEvent('review_submitted', { delivery: 'endpoint' });
+            } catch (error) {
+              status.className = 'submission-status error-status';
+              status.textContent = 'No pudimos enviar la revisión. Tus respuestas siguen disponibles; reintentá o copiá las respuestas.';
+              trackEvent('review_submission_failed', { delivery: 'endpoint' });
+              submit.disabled = false;
+              submit.textContent = 'Reintentar envío';
+            }
+          });
+          actions.appendChild(copy);
+          actions.appendChild(submit);
         } else {
           chat.appendChild(el('p', 'privacy', 'No solicitaste revisión, por lo que no se ofrece un borrador de email.'));
         }
@@ -831,13 +939,46 @@
         render();
       }
 
+      const fallbackEmail = form.querySelector('input[name="email"]');
+      const fallbackReview = [...form.querySelectorAll('input[name="review"]')];
+      function syncFallbackEmail() {
+        const selected = fallbackReview.find(radio => radio.checked);
+        if (fallbackEmail) fallbackEmail.required = selected?.value === 'yes';
+      }
+      fallbackReview.forEach(radio => radio.addEventListener('change', syncFallbackEmail));
+      syncFallbackEmail();
+
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (!form.reportValidity()) return;
         const values = new FormData(form);
         if (values.get('review') === 'yes' && !values.get('email')) return;
         const body = [...values.entries()].map(([key,value]) => `${key}: ${value}`).join('\n');
-        window.location.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico')}&body=${encodeURIComponent(body)}`;
+        const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
+        if (endpoint) {
+          const payload = {
+            language: 'es',
+            page: 'free-ai-audit',
+            email: String(values.get('email') || ''),
+            answers: Object.fromEntries(values.entries())
+          };
+          trackEvent('review_submit_requested', { delivery: 'endpoint', source: 'fallback' });
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(response => {
+            if (!response.ok) throw new Error('Submission failed');
+            trackEvent('review_submitted', { delivery: 'endpoint', source: 'fallback' });
+            alert('Revisión aceptada. Te responderemos al email indicado.');
+          }).catch(() => {
+            trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback' });
+            alert('No pudimos enviar la revisión. Podés reintentar o usar el borrador de email.');
+          });
+        } else {
+          trackEvent('review_submit_requested', { delivery: 'mailto', source: 'fallback' });
+          window.location.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico')}&body=${encodeURIComponent(body)}`;
+        }
       });
 
       startButton.addEventListener('click', startConversation);

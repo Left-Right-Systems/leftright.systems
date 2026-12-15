@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="googlebot" content="noindex,nofollow,noarchive">
+  <title>Free process automation diagnostic — Left Right Systems</title>
+  <meta name="description" content="Initial diagnostic to identify what task to improve and which approach fits the real workflow.">
+  <link rel="stylesheet" href="assets/conversational-form/conversational-form.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Initial AI process diagnostic",
+    "provider": {
+      "@type": "Organization",
+      "name": "Left Right Systems",
+      "url": "https://leftright.systems/"
+    },
+    "areaServed": "AR",
+    "serviceType": "Process diagnosis, automation and integration",
+    "description": "Initial evaluation of a process, its constraints, sensitive decisions and possible automation alternatives."
+  }
+  </script>
+  <style>
+    :root{--c:#f2f4f1;--ca:#e6ebe7;--i:#111816;--m:#59635f;--h:#c8d0cc;--p:#165b5f;--pd:#10474a;--s:#c7e54a}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif}
+    .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);border-bottom:1px solid var(--h)}
+    .site-brand{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none;font:500 17px/1 Onest,Arial,sans-serif}
+    .back-to-site{color:var(--p);font:500 11px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+    .back-to-site:hover,.back-to-site:focus-visible{border-bottom-color:var(--p)}
+    .site-brand svg{width:28px;height:28px;color:var(--p)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,520px);gap:clamp(32px,6vw,88px);width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(48px,8vh,96px) 0}
+    .kicker{color:var(--p);font:400 12px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+    h1{max-width:10ch;margin:20px 0 24px;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:500}
+    .intro{max-width:680px;margin:0 0 28px;color:var(--m);font-size:clamp(18px,2vw,22px);line-height:1.5}
+    .criteria{display:grid;gap:12px;margin:32px 0 0;padding:0;list-style:none}
+    .criteria li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--h)}
+    .criteria strong{color:var(--p);font:500 12px/1.4 'IBM Plex Mono',monospace;white-space:nowrap}
+    .criteria span{max-width:54ch}
+    .start{min-height:48px;margin-top:28px;padding:12px 18px;border:0;border-radius:2px;background:var(--p);color:#fff;font:600 15px/1.4 Onest,Arial,sans-serif;cursor:pointer}
+    .start:hover,.start:focus-visible{background:var(--pd)}
+    .diagnostic-shell{align-self:start;min-height:620px;padding:18px;background:#fff;border:1px solid var(--h);border-radius:2px}
+    .diagnostic-shell h2{margin:0 0 8px;font-size:24px}
+    .diagnostic-shell>.note{margin:0 0 16px;color:var(--m);font-size:14px}
+    #chat{min-height:510px}
+    .question-progress{margin:0 0 12px;color:var(--m);font:500 11px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    .question-title{margin:38px 0 10px;font-size:26px;line-height:1.15}
+    .question-prompt{margin:0 0 18px;color:var(--m);line-height:1.5}
+    .answer-field{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--h);border-radius:2px;background:#fff;color:var(--i);font:16px Onest,Arial,sans-serif}
+    textarea.answer-field{min-height:110px;resize:vertical}
+    .choice-list{display:grid;gap:8px;margin:0 0 18px;padding:0;border:0}
+    .choice-list label{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--h);border-radius:2px;background:#fff;color:var(--i);cursor:pointer;transition:border-color .16s ease-out,background-color .16s ease-out,color .16s ease-out}
+    .choice-list label:hover{border-color:var(--p);background:#edf3f1}
+    .choice-list label:has(input:checked){border:2px solid var(--p);padding:13px 15px;background:var(--p);color:#fff}
+    .choice-list label:focus-within{outline:2px solid var(--p);outline-offset:2px}
+    .choice-list input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--p)}
+    .follow-up{margin:14px 0 18px}
+    .follow-up label{display:grid;gap:6px;font-size:14px;font-weight:600}
+    .follow-up[hidden]{display:none}
+    .evidence-fields{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--h);border-radius:2px;background:#fbfcfb}
+    .evidence-fields label{display:grid;gap:6px;font-size:14px;font-weight:600}
+    .evidence-fields select.answer-field{min-height:46px}
+    .indicator-list{display:grid;gap:8px;margin:0;padding:0;border:0}
+    .indicator-list legend{margin-bottom:6px;font-size:14px;font-weight:600}
+    .indicator-list label{display:flex!important;align-items:flex-start;gap:8px;font-weight:400!important}
+    .indicator-list input{width:18px;min-height:auto!important;height:18px;margin:2px 0 0}
+    .suggestion-label{margin:16px 0 8px;color:var(--m);font:500 10px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .suggestion-chip{min-height:40px;padding:9px 12px;border:1px solid var(--ca);border-radius:2px;background:var(--ca);color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
+    .suggestion-chip:hover{border-color:var(--p);background:#edf3f1}
+    .suggestion-chip:active{background:var(--p);color:#fff}
+    .suggestion-chip:focus-visible,.primary:focus-visible,.secondary:focus-visible,.text-action:focus-visible,.submit-action:focus-visible,.copy-action:focus-visible,.answer-field:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .actions .primary{margin-left:auto}
+    .primary,.secondary,.text-action,.mailto-action{min-height:46px;padding:11px 16px;border:0;border-radius:2px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+    .primary,.mailto-action{background:var(--p);color:#fff}
+    .secondary{border:1px solid var(--h);background:#fff;color:var(--i)}
+    .text-action{border:0;background:transparent;color:var(--pd)}
+    .primary:hover,.primary:focus-visible,.mailto-action:hover,.mailto-action:focus-visible{background:var(--pd)}
+    .error{margin:8px 0 0;color:#9b2525;font-size:14px}
+    .notice{margin:16px 0;padding:12px;border:1px solid var(--h);border-left:3px solid var(--s);background:var(--ca);color:var(--i);font-size:13px;line-height:1.45}
+    .privacy{margin:14px 0 0;color:var(--m);font-size:12px;line-height:1.45}
+    .submission-status{margin:12px 0;padding:12px;border:1px solid var(--h);border-left:3px solid var(--s);border-radius:2px;background:var(--ca);font-size:13px;line-height:1.45}
+    .submission-status.error-status{border-left-color:#9b2525}
+    .submit-action,.copy-action{min-height:46px;padding:11px 16px;border:0;border-radius:2px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+    .submit-action{background:var(--p);color:#fff}
+    .copy-action{border:1px solid var(--h);background:#fff;color:var(--i)}
+    #diagnostic{display:grid;gap:14px}
+    #diagnostic.cf-source-form{position:absolute!important;left:-100000px!important;top:-100000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+    #diagnostic label{display:grid;gap:6px;font-size:14px;font-weight:500}
+    #diagnostic input,#diagnostic textarea,#diagnostic select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--h);border-radius:2px;background:#fff;color:var(--i);font:16px Onest,Arial,sans-serif}
+    #diagnostic textarea{min-height:92px;resize:vertical}
+    #diagnostic fieldset{margin:0;padding:12px;border:1px solid var(--h);border-radius:2px}
+    #diagnostic legend{padding:0 6px;font-size:14px;font-weight:600}
+    #diagnostic fieldset label{display:flex;align-items:center;gap:8px;margin:8px 0}
+    #diagnostic fieldset input{width:auto;min-height:auto}
+    #diagnostic button{min-height:46px;border:0;border-radius:2px;background:var(--p);color:#fff;font:600 14px Onest,Arial,sans-serif;cursor:pointer}
+    .result-card{margin-top:4px;padding:16px;border:1px solid var(--h);border-left:3px solid var(--s);border-radius:2px;background:var(--ca)}
+    .result-card h3{margin:0 0 12px}
+    .result-card h4{margin:14px 0 6px}
+    .result-card p,.result-card li{line-height:1.48}
+    .result-card ul{margin:6px 0 12px;padding-left:18px}
+    .preview-list{margin:12px 0;padding:0;border-top:1px solid var(--h)}
+    .preview-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--h)}
+    .preview-row dt{font-weight:600;font-size:13px}
+    .preview-row dd{grid-column:1;margin:4px 0 0;color:var(--m);white-space:pre-wrap}
+    .preview-row button{grid-column:2;grid-row:1 / span 2;align-self:start}
+    .diagnostic-shell cf-chat-response text>p,
+    .diagnostic-shell cf-chat-response.user text>p,
+    .diagnostic-shell cf-chat-response robot text>p,
+    .diagnostic-shell cf-radio-button.cf-button,
+    .diagnostic-shell .cf-button,
+    .diagnostic-shell cf-input-button,
+    .diagnostic-shell cf-input,
+    .diagnostic-shell cf-input textarea{border-radius:2px!important}
+    @media(max-width:900px){.layout{grid-template-columns:1fr;width:min(100% - 36px,680px);padding:36px 0}.diagnostic-shell{min-height:560px}#chat{min-height:460px}.criteria li{grid-template-columns:104px minmax(0,1fr)}}
+  </style>
+  <noscript><style>#chat{display:none!important}#diagnostic[hidden]{display:grid!important}#diagnostic.cf-source-form{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;opacity:1!important}</style></noscript>
+</head>
+<body data-submission-endpoint="">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-label="leftright.systems — home">
+      <svg aria-hidden="true" viewBox="0 0 717 814" fill="none">
+        <text style="transform:matrix(7.205,0,0,7.205,-110.745,662.516);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif"><tspan x="0" y="0">&gt;</tspan></text>
+        <text style="transform:matrix(-7.205,0,0,7.205,828.396,913.031);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif"><tspan x="0" y="0">&gt;</tspan></text>
+      </svg>
+      <span>leftright.systems</span>
+    </a>
+    <a class="back-to-site" href="index.html">Back to site</a>
+  </header>
+  <main class="layout">
+    <section>
+      <div class="kicker">Initial diagnostic · No obligation</div>
+      <h1>Which process should we automate first?</h1>
+      <p class="intro">Before choosing an agent, integration or conventional solution, identify the real workflow, approval decisions and sources of delay.</p>
+      <p>This diagnostic helps distinguish three scenarios:</p>
+      <ul class="criteria">
+        <li><strong>01 · Rules</strong><span>Inputs are defined and the workflow can be solved with explicit rules.</span></li>
+        <li><strong>02 · Workflow</strong><span>The workflow is known, but part of it requires interpreting text or context.</span></li>
+        <li><strong>03 · Agent</strong><span>The next step depends on what a bounded investigation discovers.</span></li>
+      </ul>
+      <button class="start" id="start-audit" type="button">Start diagnostic</button>
+    </section>
+    <aside class="diagnostic-shell" id="diagnostic-shell">
+      <h2>Opportunity diagnostic</h2>
+      <p class="note">Orientation tool. It does not replace a technical audit or guarantee a result.</p>
+      <div id="chat" role="region" aria-label="Conversational diagnostic" aria-live="polite"></div>
+
+      <form id="diagnostic" action="mailto:info@leftright.systems" method="post" enctype="text/plain" hidden>
+        <h3>Fallback form</h3>
+        <label>What task would you like to improve?
+          <input name="task" required>
+        </label>
+        <fieldset>
+          <legend>What would you like to improve first?</legend>
+          <label><input type="checkbox" name="priority" value="speed"> Resolve cases faster</label>
+          <label><input type="checkbox" name="priority" value="manual"> Reduce manual work</label>
+          <label><input type="checkbox" name="priority" value="errors"> Prevent errors</label>
+          <label><input type="checkbox" name="priority" value="capacity"> Handle more cases</label>
+          <label><input type="checkbox" name="priority" value="other"> Other</label>
+          <label>Brief description if you chose Other
+            <input name="priority_other">
+          </label>
+        </fieldset>
+        <label>How does your team handle a typical case today?
+          <textarea name="flow" required></textarea>
+        </label>
+        <label>Optional: evidence available about the workflow
+          <textarea name="workflow_evidence"></textarea>
+        </label>
+        <label>Evidence source
+          <select name="workflow_evidence_source">
+            <option value="">Not provided</option>
+            <option value="direct_observation">Direct observation</option>
+            <option value="team_interview">Team interview</option>
+            <option value="system_export">System export or log</option>
+            <option value="document">Document or form</option>
+            <option value="tool_log">Tool log</option>
+            <option value="other">Other source</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Evidence status</legend>
+          <label><input type="checkbox" name="workflow_evidence_unresolved" value="true"> Some information remains to be confirmed</label>
+          <label><input type="checkbox" name="workflow_evidence_unknown" value="true"> The evidence or source is unknown</label>
+        </fieldset>
+        <fieldset>
+          <legend>What usually changes from one case to the next?</legend>
+          <label><input type="radio" name="variability" value="rules" required> Almost every case follows the same steps</label>
+          <label><input type="radio" name="variability" value="interpretation"> Steps are similar, but some require interpretation</label>
+          <label><input type="radio" name="variability" value="investigation"> The next step depends on an investigation</label>
+          <label><input type="radio" name="variability" value="unknown"> Not sure / unsure how much it changes</label>
+        </fieldset>
+        <label>Optional: briefly describe a difficult case or exception
+          <textarea name="difficult_case"></textarea>
+        </label>
+        <label>Optional: evidence available about the difficult case
+          <textarea name="difficult_evidence"></textarea>
+        </label>
+        <label>Difficult-case evidence source
+          <select name="difficult_evidence_source">
+            <option value="">Not provided</option>
+            <option value="direct_observation">Direct observation</option>
+            <option value="team_interview">Team interview</option>
+            <option value="system_export">System export or log</option>
+            <option value="document">Document or form</option>
+            <option value="tool_log">Tool log</option>
+            <option value="other">Other source</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Difficult-case evidence status</legend>
+          <label><input type="checkbox" name="difficult_evidence_unresolved" value="true"> Some information remains to be confirmed</label>
+          <label><input type="checkbox" name="difficult_evidence_unknown" value="true"> The evidence or source is unknown</label>
+        </fieldset>
+        <fieldset>
+          <legend>Do you already use AI for any part of this task?</legend>
+          <label><input type="radio" name="ai_use" value="yes"> Yes</label>
+          <label><input type="radio" name="ai_use" value="testing"> Testing</label>
+          <label><input type="radio" name="ai_use" value="stopped"> Tried and stopped</label>
+          <label><input type="radio" name="ai_use" value="no"> No</label>
+          <label><input type="radio" name="ai_use" value="believes_without_ai"> Think it can be handled without AI</label>
+          <label><input type="radio" name="ai_use" value="not_sure"> Not sure</label>
+          <label><input type="radio" name="ai_use" value="skip"> Skip</label>
+        </fieldset>
+        <label>Which tool did you use, at what step, and what did it leave unresolved?
+          <textarea name="ai_tool"></textarea>
+        </label>
+        <fieldset>
+          <legend>What tools do you use and which steps need approval?</legend>
+          <label>Tools used
+            <textarea name="tools"></textarea>
+          </label>
+          <label>Step that needs approval
+            <textarea name="approvals"></textarea>
+          </label>
+        </fieldset>
+        <label>Valid reply email
+          <input type="email" name="email">
+        </label>
+        <p class="notice"><strong>Sensitive information:</strong> do not include passwords, secrets, personal, medical, financial or other sensitive data. Sanitize examples before sending.</p>
+        <p class="privacy">If you request review, your answers are used to prepare the team submission. Without the server configured, the form may open your email app as a fallback. They are not stored automatically by this site.</p>
+        <button type="submit">Send review</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="assets/conversational-form/conversational-form.min.js"></script>
+  <script>
+    (function () {
+      const chat = document.querySelector('#chat');
+      const form = document.querySelector('#diagnostic');
+      const startButton = document.querySelector('#start-audit');
+      const state = {};
+      let current = 'task';
+      let editing = false;
+      let history = [];
+      let sessionStarted=false;
+
+      function getSubmissionRequestId(forceNew=false){
+        const key='leftright-free-audit-request-id-en';
+        if(forceNew){
+          try{window.sessionStorage.removeItem(key);}catch(error){}
+        }
+        try{
+          const saved=window.sessionStorage.getItem(key);
+          if(saved&&/^FA-[A-Za-z0-9_-]{20,80}$/.test(saved)) return saved;
+        }catch(error){}
+        let suffix='';
+        try{
+          if(window.crypto&&window.crypto.getRandomValues){
+            const bytes=new Uint8Array(18);
+            window.crypto.getRandomValues(bytes);
+            suffix=Array.from(bytes,value=>value.toString(16).padStart(2,'0')).join('');
+          }
+        }catch(error){}
+        if(!suffix) suffix=`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+        const requestId=`FA-${suffix.replace(/[^A-Za-z0-9_-]/g,'').slice(0,80)}`;
+        try{window.sessionStorage.setItem(key,requestId);}catch(error){}
+        return requestId;
+      }
+      let submissionRequestId=getSubmissionRequestId();
+
+      const copy = {
+        back:'Back',
+        next:'Continue',
+        edit:'Edit',
+        required:'This answer is required.',
+        otherRequired:'Add a brief description.',
+        validEmail:'Enter a valid email address.',
+        resultNext:'Next'
+      };
+
+      function trackEvent(name,properties={}){
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({
+          event:name,
+          language:'en',
+          page:'free-ai-audit',
+          ...properties
+        });
+        document.dispatchEvent(new CustomEvent('leftright:'+name,{detail:properties}));
+      }
+
+      function el(tag,className,text) {
+        const node=document.createElement(tag);
+        if(className) node.className=className;
+        if(text!==undefined) node.textContent=text;
+        return node;
+      }
+      function textValue(value) {
+        return (value && String(value).trim()) ? String(value).trim() : 'Not provided';
+      }
+      function evidenceStatus(stage) {
+        const prefix=stage==='difficult'?'difficultEvidence':'workflowEvidence';
+        const unresolved=Boolean(state[prefix+'Unresolved']);
+        const unknown=Boolean(state[prefix+'Unknown']);
+        if(unresolved&&unknown) return 'unresolved_and_unknown';
+        if(unresolved) return 'unresolved';
+        if(unknown) return 'unknown';
+        if(state[prefix]||state[prefix+'Source']) return 'provided';
+        return 'not_provided';
+      }
+      function resetState() {
+        Object.keys(state).forEach(key=>delete state[key]);
+        state.aiBranch='continue';
+        history=[];
+        editing=false;
+        current='task';
+      }
+      function resetForNewTask() {
+        ['task','priority','priorityOther','flow','workflowEvidence','workflowEvidenceSource','workflowEvidenceUnresolved','workflowEvidenceUnknown','variability','difficult','difficultEvidence','difficultEvidenceSource','difficultEvidenceUnresolved','difficultEvidenceUnknown','aiUse','aiTool','tools','approvals','review','email','aiBranch'].forEach(key=>delete state[key]);
+        state.aiBranch='continue';
+        submissionRequestId=getSubmissionRequestId(true);
+        history=[];
+        editing=false;
+        current='task';
+      }
+      function setHeader(title,prompt,progress) {
+        chat.replaceChildren();
+        if(progress) chat.appendChild(el('p','question-progress',progress));
+        const heading=el('h3','question-title',title);
+        heading.tabIndex=-1;
+        chat.appendChild(heading);
+        if(prompt) chat.appendChild(el('p','question-prompt',prompt));
+        heading.focus({preventScroll:false});
+      }
+      function addSuggestions(suggestions,input) {
+        if(!suggestions||!suggestions.length) return;
+        chat.appendChild(el('p','suggestion-label','Suggested options — you can edit them'));
+        const chips=el('div','suggestion-chips');
+        suggestions.forEach(suggestion=>{
+          const button=el('button','suggestion-chip',suggestion);
+          button.type='button';
+          button.addEventListener('click',()=>{
+            input.value=suggestion;
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+            input.focus();
+          });
+          chips.appendChild(button);
+        });
+        chat.appendChild(chips);
+      }
+      function addEvidenceFields(stage) {
+        const isDifficult=stage==='difficult';
+        const prefix=isDifficult?'difficultEvidence':'workflowEvidence';
+        const wrapper=el('div','evidence-fields');
+        const evidenceLabel=el('label');
+        evidenceLabel.appendChild(document.createTextNode(isDifficult
+          ?'Optional evidence for the difficult case'
+          :'Optional evidence for the workflow'));
+        const evidence=el('textarea','answer-field');
+        evidence.name=isDifficult?'difficult_evidence':'workflow_evidence';
+        evidence.placeholder=isDifficult
+          ?'Sanitized example: what changed, what data was missing or what caused the exception'
+          :'Sanitized example: a datum, document, log or observation supporting the workflow';
+        evidence.value=state[prefix]||'';
+        evidence.setAttribute('aria-label',isDifficult?'Optional evidence for the difficult case':'Optional evidence for the workflow');
+        evidenceLabel.appendChild(evidence);
+        wrapper.appendChild(evidenceLabel);
+        evidence.addEventListener('input',()=>state[prefix]=evidence.value);
+
+        const sourceLabel=el('label','source-label');
+        sourceLabel.appendChild(document.createTextNode(isDifficult?'Difficult-case evidence source':'Evidence source'));
+        const source=el('select','answer-field');
+        source.name=isDifficult?'difficult_evidence_source':'workflow_evidence_source';
+        [['','Not provided'],['direct_observation','Direct observation'],['team_interview','Team interview'],['system_export','System export or log'],['document','Document or form'],['tool_log','Tool log'],['other','Other source']]
+          .forEach(([value,label])=>{
+            const option=el('option',null,label);
+            option.value=value;
+            source.appendChild(option);
+          });
+        source.value=state[prefix+'Source']||'';
+        source.addEventListener('change',()=>state[prefix+'Source']=source.value);
+        sourceLabel.appendChild(source);
+        wrapper.appendChild(sourceLabel);
+
+        const indicators=el('fieldset','indicator-list');
+        indicators.appendChild(el('legend',null,'Evidence status'));
+        [['Unresolved','Some information remains to be confirmed'],['Unknown','The evidence or source is unknown']]
+          .forEach(([suffix,label])=>{
+            const row=el('label');
+            const checkbox=el('input');
+            checkbox.type='checkbox';
+            checkbox.name=(isDifficult?'difficult_evidence_':'workflow_evidence_')+suffix.toLowerCase();
+            checkbox.value='true';
+            checkbox.checked=Boolean(state[prefix+suffix]);
+            checkbox.addEventListener('change',()=>state[prefix+suffix]=checkbox.checked);
+            row.append(checkbox,document.createTextNode(label));
+            indicators.appendChild(row);
+          });
+        wrapper.appendChild(indicators);
+        chat.appendChild(wrapper);
+        return {evidence,source};
+      }
+      function addActions(onNext,onBack) {
+        const actions=el('div','actions');
+        if(onBack) {
+          const back=el('button','secondary',copy.back);
+          back.type='button';
+          back.addEventListener('click',onBack);
+          actions.appendChild(back);
+        }
+        const next=el('button','primary',editing?copy.edit:copy.next);
+        next.type='button';
+        next.setAttribute('aria-label',editing?copy.edit:copy.next);
+        next.addEventListener('click',onNext);
+        actions.appendChild(next);
+        chat.appendChild(actions);
+      }
+      function finishEditOr(nextStep) {
+        trackEvent('question_answered',{step:current});
+        if(current==='task'&&!editing) trackEvent('first_answer',{step:'task'});
+        if(current==='flow'&&!editing) {
+          trackEvent('workflow_answered',{
+            evidence:evidenceStatus('workflow'),
+            evidence_source:state.workflowEvidenceSource||'unknown'
+          });
+        }
+        if(current==='variability'&&!editing) trackEvent('branch_selected',{branch:state.variability||'unknown'});
+        if(current==='difficult'&&!editing) {
+          trackEvent('branch_selected',{branch:'difficult',evidence:evidenceStatus('difficult')});
+        }
+        if(current==='aiUse'&&!editing) trackEvent('branch_selected',{branch:state.aiUse||'skip'});
+        if(current==='aiBranch'&&!editing) trackEvent('branch_selected',{branch:state.aiBranch||'continue'});
+        if(editing) {
+          editing=false;
+          if(nextStep==='difficult'||nextStep==='aiTool') {
+            current=nextStep;
+          } else {
+            current='preview';
+          }
+          render();
+          return;
+        }
+        history.push(current);
+        current=nextStep;
+        render();
+      }
+      function goBack(defaultStep) {
+        if(editing) {
+          editing=false;
+          current='preview';
+          render();
+          return;
+        }
+        if(history.length) current=history.pop();
+        else if(defaultStep) current=defaultStep;
+        render();
+      }
+
+      function renderTask() {
+        setHeader('What task would you like to improve?','Some tasks are easier to improve with simple rules or a change to the process. Name the task before discussing a tool.','Question 1 of 7');
+        const input=el('textarea','answer-field');
+        input.placeholder='For example: handle order claims';
+        input.value=state.task||'';
+        input.setAttribute('aria-label','What task would you like to improve?');
+        chat.appendChild(input);
+        input.addEventListener('input',()=>state.task=input.value);
+        addSuggestions(['Handle order claims','Answer sales questions','Process purchase requests','Prepare operations reports'],input);
+        const error=el('p','error');
+        chat.appendChild(error);
+        addActions(()=>{
+          if(!input.value.trim()) {error.textContent=copy.required;input.focus();return;}
+          state.task=input.value.trim();
+          finishEditOr('priority');
+        });
+        input.focus();
+      }
+
+      function renderPriority() {
+        setHeader('What would you like to improve first?','Choose one or more options.','Question 2 of 7');
+        const choices=[
+          ['speed','Resolve cases faster'],['manual','Reduce manual work'],['errors','Prevent errors'],['capacity','Handle more cases'],['other','Other']
+        ];
+        if(!Array.isArray(state.priority)) state.priority=[];
+        const list=el('fieldset','choice-list');
+        choices.forEach(([value,label])=>{
+          const row=el('label');
+          const checkbox=el('input');
+          checkbox.type='checkbox';checkbox.name='priority';checkbox.value=value;checkbox.checked=state.priority.includes(value);
+          checkbox.addEventListener('change',()=>{
+            if(checkbox.checked){
+              if(!state.priority.includes(value)) state.priority.push(value);
+            }else{
+              state.priority=state.priority.filter(item=>item!==value);
+              if(value==='other') otherInput.value='';
+            }
+            otherWrap.hidden=!state.priority.includes('other');
+            if(value==='other'&&checkbox.checked) otherInput.focus();
+          });
+          row.append(checkbox,document.createTextNode(label));
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        const otherWrap=el('div','follow-up');
+        otherWrap.hidden=!state.priority.includes('other');
+        const label=el('label');
+        label.appendChild(document.createTextNode('Brief description'));
+        const otherInput=el('input','answer-field');
+        otherInput.value=state.priorityOther||'';
+        otherInput.placeholder='What concrete improvement are you seeking';
+        otherInput.setAttribute('aria-label','Brief description of the priority');
+        label.appendChild(otherInput);
+        otherWrap.appendChild(label);
+        chat.appendChild(otherWrap);
+        otherInput.addEventListener('input',()=>state.priorityOther=otherInput.value);
+        const error=el('p','error');
+        chat.appendChild(error);
+        addActions(()=>{
+          if(!state.priority.length){error.textContent='Choose at least one priority.';return;}
+          if(state.priority.includes('other')&&!otherInput.value.trim()){error.textContent=copy.otherRequired;otherInput.focus();return;}
+          state.priorityOther=state.priority.includes('other')?otherInput.value.trim():'';
+          finishEditOr('flow');
+        },()=>goBack());
+      }
+
+      function renderFlow() {
+        setHeader('How does your team handle a typical case today?','Describe what starts the task, what the team checks and what counts as done. Use a sanitized example.','Question 3 of 7');
+        const input=el('textarea','answer-field');
+        input.placeholder='What starts the task, what the team checks and what counts as done';
+        input.value=state.flow||'';
+        input.setAttribute('aria-label','How does your team handle a typical case today?');
+        chat.appendChild(input);
+        input.addEventListener('input',()=>state.flow=input.value);
+        addSuggestions(['A person searches for data across systems','Rules and exceptions are reviewed manually','A custom response is written','The case is sent to another person for approval'],input);
+        addEvidenceFields('workflow');
+        const error=el('p','error');
+        chat.appendChild(error);
+        addActions(()=>{
+          if(!input.value.trim()){error.textContent=copy.required;input.focus();return;}
+          state.flow=input.value.trim();
+          finishEditOr('variability');
+        },()=>goBack());
+        input.focus();
+      }
+
+      function renderVariability() {
+        setHeader('What usually changes from one case to the next?','Choose one option.','Question 4 of 7');
+        const choices=[
+          ['rules','Almost every case follows the same steps'],
+          ['interpretation','The steps are similar, but incoming information must be interpreted'],
+          ['investigation','We decide the next step based on what we find'],
+          ['unknown','Not sure / unsure how much it changes']
+        ];
+        const list=el('fieldset','choice-list');
+        choices.forEach(([value,label])=>{
+          const row=el('label');
+          const radio=el('input');
+          radio.type='radio';radio.name='variability';radio.value=value;radio.checked=state.variability===value;
+          radio.addEventListener('change',()=>state.variability=value);
+          row.append(radio,document.createTextNode(label));list.appendChild(row);
+        });
+        chat.appendChild(list);
+        const error=el('p','error');
+        chat.appendChild(error);
+        addActions(()=>{
+          if(!state.variability){error.textContent='Choose an option.';return;}
+          finishEditOr(state.variability==='unknown'?'difficult':'aiUse');
+        },()=>goBack());
+      }
+
+      function renderDifficult() {
+        setHeader('What changes in a difficult case?','This question is optional.','Unknown variability follow-up');
+        const input=el('textarea','answer-field');
+        input.placeholder='Briefly describe a difficult case or exception';
+        input.value=state.difficult||'';
+        input.setAttribute('aria-label','Difficult case or exception');
+        chat.appendChild(input);
+        input.addEventListener('input',()=>state.difficult=input.value);
+        addSuggestions(['An exception changes required fields','Another team must investigate','Documents are incomplete','The case must be escalated'],input);
+        addEvidenceFields('difficult');
+        addActions(()=>{
+          state.difficult=input.value.trim();
+          finishEditOr('aiUse');
+        },()=>goBack());
+      }
+
+      function renderAiUse() {
+        setHeader('Do you already use AI for any part of this task?','This answer is optional.','Question 5 of 7');
+        const choices=[
+          ['yes','Yes'],['testing','Testing'],['stopped','Tried and stopped'],['no','No'],
+          ['believes_without_ai','Think it can be handled without AI'],['not_sure','Not sure'],['skip','Skip']
+        ];
+        const list=el('fieldset','choice-list');
+        choices.forEach(([value,label])=>{
+          const row=el('label');
+          const radio=el('input');
+          radio.type='radio';radio.name='ai_use';radio.value=value;radio.checked=state.aiUse===value;
+          radio.addEventListener('change',()=>{
+            state.aiUse=value;
+            if(value!=='yes'&&value!=='testing'&&value!=='stopped') state.aiTool='';
+          });
+          row.append(radio,document.createTextNode(label));list.appendChild(row);
+        });
+        chat.appendChild(list);
+        chat.appendChild(el('p','privacy','You may skip this answer. Uncertainty or never using AI does not prevent the flow from continuing.'));
+        addActions(()=>finishEditOr(nextAfterAiUse()),()=>goBack());
+      }
+
+      function nextAfterAiUse() {
+        if(state.aiUse==='yes'||state.aiUse==='testing'||state.aiUse==='stopped') return 'aiTool';
+        if(state.aiUse==='no'||state.aiUse==='believes_without_ai') return 'aiBranch';
+        return 'tools';
+      }
+
+      function renderAiBranch() {
+        setHeader(state.aiUse==='no'?'You do not use AI for this task':'You prefer to handle this without AI','Continue with this task or return to the start with a new task.');
+        const list=el('fieldset','choice-list');
+        [['continue','Continue with this task'],['otherTask','Choose another task']].forEach(([value,label])=>{
+          const row=el('label');
+          const radio=el('input');
+          radio.type='radio';radio.name='ai_branch';radio.value=value;radio.checked=(state.aiBranch||'continue')===value;
+          radio.addEventListener('change',()=>state.aiBranch=value);
+          row.append(radio,document.createTextNode(label));list.appendChild(row);
+        });
+        chat.appendChild(list);
+        addActions(()=>{
+          if((state.aiBranch||'continue')==='otherTask'){resetForNewTask();render();}
+          else finishEditOr('tools');
+        },()=>goBack());
+      }
+
+      function renderAiTool() {
+        setHeader('Which tool did you use, at what step, and what did it leave unresolved?','This answer is optional.','Question 6 of 7');
+        const input=el('textarea','answer-field');
+        input.placeholder='Tool, workflow step and unresolved result';
+        input.value=state.aiTool||'';
+        input.setAttribute('aria-label','Which tool did you use, at what step, and what did it leave unresolved?');
+        chat.appendChild(input);
+        input.addEventListener('input',()=>state.aiTool=input.value);
+        addSuggestions(['ChatGPT for written replies; pending result validation','Copilot for reports; final review remains unresolved','Internal model for classification; exceptions remain unresolved'],input);
+        addActions(()=>{
+          state.aiTool=input.value.trim();
+          finishEditOr('tools');
+        },()=>goBack());
+      }
+
+      function renderTools() {
+        setHeader('What tools do you use and which steps need approval?','These answers are optional. Skip them if you do not have that information.',state.aiUse==='yes'||state.aiUse==='testing'||state.aiUse==='stopped'?'Question 7 of 7':'Question 6 of 7');
+        const input=el('textarea','answer-field');
+        input.placeholder='CRM, email, spreadsheet, ERP or other tools';
+        input.value=state.tools||'';
+        input.setAttribute('aria-label','What tools do you use for this task?');
+        chat.appendChild(input);
+        input.addEventListener('input',()=>state.tools=input.value);
+        addSuggestions(['CRM and inventory system','Email and a management spreadsheet','ERP and internal tools','Custom tools with role-based permissions'],input);
+        chat.appendChild(el('p','suggestion-label','Approval step'));
+        const approvalInput=el('textarea','answer-field');
+        approvalInput.placeholder='Which decision or action requires approval';
+        approvalInput.value=state.approvals||'';
+        approvalInput.setAttribute('aria-label','Which step needs approval?');
+        chat.appendChild(approvalInput);
+        approvalInput.addEventListener('input',()=>state.approvals=approvalInput.value);
+        addSuggestions(['Approval before responding to the customer','Validation before changing an order','Final sign-off before publishing a report','Role permission before executing payments'],approvalInput);
+        addActions(()=>{
+          state.tools=input.value.trim();
+          state.approvals=approvalInput.value.trim();
+          finishEditOr('result');
+        },()=>goBack());
+      }
+
+      function priorityLabel() {
+        const selected=Array.isArray(state.priority)?state.priority:[];
+        const labels={
+          speed:'Resolve cases faster',
+          manual:'Reduce manual work',
+          errors:'Prevent errors',
+          capacity:'Handle more cases'
+        };
+        const values=selected.filter(value=>value!=='other').map(value=>labels[value]).filter(Boolean);
+        if(selected.includes('other')) values.push(`Other: ${state.priorityOther||'Not provided'}`);
+        return values.length?values.join(', '):'Not provided';
+      }
+      function variabilityLabel() {
+        if(state.variability==='rules') return 'Almost every case follows the same steps';
+        if(state.variability==='interpretation') return 'The steps are similar, but incoming information must be interpreted';
+        if(state.variability==='investigation') return 'We decide the next step based on what we find';
+        if(state.variability==='unknown') return 'Not sure / unsure how much it changes';
+        return 'Not provided';
+      }
+      function aiUseLabel() {
+        const labels={
+          yes:'Yes',testing:'Testing',stopped:'Tried and stopped',no:'No',
+          believes_without_ai:'Think it can be handled without AI',not_sure:'Not sure',skip:'Skipped'
+        };
+        return labels[state.aiUse]||'Unknown';
+      }
+      function evidenceSourceLabel(stage) {
+        const prefix=stage==='difficult'?'difficultEvidence':'workflowEvidence';
+        const labels={
+          direct_observation:'Direct observation',
+          team_interview:'Team interview',
+          system_export:'System export or log',
+          document:'Document or form',
+          tool_log:'Tool log',
+          other:'Other source'
+        };
+        return labels[state[prefix+'Source']]||'Not provided';
+      }
+      function evidenceIndicatorLabel(stage) {
+        const prefix=stage==='difficult'?'difficultEvidence':'workflowEvidence';
+        const unresolved=Boolean(state[prefix+'Unresolved']);
+        const unknown=Boolean(state[prefix+'Unknown']);
+        if(unresolved&&unknown) return 'Unresolved and unknown';
+        if(unresolved) return 'Unresolved';
+        if(unknown) return 'Unknown';
+        return 'No pending indicator';
+      }
+
+      function buildResult() {
+        let finding,verify,measurement;
+        if(state.variability==='rules') {
+          finding='The steps appear mostly stable. The evidence supports starting with simple rules or a conventional integration that removes manual handoffs.';
+          verify='Verify with representative cases whether inputs, conditions and completion criteria are defined consistently.';
+          measurement='Measure median minutes per case and the number of manual handoffs across 10 cases before and after.';
+        } else if(state.variability==='interpretation') {
+          finding='The workflow appears mostly stable, but one step requires interpretation of text, documents or context. Test one bounded AI step within the existing workflow.';
+          verify='Verify with representative cases which datum or decision requires interpretation and when a person must intervene.';
+          measurement='Measure the percentage of cases resolved correctly by the bounded step across at least 20 cases.';
+        } else if(state.variability==='investigation') {
+          finding='The work appears investigation-heavy: the next step changes with what is discovered. Compare a typical case with an exception before considering an agent with bounded tools.';
+          verify='Verify what information may be discovered, which tools may be used and how an investigation stops or escalates.';
+          measurement='Measure the percentage resolved without escalation and total time per case, separated for typical cases and exceptions.';
+        } else {
+          finding='Variability is unknown. There is not enough evidence to classify the case as stable, interpretation or investigation-heavy. Compare typical cases with exceptions before choosing.';
+          verify='Verify across at least 10 typical and difficult cases which steps change, which data is missing and what counts as correct.';
+          measurement='Measure how many representative cases can be described end to end and how many remain unclassified.';
+        }
+        if(state.aiUse==='no'||state.aiUse==='believes_without_ai') {
+          finding+=' The stated preference for operating without AI guides the options considered.';
+        }
+        if(state.aiTool&&(state.aiUse==='yes'||state.aiUse==='testing'||state.aiUse==='stopped')) {
+          finding+=' Existing or prior AI use and the unresolved part are also considered.';
+        }
+        const evidence=[
+          `Task: ${textValue(state.task)}`,
+          `Workflow: ${textValue(state.flow)}`,
+          `Workflow evidence: ${textValue(state.workflowEvidence)}; source: ${evidenceSourceLabel('workflow')}; status: ${evidenceIndicatorLabel('workflow')}`,
+          `Variability: ${variabilityLabel()}`,
+          `Priority: ${priorityLabel()}`,
+          `AI use: ${aiUseLabel()}`
+        ];
+        if(state.variability==='unknown') {
+          evidence.push(`Difficult-case evidence: ${textValue(state.difficultEvidence)}; source: ${evidenceSourceLabel('difficult')}; status: ${evidenceIndicatorLabel('difficult')}`);
+        }
+        if(state.aiTool) evidence.push(`AI tool and unresolved result: ${textValue(state.aiTool)}`);
+        evidence.push(`Tools: ${textValue(state.tools)}`);
+        evidence.push(`Approvals: ${textValue(state.approvals)}${state.approvals?'':' (unknown)'}`);
+        let approvalConstraint='Approval requirements are unanswered. Before implementation, identify who approves and which action the system may execute.';
+        if(state.approvals) approvalConstraint=`The recommendation must preserve this constraint: ${state.approvals.trim()}. No automatic execution should bypass that approval.`;
+        return {finding,evidence,verify,measurement,approvalConstraint};
+      }
+
+      function renderResult() {
+        const result=buildResult();
+        trackEvent('result_shown',{variability:state.variability||'unknown'});
+        trackEvent('completion_reached',{
+          stage:'result',
+          variability:state.variability||'unknown',
+          evidence:evidenceStatus('workflow')
+        });
+        setHeader('Preliminary result');
+        const card=el('article','result-card');
+        card.appendChild(el('h3',null,'Finding'));
+        card.appendChild(el('p',null,result.finding));
+        card.appendChild(el('h4',null,'Evidence used'));
+        const evidenceList=el('ul');
+        result.evidence.forEach(item=>evidenceList.appendChild(el('li',null,item)));
+        card.appendChild(evidenceList);
+        card.appendChild(el('h4',null,'What to verify'));
+        card.appendChild(el('p',null,result.verify));
+        card.appendChild(el('p',null,result.approvalConstraint));
+        card.appendChild(el('h4',null,'One measure to try'));
+        card.appendChild(el('p',null,result.measurement));
+        chat.appendChild(card);
+        addActions(()=>finishEditOr('preview'),()=>goBack());
+      }
+
+      function previewRows() {
+        return [
+          ['Task','task','task',textValue(state.task)],
+          ['Priority','priority','priority',priorityLabel()],
+          ['Current workflow','flow','flow',textValue(state.flow)],
+          ['Workflow evidence','workflowEvidence','flow',`${textValue(state.workflowEvidence)} · Source: ${evidenceSourceLabel('workflow')} · Status: ${evidenceIndicatorLabel('workflow')}`],
+          ['Variability','variability','variability',variabilityLabel()],
+          ['Difficult case','difficult','difficult',state.difficult?textValue(state.difficult):'Not provided / not asked'],
+          ['Difficult-case evidence','difficultEvidence','difficult',`${textValue(state.difficultEvidence)} · Source: ${evidenceSourceLabel('difficult')} · Status: ${evidenceIndicatorLabel('difficult')}`],
+          ['AI use','aiUse','aiUse',aiUseLabel()],
+          ['AI tool','aiTool','aiTool',state.aiTool?textValue(state.aiTool):'Not provided'],
+          ['Tools','tools','tools',state.tools?textValue(state.tools):'Not provided'],
+          ['Approvals','approvals','approvals',state.approvals?textValue(state.approvals):'Unknown'],
+          ['Email','email','email',state.email?textValue(state.email):'Not requested']
+        ];
+      }
+
+      function buildMailto() {
+        const result=buildResult();
+        const body=[
+          'Review request - free process diagnostic',
+          '',
+          `Request ID: ${submissionRequestId}`,
+          `Task: ${textValue(state.task)}`,
+          `Priority: ${priorityLabel()}`,
+          `Current workflow: ${textValue(state.flow)}`,
+          `Workflow evidence: ${textValue(state.workflowEvidence)}`,
+          `Workflow evidence source: ${evidenceSourceLabel('workflow')}`,
+          `Workflow evidence status: ${evidenceIndicatorLabel('workflow')}`,
+          `Variability: ${variabilityLabel()}`,
+          `Difficult case: ${state.difficult?textValue(state.difficult):'Not provided'}`,
+          `Difficult-case evidence: ${textValue(state.difficultEvidence)}`,
+          `Difficult-case evidence source: ${evidenceSourceLabel('difficult')}`,
+          `Difficult-case evidence status: ${evidenceIndicatorLabel('difficult')}`,
+          `AI use: ${aiUseLabel()}`,
+          `AI tool and unresolved result: ${state.aiTool?textValue(state.aiTool):'Not provided'}`,
+          `Tools: ${state.tools?textValue(state.tools):'Not provided'}`,
+          `Approvals: ${state.approvals?textValue(state.approvals):'Unknown'}`,
+          `Reply email: ${textValue(state.email)}`,
+          '',
+          'Preliminary result',
+          `Finding: ${result.finding}`,
+          `Evidence used: ${result.evidence.join('; ')}`,
+          `What to verify: ${result.verify}`,
+          `Approval constraint: ${result.approvalConstraint}`,
+          `One measure to try: ${result.measurement}`,
+          '',
+          'Origin: free-ai-audit-en.html'
+        ].join('\n');
+        return `mailto:info@leftright.systems?subject=${encodeURIComponent('Diagnostic review — '+textValue(state.task))}&body=${encodeURIComponent(body)}`;
+      }
+
+      function buildSubmissionPayload(){
+        const result=buildResult();
+        return {
+          request_id:submissionRequestId,
+          language:'en',
+          source_page:'free-ai-audit-en.html',
+          email:textValue(state.email),
+          answers:{
+            task:textValue(state.task),
+            priority:Array.isArray(state.priority)?state.priority:[],
+            priorityOther:textValue(state.priorityOther),
+            workflow:textValue(state.flow),
+            variability:state.variability||'unknown',
+            difficultCase:textValue(state.difficult),
+            aiUse:state.aiUse||'skip',
+            aiTool:textValue(state.aiTool),
+            tools:textValue(state.tools),
+            approvals:textValue(state.approvals),
+            evidence:{
+              workflow:textValue(state.workflowEvidence),
+              workflowSource:state.workflowEvidenceSource||'',
+              workflowStatus:evidenceStatus('workflow'),
+              difficultCase:textValue(state.difficultEvidence),
+              difficultCaseSource:state.difficultEvidenceSource||'',
+              difficultCaseStatus:evidenceStatus('difficult')
+            }
+          },
+          preliminaryResult:{
+            finding:result.finding,
+            evidence:result.evidence,
+            verify:result.verify,
+            measurement:result.measurement,
+            approvalConstraint:result.approvalConstraint
+          }
+        };
+      }
+
+      function buildCopyText(){
+        const payload=buildSubmissionPayload();
+        return [
+          `Request ID: ${payload.request_id}`,
+          `Task: ${payload.answers.task}`,
+          `Priority: ${payload.answers.priority}`,
+          `Workflow: ${payload.answers.workflow}`,
+          `Workflow evidence: ${payload.answers.evidence.workflow}`,
+          `Workflow evidence source: ${payload.answers.evidence.workflowSource}`,
+          `Workflow evidence status: ${payload.answers.evidence.workflowStatus}`,
+          `Variability: ${payload.answers.variability}`,
+          `Difficult case: ${payload.answers.difficultCase}`,
+          `Difficult-case evidence: ${payload.answers.evidence.difficultCase}`,
+          `Difficult-case evidence source: ${payload.answers.evidence.difficultCaseSource}`,
+          `Difficult-case evidence status: ${payload.answers.evidence.difficultCaseStatus}`,
+          `AI use: ${payload.answers.aiUse}`,
+          `AI tool: ${payload.answers.aiTool}`,
+          `Tools: ${payload.answers.tools}`,
+          `Approvals: ${payload.answers.approvals}`,
+          `Email: ${payload.email}`,
+          '',
+          `Finding: ${payload.preliminaryResult.finding}`,
+          `What to verify: ${payload.preliminaryResult.verify}`,
+          `Approval constraint: ${payload.preliminaryResult.approvalConstraint}`,
+          `One measure: ${payload.preliminaryResult.measurement}`
+        ].join('\n');
+      }
+
+      function renderPreview() {
+        setHeader('Preview your answers');
+        chat.appendChild(el('p','notice','When you confirm Send review, a new email will be sent to the team. You can edit your answers before sending.'));
+        const list=el('dl','preview-list');
+        previewRows().forEach(([label,key,editKey,value])=>{
+          const row=el('div','preview-row');
+          row.appendChild(el('dt',null,label));
+          row.appendChild(el('dd',null,value));
+          const button=el('button','text-action',copy.edit);
+          button.type='button';
+          button.addEventListener('click',()=>{editing=true;current=editKey;render();});
+          row.appendChild(button);
+          list.appendChild(row);
+        });
+        chat.appendChild(list);
+        const emailWrap=el('div','follow-up');
+        const emailLabel=el('label');
+        emailLabel.appendChild(document.createTextNode('Valid reply email'));
+        const emailInput=el('input','answer-field');
+        emailInput.type='email';
+        emailInput.placeholder='name@company.com';
+        emailInput.value=state.email||'';
+        emailInput.setAttribute('autocomplete','email');
+        emailInput.setAttribute('aria-label','Valid reply email');
+        emailLabel.appendChild(emailInput);
+        emailWrap.appendChild(emailLabel);
+        chat.appendChild(emailWrap);
+        emailInput.addEventListener('input',()=>state.email=emailInput.value);
+        const previewError=el('p','error');
+        chat.appendChild(previewError);
+        chat.appendChild(el('p','notice','Privacy: your answers are prepared on your device and sent only if you confirm the submission. When configured, a new email is sent to the team; otherwise you can copy the answers.'));
+        chat.appendChild(el('p','privacy','Success is shown only when the endpoint confirms acceptance. An uncertain outcome must not be retried blindly.'));
+        const actions=el('div','actions');
+        const edit=el('button','secondary','Edit answers');
+        edit.type='button';
+        edit.addEventListener('click',()=>{editing=false;current='task';history=[];render();});
+        actions.appendChild(edit);
+        {
+          const status=el('p','submission-status');
+          chat.appendChild(status);
+
+          const submit=el('button','submit-action','Send review');
+          submit.type='button';
+          const copy=el('button','copy-action','Copy answers');
+          copy.type='button';
+          copy.addEventListener('click',async()=>{
+            try{
+              await navigator.clipboard.writeText(buildCopyText());
+              status.textContent='Answers copied. You can paste them into an email.';
+            }catch(error){
+              status.className='submission-status error-status';
+              status.textContent='Automatic copy failed. You can select and copy the answers manually.';
+            }
+          });
+          submit.addEventListener('click',async()=>{
+            if(!emailInput.checkValidity()||!emailInput.value.trim()){
+              previewError.textContent='Enter a valid email address.';
+              emailInput.focus();
+              return;
+            }
+            state.email=emailInput.value.trim();
+            const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
+            trackEvent('review_submit_requested',{delivery:endpoint?'endpoint':'mailto'});
+            if(!endpoint){
+              status.className='submission-status error-status';
+              status.textContent='Automatic delivery is not configured yet. Your answers remain available and you can copy them.';
+              trackEvent('review_submission_failed',{delivery:'mailto',outcome:'endpoint_not_configured'});
+              return;
+            }
+            submit.disabled=true;
+            submit.textContent='Sending...';
+            status.textContent='Sending review...';
+            try{
+              const response=await fetch(endpoint,{
+                method:'POST',
+                headers:{'Content-Type':'application/json','Accept':'application/json'},
+                body:JSON.stringify(buildSubmissionPayload())
+              });
+              let data={};
+              try{data=await response.json();}catch(error){data={};}
+              if(response.ok&&data.status==='accepted'){
+                status.className='submission-status';
+                status.textContent='Review accepted. We will reply to the email you provided.';
+                submit.disabled=true;
+                submit.textContent='Accepted';
+                trackEvent('review_submitted',{delivery:'endpoint'});
+                trackEvent('review_sent',{delivery:'endpoint',status:'accepted'});
+                return;
+              }
+              if(data.status==='confirmed_failed'&&data.retry_allowed===true){
+                status.className='submission-status error-status';
+                status.textContent='The server confirmed that delivery failed. Your answers remain available; you can retry with the same request ID.';
+                submit.disabled=false;
+                submit.textContent='Retry submission';
+                trackEvent('review_submission_failed',{delivery:'endpoint',outcome:'confirmed_failed'});
+                return;
+              }
+              status.className='submission-status error-status';
+              status.textContent='The delivery outcome could not be confirmed. Do not resend or discard the answers; keep them and use Copy answers.';
+              submit.disabled=true;
+              submit.textContent='Uncertain outcome';
+              trackEvent('review_submission_failed',{delivery:'endpoint',outcome:data.status==='uncertain'?'uncertain':'unknown'});
+            }catch(error){
+              status.className='submission-status error-status';
+              status.textContent='It could not be confirmed whether delivery arrived. Do not resend or discard the answers; keep them and use Copy answers.';
+              trackEvent('review_submission_failed',{delivery:'endpoint',outcome:'uncertain'});
+              submit.disabled=true;
+              submit.textContent='Uncertain outcome';
+            }
+          });
+          actions.appendChild(copy);
+          actions.appendChild(submit);
+        }
+        chat.appendChild(actions);
+      }
+
+      function render() {
+        if(current==='task') renderTask();
+        else if(current==='priority') renderPriority();
+        else if(current==='flow') renderFlow();
+        else if(current==='variability') renderVariability();
+        else if(current==='difficult') renderDifficult();
+        else if(current==='aiUse') renderAiUse();
+        else if(current==='aiBranch') renderAiBranch();
+        else if(current==='aiTool') renderAiTool();
+        else if(current==='tools') renderTools();
+        else if(current==='result') renderResult();
+        else if(current==='preview') renderPreview();
+      }
+
+      function startConversation() {
+        document.querySelector('.diagnostic-shell').scrollIntoView({behavior:'smooth',block:'start'});
+        resetState();
+        form.hidden=true;
+        form.classList.add('cf-source-form');
+        chat.hidden=false;
+        if(!sessionStarted){
+          sessionStarted=true;
+          trackEvent('questionnaire_started',{entry:'page'});
+        }
+        render();
+      }
+
+      const fallbackEmail=form.querySelector('input[name="email"]');
+      if(fallbackEmail) fallbackEmail.required=true;
+
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        if(!form.reportValidity()) return;
+        const values=new FormData(form);
+        const body=[...values.entries()].map(([key,value])=>`${key}: ${value}`).join('\n');
+        const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
+        if(endpoint){
+          const workflowUnresolved=values.get('workflow_evidence_unresolved')==='true';
+          const workflowUnknown=values.get('workflow_evidence_unknown')==='true';
+          const difficultUnresolved=values.get('difficult_evidence_unresolved')==='true';
+          const difficultUnknown=values.get('difficult_evidence_unknown')==='true';
+          const workflowStatus=workflowUnresolved&&workflowUnknown?'unresolved_and_unknown'
+            :workflowUnresolved?'unresolved'
+            :workflowUnknown?'unknown'
+            :(values.get('workflow_evidence')||values.get('workflow_evidence_source'))?'provided'
+            :'not_provided';
+          const difficultStatus=difficultUnresolved&&difficultUnknown?'unresolved_and_unknown'
+            :difficultUnresolved?'unresolved'
+            :difficultUnknown?'unknown'
+            :(values.get('difficult_evidence')||values.get('difficult_evidence_source'))?'provided'
+            :'not_provided';
+          const task=String(values.get('task')||'');
+          const workflow=String(values.get('flow')||'');
+          const payload={
+            request_id:submissionRequestId,
+            language:'en',
+            source_page:'free-ai-audit-en.html',
+            email:String(values.get('email')||''),
+            answers:{
+              task,
+              priority:(()=>{
+                return values.getAll('priority');
+              })(),
+              priorityOther:String(values.get('priority_other')||''),
+              workflow,
+              variability:String(values.get('variability')||'unknown'),
+              difficultCase:String(values.get('difficult_case')||''),
+              aiUse:String(values.get('ai_use')||'skip'),
+              aiTool:String(values.get('ai_tool')||''),
+              tools:String(values.get('tools')||''),
+              approvals:String(values.get('approvals')||''),
+              evidence:{
+                workflow:String(values.get('workflow_evidence')||''),
+                workflowSource:String(values.get('workflow_evidence_source')||''),
+                workflowStatus,
+                difficultCase:String(values.get('difficult_evidence')||''),
+                difficultCaseSource:String(values.get('difficult_evidence_source')||''),
+                difficultCaseStatus:difficultStatus
+              }
+            },
+            preliminaryResult:{
+              finding:'Submitted from the fallback form; the conversational result was not generated.',
+              evidence:[`Task: ${task}`,`Workflow: ${workflow}`],
+              verify:'Review the complete answers before recommending a solution.',
+              measurement:'Define a representative measure with LeftRight Systems.',
+              approvalConstraint:'Approval constraints must be identified before actions are executed.'
+            }
+          };
+          trackEvent('review_submit_requested',{delivery:'endpoint',source:'fallback'});
+          fetch(endpoint,{
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify(payload)
+          }).then(async response=>{
+            let data={};
+            try{data=await response.json();}catch(error){}
+            if(response.ok&&data.status==='accepted'){
+              trackEvent('review_submitted',{delivery:'endpoint',source:'fallback'});
+              trackEvent('review_sent',{delivery:'endpoint',status:'accepted',source:'fallback'});
+              alert('Review accepted. We will reply to the email you provided.');
+            }else if(data.status==='confirmed_failed'&&data.retry_allowed===true){
+              trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'confirmed_failed'});
+              alert('The server confirmed that delivery failed. Retry with the same request ID.');
+            }else{
+              const submitButton=form.querySelector('[type="submit"]');
+              if(submitButton) submitButton.disabled=true;
+              trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
+              alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the answers available.');
+            }
+          }).catch(()=>{
+            const submitButton=form.querySelector('[type="submit"]');
+            if(submitButton) submitButton.disabled=true;
+            trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'uncertain'});
+            alert('The delivery outcome could not be confirmed. Do not resend or discard the answers; keep the answers available.');
+          });
+        }else{
+          trackEvent('review_submit_requested',{delivery:'mailto',source:'fallback'});
+          trackEvent('review_sent',{delivery:'mailto',status:'draft_opened',source:'fallback'});
+          window.location.href=`mailto:info@leftright.systems?subject=${encodeURIComponent('Diagnostic review')}&body=${encodeURIComponent(body)}`;
+        }
+      });
+
+      startButton.addEventListener('click',startConversation);
+      startConversation();
+    })();
+  </script>
+</body>
+</html>

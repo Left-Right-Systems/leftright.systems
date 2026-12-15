@@ -1,0 +1,10 @@
+node_modules/
+server/config/free-audit.config.php
+server/private/
+server/log/
+server/credentials/
+*.env
+!server/config/free-audit.env.example
+server/config/free-audit.config.php
+server/config/free-audit.env
+**/*.env.local

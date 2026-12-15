@@ -63,10 +63,31 @@ Sensitive-information and privacy notices are shown before review submission.
 
 ### P2
 
-- Add CRM or database storage only after P1 provider and retention decisions.
-- Public index/menu strategy for the hidden diagnostic pages.
-- Expanded evidence inputs and more detailed test coverage.
-- Accessibility audit and completion-rate optimization.
+- CRM or database storage remains blocked until P1 provider and retention
+  decisions are complete.
+- Public index/menu strategy remains blocked until explicit approval.
+- Expanded evidence inputs and browserless test coverage are implemented
+  locally.
+- Accessibility audit and completion-rate optimization continue separately.
+
+## P2 content/status block
+
+The safe P2 implementation adds optional evidence, evidence source,
+unresolved/unknown indicators and privacy-safe completion/branch hooks to the
+Spanish and English workflow. Evidence text is included only in the visitor
+preview and in an explicitly requested mailto or configured endpoint payload;
+instrumentation properties contain enums and delivery status, never free-text
+answer values.
+
+The following external decisions remain blocked:
+
+- Public indexing and adding these hidden pages to navigation or sitemap.
+- Selecting a CRM/database provider and retaining answers server-side.
+- Configuring verified sender, Reply-To policy and server-side retention.
+
+No endpoint, credentials or provider configuration are committed. The
+`mailto:` fallback, hidden status, pinned library and ordinary HTML fallback
+remain unchanged.
 
 ## Implemented structure
 

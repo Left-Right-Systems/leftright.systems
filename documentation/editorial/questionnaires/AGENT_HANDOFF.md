@@ -78,10 +78,30 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 
 ## P2 priorities
 
-1. Add CRM or database storage only after P1 decisions are complete.
-2. Decide whether to index or add these pages to navigation.
-3. Add richer evidence inputs and evidence collection.
-4. Extend test coverage and continue completion-rate optimization.
+### Implemented locally
+
+1. ✅ The workflow and difficult-case stages collect optional evidence text.
+2. ✅ Evidence source, unresolved and unknown indicators are available in both
+   languages and remain optional.
+3. ✅ Evidence and evidence status are included in the preview, mailto draft,
+   copy/export text and optional endpoint payload.
+4. ✅ Privacy-safe P2 instrumentation hooks record questionnaire start, first
+   answer, workflow completion, branch selection, result completion and review
+   sent. Hooks do not include free-text answer values.
+5. ✅ Static browserless validation covers bilingual question order, required
+   fields, branches, mailto/payload presence, endpoint option, noindex and
+   root/docs/asset parity.
+
+### P2 boundaries
+
+- Public indexing and navigation remain blocked until explicit approval.
+- CRM/database provider selection and server-side answer retention remain
+  blocked until P1 decisions are completed.
+- No provider, credentials or database configuration has been invented or
+  committed.
+- `mailto:` remains the ordinary fallback; an endpoint is optional and remains
+  unconfigured.
+- The pinned Conversational Form 1.0.2 assets remain unchanged.
 
 ## Do not change without approval
 

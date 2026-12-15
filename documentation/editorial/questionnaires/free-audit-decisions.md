@@ -35,4 +35,16 @@ The current bilingual proof of concept still prepares a mailto draft. This docum
 
 ## Evidence and measurement
 
-Earlier questions can frame later answers. Relevant branches and a short core flow reduce the number of questions each visitor must answer. Completion rates for this particular questionnaire still need measurement. Track first answer, workflow description, result shown, and review sent separately for each language. [Pew Research Center](https://www.pewresearch.org/writing-survey-questions/) · [GOV.UK Forms routes](https://www.forms.service.gov.uk/about/using-routes) · [Cochrane questionnaire review](https://www.cochrane.org/evidence/MR000008_how-can-response-postal-or-web-questionnaires-be-increased)
+Earlier questions can frame later answers. Relevant branches and a short core flow reduce the number of questions each visitor must answer. Completion rates for this particular questionnaire still need measurement. Track first answer, workflow description, result shown, and review sent separately for each language. [Pew Research Center](https://www.pewresearch.org/writing-survey-questions/) · [GOV.UK Forms routes](https://www.forms.service.gov.uk/about/using-routes) · [Cochrane questionnaire review](https://www.cochrane.org/evidence/MR000008/how-can-response-postal-or-web-questionnaires-be-increased)
+
+## P2 implementation boundary
+
+The workflow and difficult-case stages may collect optional evidence text,
+evidence source and unresolved/unknown indicators. Evidence is presented in
+the preview and can leave the device only through a visitor-controlled mailto
+draft or an explicitly configured endpoint.
+
+Analytics hooks are privacy-safe: they may record start, first answer, workflow
+completion, branch selection, result completion and review sent, but must not
+include free-text answers. Public indexing/navigation and CRM/database provider
+or richer server-side evidence storage remain external decisions.

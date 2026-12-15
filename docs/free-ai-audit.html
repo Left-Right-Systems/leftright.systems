@@ -58,6 +58,13 @@
     .follow-up{margin:14px 0 18px}
     .follow-up label{display:grid;gap:6px;font-size:14px;font-weight:600}
     .follow-up[hidden]{display:none}
+    .evidence-fields{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--h);border-radius:6px;background:#fbfcfb}
+    .evidence-fields .source-label{display:grid;gap:6px;font-size:14px;font-weight:600}
+    .evidence-fields select.answer-field{min-height:46px}
+    .indicator-list{display:grid;gap:8px;margin:0;padding:0;border:0}
+    .indicator-list legend{margin-bottom:6px;font-size:14px;font-weight:600}
+    .indicator-list label{display:flex!important;align-items:flex-start;gap:8px;font-weight:400!important}
+    .indicator-list input{width:18px;min-height:auto!important;height:18px;margin:2px 0 0}
     .suggestion-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
     .suggestion-chip{min-height:38px;padding:8px 11px;border:1px solid var(--h);border-radius:20px;background:#fff;color:var(--pd);font:500 13px/1.3 Onest,Arial,sans-serif;cursor:pointer;text-align:left}
     .suggestion-chip:hover,.suggestion-chip:focus-visible{border-color:var(--p);background:var(--ca)}
@@ -146,6 +153,25 @@
         <label>¿Cómo resuelve hoy tu equipo un caso típico?
           <textarea name="flow" required></textarea>
         </label>
+        <label>Opcional: evidencia disponible sobre el recorrido
+          <textarea name="workflow_evidence"></textarea>
+        </label>
+        <label>Fuente de la evidencia
+          <select name="workflow_evidence_source">
+            <option value="">No informada</option>
+            <option value="direct_observation">Observación directa</option>
+            <option value="team_interview">Conversación con el equipo</option>
+            <option value="system_export">Exportación o registro del sistema</option>
+            <option value="document">Documento o formulario</option>
+            <option value="tool_log">Registro de una herramienta</option>
+            <option value="other">Otra fuente</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Estado de la evidencia</legend>
+          <label><input type="checkbox" name="workflow_evidence_unresolved" value="true"> Hay información pendiente de confirmar</label>
+          <label><input type="checkbox" name="workflow_evidence_unknown" value="true"> La evidencia o la fuente son desconocidas</label>
+        </fieldset>
         <fieldset>
           <legend>¿Qué suele cambiar de un caso a otro?</legend>
           <label><input type="radio" name="variability" value="rules" required> Casi siempre sigue los mismos pasos</label>
@@ -156,6 +182,25 @@
         <label>Opcional: contame brevemente un caso difícil o una excepción
           <textarea name="difficult_case"></textarea>
         </label>
+        <label>Opcional: evidencia disponible sobre el caso difícil
+          <textarea name="difficult_evidence"></textarea>
+        </label>
+        <label>Fuente de la evidencia del caso difícil
+          <select name="difficult_evidence_source">
+            <option value="">No informada</option>
+            <option value="direct_observation">Observación directa</option>
+            <option value="team_interview">Conversación con el equipo</option>
+            <option value="system_export">Exportación o registro del sistema</option>
+            <option value="document">Documento o formulario</option>
+            <option value="tool_log">Registro de una herramienta</option>
+            <option value="other">Otra fuente</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Estado de la evidencia del caso difícil</legend>
+          <label><input type="checkbox" name="difficult_evidence_unresolved" value="true"> Hay información pendiente de confirmar</label>
+          <label><input type="checkbox" name="difficult_evidence_unknown" value="true"> La evidencia o la fuente son desconocidas</label>
+        </fieldset>
         <fieldset>
           <legend>¿Ya usan IA en alguna parte de esta tarea?</legend>
           <label><input type="radio" name="ai_use" value="yes"> Sí</label>
@@ -200,6 +245,7 @@
       let current = 'task';
       let editing = false;
       let history = [];
+      let sessionStarted = false;
 
       const copy = {
         back: 'Atrás',
@@ -234,6 +280,17 @@
         return (value && String(value).trim()) ? String(value).trim() : 'No informado';
       }
 
+      function evidenceStatus(stage) {
+        const prefix = stage === 'difficult' ? 'difficultEvidence' : 'workflowEvidence';
+        const unresolved = Boolean(state[prefix + 'Unresolved']);
+        const unknown = Boolean(state[prefix + 'Unknown']);
+        if (unresolved && unknown) return 'unresolved_and_unknown';
+        if (unresolved) return 'unresolved';
+        if (unknown) return 'unknown';
+        if (state[prefix] || state[prefix + 'Source']) return 'provided';
+        return 'not_provided';
+      }
+
       function resetState() {
         Object.keys(state).forEach(key => delete state[key]);
         state.aiBranch = 'continue';
@@ -244,7 +301,7 @@
       }
 
       function resetForNewTask() {
-        ['task','priority','priorityOther','flow','variability','difficult','aiUse','aiTool','tools','approvals','review','email','aiBranch']
+        ['task','priority','priorityOther','flow','workflowEvidence','workflowEvidenceSource','workflowEvidenceUnresolved','workflowEvidenceUnknown','variability','difficult','difficultEvidence','difficultEvidenceSource','difficultEvidenceUnresolved','difficultEvidenceUnknown','aiUse','aiTool','tools','approvals','review','email','aiBranch']
           .forEach(key => delete state[key]);
         state.aiBranch = 'continue';
         state.review = 'no';
@@ -279,6 +336,72 @@
         chat.appendChild(chips);
       }
 
+      function addEvidenceFields(stage) {
+        const isDifficult = stage === 'difficult';
+        const prefix = isDifficult ? 'difficultEvidence' : 'workflowEvidence';
+        const wrapper = el('div', 'evidence-fields');
+        const evidenceLabel = el('label');
+        evidenceLabel.appendChild(document.createTextNode(isDifficult
+          ? 'Evidencia opcional del caso difícil'
+          : 'Evidencia opcional sobre el recorrido'));
+        const evidence = el('textarea', 'answer-field');
+        evidence.name = isDifficult ? 'difficult_evidence' : 'workflow_evidence';
+        evidence.placeholder = isDifficult
+          ? 'Ejemplo sano: qué cambió, qué dato faltó o qué excepcionó el caso'
+          : 'Ejemplo sano: dato, documento, registro o observación que sustenta el recorrido';
+        evidence.value = state[prefix] || '';
+        evidence.setAttribute('aria-label', isDifficult
+          ? 'Evidencia opcional del caso difícil'
+          : 'Evidencia opcional sobre el recorrido');
+        evidenceLabel.appendChild(evidence);
+        wrapper.appendChild(evidenceLabel);
+        evidence.addEventListener('input', () => state[prefix] = evidence.value);
+
+        const sourceLabel = el('label', 'source-label');
+        sourceLabel.appendChild(document.createTextNode(isDifficult
+          ? 'Fuente de la evidencia del caso difícil'
+          : 'Fuente de la evidencia'));
+        const source = el('select', 'answer-field');
+        source.name = isDifficult ? 'difficult_evidence_source' : 'workflow_evidence_source';
+        [
+          ['', 'No informada'],
+          ['direct_observation', 'Observación directa'],
+          ['team_interview', 'Conversación con el equipo'],
+          ['system_export', 'Exportación o registro del sistema'],
+          ['document', 'Documento o formulario'],
+          ['tool_log', 'Registro de una herramienta'],
+          ['other', 'Otra fuente']
+        ].forEach(([value, label]) => {
+          const option = el('option', null, label);
+          option.value = value;
+          source.appendChild(option);
+        });
+        source.value = state[prefix + 'Source'] || '';
+        source.addEventListener('change', () => state[prefix + 'Source'] = source.value);
+        sourceLabel.appendChild(source);
+        wrapper.appendChild(sourceLabel);
+
+        const indicators = el('fieldset', 'indicator-list');
+        indicators.appendChild(el('legend', null, 'Estado de la evidencia'));
+        [
+          ['Unresolved', 'Hay información pendiente de confirmar'],
+          ['Unknown', 'La evidencia o la fuente son desconocidas']
+        ].forEach(([suffix, label]) => {
+          const row = el('label');
+          const checkbox = el('input');
+          checkbox.type = 'checkbox';
+          checkbox.name = (isDifficult ? 'difficult_evidence_' : 'workflow_evidence_') + suffix.toLowerCase();
+          checkbox.value = 'true';
+          checkbox.checked = Boolean(state[prefix + suffix]);
+          checkbox.addEventListener('change', () => state[prefix + suffix] = checkbox.checked);
+          row.append(checkbox, document.createTextNode(label));
+          indicators.appendChild(row);
+        });
+        wrapper.appendChild(indicators);
+        chat.appendChild(wrapper);
+        return { evidence, source };
+      }
+
       function addActions(onNext, onBack) {
         const actions = el('div', 'actions');
         if (onBack) {
@@ -297,6 +420,30 @@
 
       function finishEditOr(nextStep) {
         trackEvent('question_answered', { step: current });
+        if (current === 'task' && !editing) {
+          trackEvent('first_answer', { step: 'task' });
+        }
+        if (current === 'flow' && !editing) {
+          trackEvent('workflow_answered', {
+            evidence: evidenceStatus('workflow'),
+            evidence_source: state.workflowEvidenceSource || 'unknown'
+          });
+        }
+        if (current === 'variability' && !editing) {
+          trackEvent('branch_selected', { branch: state.variability || 'unknown' });
+        }
+        if (current === 'difficult' && !editing) {
+          trackEvent('branch_selected', {
+            branch: 'difficult',
+            evidence: evidenceStatus('difficult')
+          });
+        }
+        if (current === 'aiUse' && !editing) {
+          trackEvent('branch_selected', { branch: state.aiUse || 'skip' });
+        }
+        if (current === 'aiBranch' && !editing) {
+          trackEvent('branch_selected', { branch: state.aiBranch || 'continue' });
+        }
         if (editing) {
           editing = false;
           if (nextStep === 'difficult' || nextStep === 'aiTool') {
@@ -411,6 +558,7 @@
         chat.appendChild(input);
         input.addEventListener('input', () => state.flow = input.value);
         addSuggestions(['Una persona busca datos en varios sistemas','Se revisan reglas y excepciones manualmente','Se redacta una respuesta personalizada','Se deriva a otra persona para aprobar'], input);
+        addEvidenceFields('workflow');
         const error = el('p', 'error');
         chat.appendChild(error);
         addActions(() => {
@@ -459,6 +607,7 @@
         chat.appendChild(input);
         input.addEventListener('input', () => state.difficult = input.value);
         addSuggestions(['Una excepción cambia los datos obligatorios','Hay que investigar otra área','Hay documentos incompletos','Hay que decidir si se escala'], input);
+        addEvidenceFields('difficult');
         addActions(() => {
           state.difficult = input.value.trim();
           finishEditOr('aiUse');
@@ -603,6 +752,29 @@
         return labels[state.aiUse] || 'Desconocido';
       }
 
+      function evidenceSourceLabel(stage) {
+        const prefix = stage === 'difficult' ? 'difficultEvidence' : 'workflowEvidence';
+        const labels = {
+          direct_observation: 'Observación directa',
+          team_interview: 'Conversación con el equipo',
+          system_export: 'Exportación o registro del sistema',
+          document: 'Documento o formulario',
+          tool_log: 'Registro de una herramienta',
+          other: 'Otra fuente'
+        };
+        return labels[state[prefix + 'Source']] || 'No informada';
+      }
+
+      function evidenceIndicatorLabel(stage) {
+        const prefix = stage === 'difficult' ? 'difficultEvidence' : 'workflowEvidence';
+        const unresolved = Boolean(state[prefix + 'Unresolved']);
+        const unknown = Boolean(state[prefix + 'Unknown']);
+        if (unresolved && unknown) return 'Pendiente de confirmar y desconocida';
+        if (unresolved) return 'Pendiente de confirmar';
+        if (unknown) return 'Desconocida';
+        return 'Sin indicador pendiente';
+      }
+
       function buildResult() {
         let finding;
         let verify;
@@ -635,10 +807,14 @@
         const evidence = [
           `Tarea: ${textValue(state.task)}`,
           `Recorrido: ${textValue(state.flow)}`,
+          `Evidencia del recorrido: ${textValue(state.workflowEvidence)}; fuente: ${evidenceSourceLabel('workflow')}; estado: ${evidenceIndicatorLabel('workflow')}`,
           `Variabilidad: ${variabilityLabel()}`,
           `Prioridad: ${priorityLabel()}`,
           `Uso de IA: ${aiUseLabel()}`
         ];
+        if (state.variability === 'unknown') {
+          evidence.push(`Evidencia del caso difícil: ${textValue(state.difficultEvidence)}; fuente: ${evidenceSourceLabel('difficult')}; estado: ${evidenceIndicatorLabel('difficult')}`);
+        }
         if (state.aiTool) evidence.push(`Herramienta y pendiente: ${textValue(state.aiTool)}`);
         evidence.push(`Herramientas: ${textValue(state.tools)}`);
         evidence.push(`Aprobaciones: ${textValue(state.approvals)}${state.approvals ? '' : ' (desconocidas)'}`);
@@ -652,6 +828,11 @@
       function renderResult() {
         const result = buildResult();
         trackEvent('result_shown', { variability: state.variability || 'unknown' });
+        trackEvent('completion_reached', {
+          stage: 'result',
+          variability: state.variability || 'unknown',
+          evidence: evidenceStatus('workflow')
+        });
         setHeader('Resultado preliminar');
         const card = el('article', 'result-card');
         card.appendChild(el('h3', null, 'Hallazgo'));
@@ -722,8 +903,10 @@
           ['Tarea','task','task',textValue(state.task)],
           ['Prioridad','priority','priority',priorityLabel()],
           ['Recorrido actual','flow','flow',textValue(state.flow)],
+          ['Evidencia del recorrido','workflowEvidence','flow',`${textValue(state.workflowEvidence)} · Fuente: ${evidenceSourceLabel('workflow')} · Estado: ${evidenceIndicatorLabel('workflow')}`],
           ['Variabilidad','variability','variability',variabilityLabel()],
           ['Caso difícil','difficult','difficult',state.difficult ? textValue(state.difficult) : 'No informado / no se pidió'],
+          ['Evidencia del caso difícil','difficultEvidence','difficult',`${textValue(state.difficultEvidence)} · Fuente: ${evidenceSourceLabel('difficult')} · Estado: ${evidenceIndicatorLabel('difficult')}`],
           ['Uso de IA','aiUse','aiUse',aiUseLabel()],
           ['Herramienta de IA','aiTool','aiTool',state.aiTool ? textValue(state.aiTool) : 'No informado'],
           ['Herramientas','tools','tools',state.tools ? textValue(state.tools) : 'No informado'],
@@ -742,8 +925,14 @@
           `Tarea: ${textValue(state.task)}`,
           `Prioridad: ${priorityLabel()}`,
           `Cómo resuelve hoy el equipo: ${textValue(state.flow)}`,
+          `Evidencia del recorrido: ${textValue(state.workflowEvidence)}`,
+          `Fuente de evidencia del recorrido: ${evidenceSourceLabel('workflow')}`,
+          `Estado de evidencia del recorrido: ${evidenceIndicatorLabel('workflow')}`,
           `Variabilidad: ${variabilityLabel()}`,
           `Caso difícil: ${state.difficult ? textValue(state.difficult) : 'No informado'}`,
+          `Evidencia del caso difícil: ${textValue(state.difficultEvidence)}`,
+          `Fuente de evidencia del caso difícil: ${evidenceSourceLabel('difficult')}`,
+          `Estado de evidencia del caso difícil: ${evidenceIndicatorLabel('difficult')}`,
           `Uso de IA: ${aiUseLabel()}`,
           `Herramienta de IA y pendiente: ${state.aiTool ? textValue(state.aiTool) : 'No informado'}`,
           `Herramientas: ${state.tools ? textValue(state.tools) : 'No informado'}`,
@@ -774,6 +963,14 @@
             workflow: textValue(state.flow),
             variability: variabilityLabel(),
             difficultCase: textValue(state.difficult),
+            evidence: {
+              workflow: textValue(state.workflowEvidence),
+              workflowSource: evidenceSourceLabel('workflow'),
+              workflowStatus: evidenceIndicatorLabel('workflow'),
+              difficultCase: textValue(state.difficultEvidence),
+              difficultCaseSource: evidenceSourceLabel('difficult'),
+              difficultCaseStatus: evidenceIndicatorLabel('difficult')
+            },
             aiUse: aiUseLabel(),
             aiTool: textValue(state.aiTool),
             tools: textValue(state.tools),
@@ -790,8 +987,14 @@
           `Tarea: ${payload.answers.task}`,
           `Prioridad: ${payload.answers.priority}`,
           `Recorrido: ${payload.answers.workflow}`,
+          `Evidencia del recorrido: ${payload.answers.evidence.workflow}`,
+          `Fuente: ${payload.answers.evidence.workflowSource}`,
+          `Estado: ${payload.answers.evidence.workflowStatus}`,
           `Variabilidad: ${payload.answers.variability}`,
           `Caso difícil: ${payload.answers.difficultCase}`,
+          `Evidencia del caso difícil: ${payload.answers.evidence.difficultCase}`,
+          `Fuente del caso difícil: ${payload.answers.evidence.difficultCaseSource}`,
+          `Estado del caso difícil: ${payload.answers.evidence.difficultCaseStatus}`,
           `Uso de IA: ${payload.answers.aiUse}`,
           `Herramienta de IA: ${payload.answers.aiTool}`,
           `Herramientas: ${payload.answers.tools}`,
@@ -857,6 +1060,7 @@
             if (!endpoint) {
               status.textContent = 'Se abrirá tu app de correo con un borrador. Esta página no puede confirmar que el email fue recibido.';
               trackEvent('review_draft_opened');
+              trackEvent('review_sent', { delivery: 'mailto', status: 'draft_opened' });
               window.location.href = buildMailto();
               return;
             }
@@ -874,6 +1078,7 @@
               status.className = 'submission-status';
               status.textContent = 'Revisión aceptada. Te responderemos al email indicado.';
               trackEvent('review_submitted', { delivery: 'endpoint' });
+              trackEvent('review_sent', { delivery: 'endpoint', status: 'accepted' });
             } catch (error) {
               status.className = 'submission-status error-status';
               status.textContent = 'No pudimos enviar la revisión. Tus respuestas siguen disponibles; reintentá o copiá las respuestas.';
@@ -936,6 +1141,10 @@
         form.hidden = true;
         form.classList.add('cf-source-form');
         chat.hidden = false;
+        if (!sessionStarted) {
+          sessionStarted = true;
+          trackEvent('questionnaire_started', { entry: 'page' });
+        }
         render();
       }
 
@@ -960,7 +1169,19 @@
             language: 'es',
             page: 'free-ai-audit',
             email: String(values.get('email') || ''),
-            answers: Object.fromEntries(values.entries())
+            answers: {
+              ...Object.fromEntries(values.entries()),
+              evidence: {
+                workflow: String(values.get('workflow_evidence') || ''),
+                workflowSource: String(values.get('workflow_evidence_source') || ''),
+                workflowUnresolved: values.get('workflow_evidence_unresolved') === 'true',
+                workflowUnknown: values.get('workflow_evidence_unknown') === 'true',
+                difficultCase: String(values.get('difficult_evidence') || ''),
+                difficultCaseSource: String(values.get('difficult_evidence_source') || ''),
+                difficultCaseUnresolved: values.get('difficult_evidence_unresolved') === 'true',
+                difficultCaseUnknown: values.get('difficult_evidence_unknown') === 'true'
+              }
+            }
           };
           trackEvent('review_submit_requested', { delivery: 'endpoint', source: 'fallback' });
           fetch(endpoint, {
@@ -970,6 +1191,7 @@
           }).then(response => {
             if (!response.ok) throw new Error('Submission failed');
             trackEvent('review_submitted', { delivery: 'endpoint', source: 'fallback' });
+            trackEvent('review_sent', { delivery: 'endpoint', status: 'accepted', source: 'fallback' });
             alert('Revisión aceptada. Te responderemos al email indicado.');
           }).catch(() => {
             trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback' });
@@ -977,6 +1199,7 @@
           });
         } else {
           trackEvent('review_submit_requested', { delivery: 'mailto', source: 'fallback' });
+          trackEvent('review_sent', { delivery: 'mailto', status: 'draft_opened', source: 'fallback' });
           window.location.href = `mailto:info@leftright.systems?subject=${encodeURIComponent('Revisión de diagnóstico')}&body=${encodeURIComponent(body)}`;
         }
       });

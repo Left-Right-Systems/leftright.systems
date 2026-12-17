@@ -570,7 +570,16 @@
           const row=el('label');
           const radio=el('input');
           radio.type='radio';radio.name='variability';radio.value=value;radio.checked=state.variability===value;
-          radio.addEventListener('change',()=>state.variability=value);
+          radio.addEventListener('change', () => {
+            state.variability = value;
+            if (value !== 'unknown') {
+              delete state.difficult;
+              delete state.difficultEvidence;
+              delete state.difficultEvidenceSource;
+              delete state.difficultEvidenceUnresolved;
+              delete state.difficultEvidenceUnknown;
+            }
+          });
           row.append(radio,document.createTextNode(label));list.appendChild(row);
         });
         chat.appendChild(list);

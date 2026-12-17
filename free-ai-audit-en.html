@@ -956,9 +956,11 @@
 
       function renderPreview() {
         setHeader('Preview your answers');
-        chat.appendChild(el('p','notice','When you confirm Send review, a new email will be sent to the team. You can edit your answers before sending.'));
+        const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
+        chat.appendChild(el('p', 'notice', endpoint ? 'When you confirm Send review, a new email will be sent to the team.' : 'Copy your answers and email them to info@leftright.systems if you’d like a review.'));
         const list=el('dl','preview-list');
         previewRows().forEach(([label,key,editKey,value])=>{
+          if (!endpoint && key === 'email') return;
           const row=el('div','preview-row');
           row.appendChild(el('dt',null,label));
           row.appendChild(el('dd',null,value));
@@ -980,12 +982,12 @@
         emailInput.setAttribute('aria-label','Valid reply email');
         emailLabel.appendChild(emailInput);
         emailWrap.appendChild(emailLabel);
-        chat.appendChild(emailWrap);
+        if (endpoint) chat.appendChild(emailWrap);
         emailInput.addEventListener('input',()=>state.email=emailInput.value);
         const previewError=el('p','error');
         chat.appendChild(previewError);
-        chat.appendChild(el('p','notice','Privacy: your answers are prepared on your device and sent only if you confirm the submission. When configured, a new email is sent to the team; otherwise you can copy the answers.'));
-        chat.appendChild(el('p','privacy','Success is shown only when the endpoint confirms acceptance. An uncertain outcome must not be retried blindly.'));
+        chat.appendChild(el('p', 'notice', 'Your answers stay on this device until you choose to share them.'));
+        if (endpoint) chat.appendChild(el('p','privacy','Success is shown only when the endpoint confirms acceptance. An uncertain outcome must not be retried blindly.'));
         const actions=el('div','actions');
         const edit=el('button','secondary','Edit answers');
         edit.type='button';
@@ -1002,6 +1004,7 @@
           copy.addEventListener('click',async()=>{
             try{
               await navigator.clipboard.writeText(buildCopyText());
+              status.className = 'submission-status';
               status.textContent='Answers copied. You can paste them into an email.';
             }catch(error){
               status.className='submission-status error-status';
@@ -1015,14 +1018,8 @@
               return;
             }
             state.email=emailInput.value.trim();
-            const endpoint=(document.body.dataset.submissionEndpoint||'').trim();
-            trackEvent('review_submit_requested',{delivery:endpoint?'endpoint':'mailto'});
-            if(!endpoint){
-              status.className='submission-status error-status';
-              status.textContent='Automatic delivery is not configured yet. Your answers remain available and you can copy them.';
-              trackEvent('review_submission_failed',{delivery:'mailto',outcome:'endpoint_not_configured'});
-              return;
-            }
+            previewError.textContent = '';
+            trackEvent('review_submit_requested', { delivery: 'endpoint' });
             submit.disabled=true;
             submit.textContent='Sending...';
             status.textContent='Sending review...';
@@ -1074,7 +1071,7 @@
             }
           });
           actions.appendChild(copy);
-          actions.appendChild(submit);
+          if (endpoint) actions.appendChild(submit);
         }
         chat.appendChild(actions);
       }

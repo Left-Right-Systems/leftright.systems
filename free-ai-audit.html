@@ -1042,9 +1042,11 @@
 
       function renderPreview() {
         setHeader('Vista previa de tus respuestas');
-        chat.appendChild(el('p', 'notice', 'Al confirmar el envío, se enviará un email nuevo al equipo. Podés editar tus respuestas antes de enviar.'));
+        const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
+        chat.appendChild(el('p', 'notice', endpoint ? 'Al confirmar el envío, se enviará un email nuevo al equipo.' : 'Si querés una revisión, copiá tus respuestas y envialas a info@leftright.systems.'));
         const list = el('dl', 'preview-list');
         previewRows().forEach(([label,key,editKey,value]) => {
+          if (!endpoint && key === 'email') return;
           const row = el('div', 'preview-row');
           row.appendChild(el('dt', null, label));
           row.appendChild(el('dd', null, value));
@@ -1059,7 +1061,6 @@
           list.appendChild(row);
         });
         chat.appendChild(list);
-        chat.appendChild(el('p', 'notice', 'Al confirmar el envío, se enviará un email nuevo al equipo. Revisá y editá tus respuestas antes de enviar.'));
         const emailWrap = el('div', 'follow-up');
         const emailLabel = el('label');
         emailLabel.appendChild(document.createTextNode('Email válido para recibir una respuesta'));
@@ -1071,12 +1072,12 @@
         emailInput.setAttribute('aria-label', 'Email válido para recibir una respuesta');
         emailLabel.appendChild(emailInput);
         emailWrap.appendChild(emailLabel);
-        chat.appendChild(emailWrap);
+        if (endpoint) chat.appendChild(emailWrap);
         emailInput.addEventListener('input', () => state.email = emailInput.value);
         const previewError = el('p', 'error');
         chat.appendChild(previewError);
-        chat.appendChild(el('p', 'notice', 'Privacidad: tus respuestas se preparan en tu dispositivo y solo se envían si confirmás el envío. Con el servidor configurado, se envía un email nuevo; sin él, todavía podés copiarlas.'));
-        chat.appendChild(el('p', 'privacy', 'El éxito se muestra solo cuando el servidor confirma aceptación. Un fallo incierto no permite reintentar ciegamente.'));
+        chat.appendChild(el('p', 'notice', 'Tus respuestas quedan en este dispositivo hasta que decidas compartirlas.'));
+        if (endpoint) chat.appendChild(el('p', 'privacy', 'El éxito se muestra solo cuando el servidor confirma aceptación. Un fallo incierto no permite reintentar ciegamente.'));
 
         const actions = el('div', 'actions');
         const edit = el('button', 'secondary', 'Editar respuestas');
@@ -1095,6 +1096,7 @@
           copy.addEventListener('click', async () => {
             try {
               await navigator.clipboard.writeText(buildCopyText());
+              status.className = 'submission-status';
               status.textContent = 'Respuestas copiadas. Podés pegarlas en un email.';
             } catch (error) {
               status.className = 'submission-status error-status';
@@ -1108,15 +1110,8 @@
               return;
             }
             state.email = emailInput.value.trim();
-            const endpoint = (document.body.dataset.submissionEndpoint || '').trim();
-            trackEvent('review_submit_requested', { delivery: endpoint ? 'endpoint' : 'mailto' });
-            if (!endpoint) {
-              status.className = 'submission-status error-status';
-              status.textContent = 'El envío automático todavía no está configurado. Tus respuestas siguen disponibles y podés copiarlas.';
-              trackEvent('review_submission_failed', { delivery: 'mailto', outcome: 'endpoint_not_configured' });
-              return;
-            }
-
+            previewError.textContent = '';
+            trackEvent('review_submit_requested', { delivery: 'endpoint' });
             submit.disabled = true;
             submit.textContent = 'Enviando...';
             status.textContent = 'Enviando la revisión...';
@@ -1168,7 +1163,7 @@
             }
           });
           actions.appendChild(copy);
-          actions.appendChild(submit);
+          if (endpoint) actions.appendChild(submit);
         }
         chat.appendChild(actions);
       }

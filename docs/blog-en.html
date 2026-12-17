@@ -26,7 +26,7 @@
     .mode-toggle{gap:9px;min-height:40px;padding:0 13px;border:1px solid var(--p);color:var(--p)}
     .mode-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
     .mode-toggle:hover,.mode-toggle:focus-visible{background:var(--p);color:#f1f5f2}
-    .language-toggle{min-width:39px;height:40px;padding:0 7px;border:1px solid currentColor;color:inherit}
+    .language-toggle{min-width:39px;height:40px;padding:0 7px;border:1px solid currentColor;color:inherit;text-decoration:none}
     .language-toggle:hover,.language-toggle:focus-visible{background:var(--p);color:#f1f5f2}
     .site-menu{display:none}
 
@@ -92,7 +92,7 @@
 </head>
 <body>
   <header class="site-header theme-light">
-    <a class="site-brand" href="index.html" aria-label="leftright.systems — home">
+    <a class="site-brand" href="index.html?lang=en" aria-label="leftright.systems — home">
       <svg aria-hidden="true" viewBox="0 0 717 814" fill="none">
         <text style="transform:matrix(7.205,0,0,7.205,-110.745,662.516);font-size:150px;fill:currentColor;font-weight:500;font-family:'Onest',Arial,sans-serif">
           <tspan x="0" y="0">&gt;</tspan>
@@ -104,15 +104,17 @@
       <span>leftright.systems</span>
     </a>
     <nav class="site-links" aria-label="Sections">
-      <a href="index.html#s16">Contact</a>
+      <a href="blog-en.html" aria-current="page">Blog</a>
+      <a href="index.html?lang=en#s16">Contact</a>
     </nav>
     <details class="site-menu">
       <summary>Menu</summary>
-      <nav aria-label="Mobile sections">
-        <a href="index.html#s16">Contact</a>
+      <nav aria-label="Sections">
+        <a href="blog-en.html" aria-current="page">Blog</a>
+        <a href="index.html?lang=en#s16">Contact</a>
       </nav>
     </details>
-    <button class="language-toggle" type="button" aria-label="Cambiar a Español" title="Español" onclick="location.href='blog-es.html'">ES</button>
+    <a class="language-toggle" href="blog-es.html" hreflang="es" lang="es" aria-label="Español">ES</a>
   </header>
   <main class="deck">
     <section class="slide" id="blog">
@@ -128,7 +130,7 @@
             <p>We identify opportunities, integrate AI with existing systems, and support adoption in production.</p>
             <div class="blog-links">
               <a class="blog-primary" href="free-ai-audit-en.html">Start the free diagnostic <span aria-hidden="true">→</span></a>
-              <a class="blog-secondary" href="index.html#s14">See our experience <span aria-hidden="true">↗</span></a>
+              <a class="blog-secondary" href="index.html?lang=en#s14">See our experience <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>

@@ -3085,11 +3085,11 @@ body.presentation-mode #s16 .cta{color:inherit;text-decoration:none}
 #s16 .cta:focus-visible{outline:2px solid var(--s);outline-offset:5px}
 #exit-presentation{font-size:24px;line-height:1}
 body:not(.presentation-mode) #exit-presentation{display:none!important}
-/* Reveal once as each section enters the reading viewport. */
-body:not(.presentation-mode) .slide > .reveal,
-body:not(.presentation-mode) .slide .motion-item{opacity:0!important;transform:translateY(18px)!important;transition:opacity .55s ease-out,transform .55s ease-out!important}
-body:not(.presentation-mode) .slide.in-view > .reveal,
-body:not(.presentation-mode) .slide.in-view .motion-item{opacity:1!important;transform:none!important}
+/* Start reveal animations only after their observer is ready. */
+body.reveal-ready:not(.presentation-mode) .slide > .reveal,
+body.reveal-ready:not(.presentation-mode) .slide .motion-item{opacity:0!important;transform:translateY(18px)!important;transition:opacity .55s ease-out,transform .55s ease-out!important}
+body.reveal-ready:not(.presentation-mode) .slide.in-view > .reveal,
+body.reveal-ready:not(.presentation-mode) .slide.in-view .motion-item{opacity:1!important;transform:none!important}
 @media(max-width:900px){
   body:not(.presentation-mode) .slide,
   body:not(.presentation-mode) .slide.is-before,
@@ -3101,8 +3101,8 @@ body:not(.presentation-mode) .slide.in-view .motion-item{opacity:1!important;tra
   body.presentation-mode .slide.is-active,body.presentation-mode .slide.is-after{padding-top:26px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  body:not(.presentation-mode) .slide > .reveal,
-  body:not(.presentation-mode) .slide .motion-item{opacity:1!important;transform:none!important;transition:none!important}
+  body.reveal-ready:not(.presentation-mode) .slide > .reveal,
+  body.reveal-ready:not(.presentation-mode) .slide .motion-item{opacity:1!important;transform:none!important;transition:none!important}
 }
 
 /* v3.1 — give the architecture exhibit and case studies their full content height
@@ -3633,6 +3633,7 @@ if(!isPresentation() && !reducedMotion){
       if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}
     }),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
     slides.forEach(slide=>observer.observe(slide));
+    document.body.classList.add('reveal-ready');
   }else slides.forEach(slide=>slide.classList.add('in-view'));
 }else slides.forEach(slide=>slide.classList.add('in-view'));
 if(isPresentation()) {

@@ -925,6 +925,35 @@
         ].join('\n');
       }
 
+      function submissionCorrection(response, data) {
+        if (response.status === 413 && data.error === 'payload_too_large') {
+          return 'Your answers are too long to send together. Shorten the longest answers and try again.';
+        }
+        if (response.status !== 400) return '';
+        if (data.error === 'invalid_email') return 'Check the reply email and try again.';
+        if (data.error === 'missing_required_fields') return 'Complete the task and workflow answers and try again.';
+        if (data.error === 'missing_priority_description') return 'Describe the other priority and try again.';
+        if (data.error === 'invalid_answer_text') {
+          const fields = new Map([
+            ['task', 'Task'],
+            ['priorityOther', 'Other priority'],
+            ['workflow', 'Current workflow'],
+            ['difficultCase', 'Difficult case'],
+            ['aiTool', 'AI tool'],
+            ['tools', 'Tools'],
+            ['approvals', 'Approvals'],
+            ['evidence.workflow', 'Workflow evidence'],
+            ['evidence.difficultCase', 'Difficult-case evidence'],
+          ]);
+          const field = fields.get(data.field);
+          if (field) return `Shorten or revise “${field}” and try again.`;
+        }
+        if (data.error === 'invalid_answer_text' || data.error === 'invalid_result_text') {
+          return 'Review your answers, shorten any long text, and try again.';
+        }
+        return '';
+      }
+
       function renderPreview() {
         setHeader('Preview your answers');
         chat.appendChild(el('p','notice','When you confirm Send review, a new email will be sent to the team. You can edit your answers before sending.'));
@@ -1012,6 +1041,15 @@
                 submit.textContent='Accepted';
                 trackEvent('review_submitted',{delivery:'endpoint'});
                 trackEvent('review_sent',{delivery:'endpoint',status:'accepted'});
+                return;
+              }
+              const correction = submissionCorrection(response, data);
+              if (correction) {
+                status.className = 'submission-status error-status';
+                status.textContent = correction;
+                submit.disabled = false;
+                submit.textContent = 'Send review';
+                trackEvent('review_submission_failed', { delivery: 'endpoint', outcome: 'invalid_submission' });
                 return;
               }
               if(data.status==='confirmed_failed'&&data.retry_allowed===true){
@@ -1137,10 +1175,14 @@
           }).then(async response=>{
             let data={};
             try{data=await response.json();}catch(error){}
+            const correction = submissionCorrection(response, data);
             if(response.ok&&data.status==='accepted'){
               trackEvent('review_submitted',{delivery:'endpoint',source:'fallback'});
               trackEvent('review_sent',{delivery:'endpoint',status:'accepted',source:'fallback'});
               alert('Review accepted. We will reply to the email you provided.');
+            } else if (correction) {
+              trackEvent('review_submission_failed', { delivery: 'endpoint', source: 'fallback', outcome: 'invalid_submission' });
+              alert(correction);
             }else if(data.status==='confirmed_failed'&&data.retry_allowed===true){
               trackEvent('review_submission_failed',{delivery:'endpoint',source:'fallback',outcome:'confirmed_failed'});
               alert('The server confirmed that delivery failed. Retry with the same request ID.');

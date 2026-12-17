@@ -233,7 +233,7 @@ foreach ($requiredText as $key => $max) {
     }
     $clean = freeAuditSafeText($answers[$key], $max);
     if ($clean === false) {
-        freeAuditJson(400, array('error' => 'invalid_answer_text'));
+        freeAuditJson(400, array('error' => 'invalid_answer_text', 'field' => $key));
     }
     $answers[$key] = $clean;
 }
@@ -276,7 +276,7 @@ if (!freeAuditHasOnlyKeys($evidence, $evidenceAllowed)) {
 foreach (array('workflow', 'difficultCase') as $key) {
     $clean = freeAuditSafeText($evidence[$key], 3000);
     if ($clean === false) {
-        freeAuditJson(400, array('error' => 'invalid_answer_text'));
+        freeAuditJson(400, array('error' => 'invalid_answer_text', 'field' => 'evidence.' . $key));
     }
     $evidence[$key] = $clean;
 }
@@ -311,7 +311,7 @@ if (!is_array($result['evidence']) || count($result['evidence']) > 20) {
     freeAuditJson(400, array('error' => 'invalid_result_fields'));
 }
 foreach ($result['evidence'] as $index => $item) {
-    $clean = freeAuditSafeText($item, 2000);
+    $clean = freeAuditSafeText($item, 4096);
     if ($clean === false) {
         freeAuditJson(400, array('error' => 'invalid_result_text'));
     }

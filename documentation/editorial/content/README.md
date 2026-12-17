@@ -17,10 +17,18 @@ and link the source research, voice guidance and commercial CTA used for it.
 
 | ID | Article | Language | Published file | Status |
 |---|---|---|---|---|
-| 01 | Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones? | Spanish | [`published/01-abandono-es.md`](./published/01-abandono-es.md) | Published |
+| 01 | Se puede reducir el abandono de usuarios con IA sin enviar más notificaciones? | Spanish | [Website](../../../docs/blog-post-01-es.html) · [Editorial copy](./published/01-abandono-es.md) | Published |
+| 01 | Can AI reduce user drop-off without sending more notifications? | English | [Website](../../../docs/blog-post-01-en.html) | Published |
 
-Article 01 is mirrored on the Spanish blog and LinkedIn. A matching English
-article is not published and the English blog currently contains placeholders.
+## Article 01 and the free diagnostic
+
+Readers who see people leave a form can bring one example to the free
+diagnostic. Invite them to describe where people stop and how the process
+works today. The diagnostic gives them a preliminary recommendation and a
+measure to start tracking.
+
+Place the invitation after the article explains what the team can measure
+and improve. Link each translation to the diagnostic in the same language.
 
 ## Draft inventory
 

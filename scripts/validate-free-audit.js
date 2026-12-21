@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
@@ -8,10 +7,6 @@ const failures = [];
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8');
-}
-
-function hash(relativePath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(path.join(root, relativePath))).digest('hex');
 }
 
 function check(condition, message) {
@@ -28,13 +23,11 @@ function checkOrder(html, needles, label) {
   });
 }
 
-const spanishRoot = 'free-ai-audit.html';
-const spanishDocs = 'docs/free-ai-audit.html';
-const englishRoot = 'free-ai-audit-en.html';
-const englishDocs = 'docs/free-ai-audit-en.html';
+const spanishPage = 'docs/free-ai-audit.html';
+const englishPage = 'docs/free-ai-audit-en.html';
 const pages = [
-  [spanishRoot, 'Spanish'],
-  [englishRoot, 'English']
+  [spanishPage, 'Spanish'],
+  [englishPage, 'English']
 ];
 
 for (const [relativePath, label] of pages) {
@@ -97,8 +90,8 @@ for (const [relativePath, label] of pages) {
   });
 }
 
-const spanish = read(spanishRoot);
-const english = read(englishRoot);
+const spanish = read(spanishPage);
+const english = read(englishPage);
 
 checkOrder(spanish, [
   '¿Qué tarea querés mejorar?',
@@ -132,29 +125,14 @@ for (const [html, label] of [[spanish, 'Spanish'], [english, 'English']]) {
   check(html.includes("['otherTask','Revisar otra tarea']") || html.includes("['otherTask','Choose another task']"), `${label}: new-task branch missing`);
 }
 
-check(read(spanishRoot) === read(spanishDocs), 'Spanish root/docs copies differ');
-check(read(englishRoot) === read(englishDocs), 'English root/docs copies differ');
-
 const assetFiles = [
-  'assets/conversational-form/conversational-form.min.css',
-  'assets/conversational-form/conversational-form.min.js',
-  'assets/conversational-form/LICENSE.md',
   'docs/assets/conversational-form/conversational-form.min.css',
   'docs/assets/conversational-form/conversational-form.min.js',
   'docs/assets/conversational-form/LICENSE.md'
 ];
 for (const file of assetFiles) check(fs.existsSync(path.join(root, file)), `Missing asset: ${file}`);
 
-const pairs = [
-  ['assets/conversational-form/conversational-form.min.css', 'docs/assets/conversational-form/conversational-form.min.css'],
-  ['assets/conversational-form/conversational-form.min.js', 'docs/assets/conversational-form/conversational-form.min.js'],
-  ['assets/conversational-form/LICENSE.md', 'docs/assets/conversational-form/LICENSE.md']
-];
-pairs.forEach(([rootAsset, docsAsset]) => {
-  check(hash(rootAsset) === hash(docsAsset), `Asset parity differs: ${rootAsset} / ${docsAsset}`);
-});
-
-check(!fs.existsSync(path.join(root, 'sitemap.xml')) && !fs.existsSync(path.join(root, 'docs/sitemap.xml')), 'A questionnaire page is unexpectedly exposed by a sitemap file');
+check(!fs.existsSync(path.join(root, 'docs/sitemap.xml')), 'A questionnaire page is unexpectedly exposed by a sitemap file');
 
 const endpointPath = 'server/php/free-audit.php';
 const endpoint = read(endpointPath);

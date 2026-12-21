@@ -20,17 +20,16 @@ Read these files before changing the implementation:
 
 ## Implemented files
 
-- [`../../../../docs/free-ai-audit.html`](../../../../docs/free-ai-audit.html)
+- [`../../../docs/free-ai-audit.html`](../../../docs/free-ai-audit.html)
   - Spanish hidden page.
-- [`../../../../docs/free-ai-audit-en.html`](../../../../docs/free-ai-audit-en.html)
+- [`../../../docs/free-ai-audit-en.html`](../../../docs/free-ai-audit-en.html)
   - English hidden page.
-- [`../../../../docs/assets/conversational-form/`](../../../../docs/assets/conversational-form/)
+- [`../../../docs/assets/conversational-form/`](../../../docs/assets/conversational-form/)
   - vendored Conversational Form assets.
-- [`../../../../package.json`](../../../../package.json) - pinned dependency.
-- [`../../../../package-lock.json`](../../../../package-lock.json) - exact lock.
+- [`../../../package.json`](../../../package.json) - pinned dependency.
+- [`../../../package-lock.json`](../../../package-lock.json) - exact lock.
 
-Matching root copies exist for the repository's current static-site workflow.
-Edit the `docs/` copies first, verify them, then mirror synchronized files.
+Edit the questionnaire pages and their vendored assets directly in `docs/`.
 
 ## P0 status
 
@@ -89,7 +88,7 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
    sent. Hooks do not include free-text answer values.
 5. ✅ Static browserless validation covers bilingual question order, required
    fields, branches, mailto/payload presence, endpoint option, noindex and
-   root/docs/asset parity.
+   the presence of the vendored assets in `docs/`.
 
 ### P2 boundaries
 
@@ -106,7 +105,7 @@ Edit the `docs/` copies first, verify them, then mirror synchronized files.
 
 P3 is implemented locally without credentials, deployment or live email:
 
-- [`../../../../server/php/free-audit.php`](../../../../server/php/free-audit.php)
+- [`../../../server/php/free-audit.php`](../../../server/php/free-audit.php)
   is the PHP POST endpoint. It does not belong in the static `docs/` location.
 - Public browser endpoint placeholder:
   `https://api.leftright.systems/free-audit.php`
@@ -117,9 +116,9 @@ P3 is implemented locally without credentials, deployment or live email:
   `AUTH LOGIN`. The real endpoint may use environment variables or a private
   PHP config outside the public web root.
 - Private config examples are in
-  [`../../../../server/config/free-audit.config.example.php`](../../../../server/config/free-audit.config.example.php)
+  [`../../../server/config/free-audit.config.example.php`](../../../server/config/free-audit.config.example.php)
   and
-  [`../../../../server/config/free-audit.env.example`](../../../../server/config/free-audit.env.example).
+  [`../../../server/config/free-audit.env.example`](../../../server/config/free-audit.env.example).
 - The populated config and SMTP credentials are never committed. Set
   `FREE_AUDIT_PRIVATE_CONFIG` to an absolute private config path or set
   `FREE_AUDIT_PRIVATE_DIR` plus the `FREE_AUDIT_SMTP_*` environment variables.

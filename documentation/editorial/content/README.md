@@ -1,17 +1,17 @@
 # Editorial content
 
-This directory contains the maintainable publication backlog and content
-inventory.
+Use this directory to track ideas, drafts, and published copy. For the full
+process, see the [editorial workflow](../README.md).
 
 ## Files
 
-- [`backlog.md`](./backlog.md) - the twelve-piece November backlog with format,
-  thesis, skeleton and open validation needs.
-## Maintenance
-
-Complete article text is not retained here. When a piece is ready for
-publication, create a new dated or titled content document in this directory
-and link the source research, voice guidance and commercial CTA used for it.
+- [`backlog.md`](./backlog.md) tracks proposed posts, outlines, and open
+  questions.
+- [`drafts/`](./drafts/) contains working copy. Link to the backlog item and
+  any research or commercial decision that supports the draft.
+- [`published/`](./published/) contains copies of published posts. Use the
+  inventory below to link to the published version for each channel and
+  language.
 
 ## Published articles
 

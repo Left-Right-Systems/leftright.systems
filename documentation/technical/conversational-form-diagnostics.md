@@ -1,7 +1,7 @@
 # Conversational Form — Technical Decision and Implementation Handoff
 
 **Date:** 2026-12-15  
-**Status:** Selected for proof of concept; production adoption conditional on validation.  
+**Status:** Implemented as a bilingual hidden proof of concept and verified in Chrome.
 **Context:** Self-service technical diagnostics for company AI adoption, automation and infrastructure.  
 **Audience:** Developers and AI coding assistants continuing this project in another conversation.
 
@@ -144,10 +144,10 @@ Save the following as `index.html`:
 Run locally, for example:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. This is an illustrative integration, not a browser-tested deliverable. Verify radio group labels, submit behavior, form values and accessibility with the pinned release before using it in production.
+Open http://localhost:8000. The Spanish and English implementations are browser-tested as proof of concepts. Complete keyboard, screen-reader and radio-group validation before production adoption.
 
 ### Option B: npm with a static-site build
 

@@ -11,10 +11,14 @@ deployment.
 - [`technical/`](./technical/) - implementation references, integration guidance
   and proof-of-concept decisions
 
-## Directory rule
+## Website publishing
 
-Keep deployable site files and GitHub Pages configuration in `docs/`.
+GitHub Pages publishes `docs/` from the `main` branch to
+[leftright.systems](https://leftright.systems/). Edit pages and their assets
+directly in `docs/`, including [the shop](../docs/shop.html). Run
+`npm run serve` from the repository root to preview that directory at
+[localhost:8000](http://localhost:8000/).
 
-Keep Markdown documentation, audits, guides and working records in
-`documentation/`. This prevents documentation files from being exposed or
-mistaken for pages by the GitHub Pages deployment.
+Keep editorial records in `documentation/`. The PHP delivery endpoint and
+its configuration live in [`server/`](../server/) and deploy separately
+from GitHub Pages.

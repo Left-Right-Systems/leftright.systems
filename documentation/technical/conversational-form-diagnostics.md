@@ -144,7 +144,7 @@ Save the following as `index.html`:
 Run locally, for example:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory docs
 ```
 
 Open http://localhost:8000. The Spanish and English implementations are browser-tested as proof of concepts. Complete keyboard, screen-reader and radio-group validation before production adoption.

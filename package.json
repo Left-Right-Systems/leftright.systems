@@ -2,7 +2,7 @@
   "name": "leftright-systems-site",
   "private": true,
   "scripts": {
-    "serve": "python -m http.server 8000",
+    "serve": "python -m http.server 8000 --directory docs",
     "serve:free-audit-mock": "node scripts/free-audit-mock-server.js",
     "validate:free-audit": "node scripts/validate-free-audit.js",
     "test:free-audit-p3": "node scripts/test-free-audit-p3.js"

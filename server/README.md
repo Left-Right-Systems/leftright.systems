@@ -52,8 +52,8 @@ The exact allowlist should include:
 
 Local preview origins may be present only during development.
 
-Set `data-submission-endpoint` in both HTML copies to the real public HTTPS
-endpoint after deployment:
+Set `data-submission-endpoint` in both questionnaire pages under `docs/`
+to the real public HTTPS endpoint after deployment:
 
 ```html
 <body data-submission-endpoint="https://api.example.invalid/free-audit.php">

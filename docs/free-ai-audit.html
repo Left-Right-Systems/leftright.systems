@@ -78,7 +78,7 @@
     .suggestion-chip:focus-visible,.primary:focus-visible,.secondary:focus-visible,.text-action:focus-visible,.submit-action:focus-visible,.copy-action:focus-visible,.answer-field:focus-visible{outline:2px solid var(--p);outline-offset:2px}
     .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
     .actions .primary{margin-left:auto}
-    .primary,.secondary,.text-action,.mailto-action{min-height:46px;padding:11px 16px;border:0;border-radius:3px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+    .primary,.secondary,.text-action,.mailto-action{min-height:46px;padding:11px 16px;border:0;border-radius:2px;font:600 14px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
     .primary,.mailto-action{background:var(--p);color:#fff}
     .secondary{border:1px solid var(--h);background:#fff;color:var(--i)}
     .text-action{border:0;background:transparent;color:var(--pd)}
@@ -121,6 +121,7 @@
     .diagnostic-shell cf-input textarea{border-radius:2px!important}
     @media(max-width:900px){.layout{grid-template-columns:1fr;width:min(100% - 36px,680px);padding:36px 0}.diagnostic-shell{min-height:560px}#chat{min-height:460px}.criteria li{grid-template-columns:104px minmax(0,1fr)}}
   </style>
+  <link rel="stylesheet" href="assets/design-tokens.css">
   <noscript><style>#chat{display:none!important}#diagnostic[hidden]{display:grid!important}#diagnostic.cf-source-form{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;opacity:1!important}</style></noscript>
 </head>
 <body data-submission-endpoint="">

@@ -12,7 +12,7 @@
     :root{--c:#F2F4F1;--ca:#E6EBE7;--i:#111816;--m:#59635F;--h:#C8D0CC;--p:#165B5F;--pd:#10474A;--s:#C7E54A;--d:#0B1514;--dm:#B9C6C1}
     *{box-sizing:border-box}
     html,body{width:100%;height:100%;margin:0}
-    body{background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif;overflow:hidden}
+    body{background:var(--c);color:var(--i);font-family:Onest,Arial,sans-serif;overflow-x:hidden;overflow-y:auto}
 
     /* Site header — shared with index.html */
     .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:64px;padding:10px clamp(18px,5.4vw,90px);background:var(--c);color:var(--i);border-bottom:1px solid var(--h);transition:background-color .24s ease-out,color .24s ease-out,border-color .24s ease-out}
@@ -49,8 +49,10 @@
     .blog-secondary{color:var(--p);border-bottom:1px solid currentColor;padding:9px 0}
     .blog-links a:focus-visible{outline:2px solid var(--p);outline-offset:4px}
     .blog-list{margin-top:clamp(42px,7vh,78px);border-top:2px solid var(--p)}
-    .post-row{display:grid;grid-template-columns:68px 5fr 5fr 24px;gap:24px;align-items:center;min-height:clamp(88px,12vh,128px);border-bottom:1px solid var(--h);text-decoration:none;color:inherit;transition:background .18s ease-out,padding .18s ease-out}
-    .post-row:hover{background:var(--ca);padding-left:14px;padding-right:14px}
+    .post-row{display:grid;grid-template-columns:68px 5fr 5fr 24px;gap:24px;align-items:center;min-height:clamp(88px,12vh,128px);border-bottom:1px solid var(--h);text-decoration:none;color:inherit;transition:background .18s ease-out}
+    .post-row{padding:16px 0}
+    .post-row:first-child{padding-top:32px}
+    .post-row:hover{background:var(--ca)}
     .post-row .idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--m)}
     .post-row h2{font-size:clamp(25px,2.35vw,38px);line-height:1.08}
     .post-row p{font-size:clamp(16px,1.18vw,20px);line-height:1.42;color:var(--m)}
@@ -67,7 +69,7 @@
       .blog-detail{margin-top:12px}
       .blog-detail p{font-size:15px}
       .blog-links{display:grid;gap:10px;margin-top:14px}
-      .blog-primary{justify-self:start;gap:12px;padding:10px 12px;font-size:13px}
+      .blog-primary{justify-self:start;gap:14px;padding:12px 14px;font-size:15px}
       .blog-secondary{justify-self:start;font-size:13px;padding:7px 0}
       .blog-list{margin-top:28px}
       .post-row{grid-template-columns:38px 1fr 20px;gap:12px;min-height:96px}
@@ -89,6 +91,7 @@
     }
     @media(prefers-reduced-motion:reduce){.post-row{transition:none}}
   </style>
+  <link rel="stylesheet" href="assets/design-tokens.css">
 </head>
 <body>
   <header class="site-header theme-light">
@@ -104,14 +107,23 @@
       <span>leftright.systems</span>
     </a>
     <nav class="site-links" aria-label="Sections">
+      <a href="index.html?lang=en#s1">Home</a>
+      <a href="index.html?lang=en#s3">How we work</a>
+      <a href="index.html?lang=en#s5">What we do</a>
+      <a href="index.html?lang=en#s14">Experience</a>
       <a href="blog-en.html" aria-current="page">Blog</a>
       <a href="index.html?lang=en#s16">Contact</a>
     </nav>
     <details class="site-menu">
       <summary>Menu</summary>
       <nav aria-label="Sections">
+        <a href="index.html?lang=en#s1">Home</a>
+        <a href="index.html?lang=en#s3">How we work</a>
+        <a href="index.html?lang=en#s5">What we do</a>
+        <a href="index.html?lang=en#s14">Experience</a>
         <a href="blog-en.html" aria-current="page">Blog</a>
         <a href="index.html?lang=en#s16">Contact</a>
+        <div class="mobile-actions"><a class="language-toggle" href="blog-es.html" hreflang="es" lang="es" aria-label="Español">ES</a></div>
       </nav>
     </details>
     <a class="language-toggle" href="blog-es.html" hreflang="es" lang="es" aria-label="Español">ES</a>

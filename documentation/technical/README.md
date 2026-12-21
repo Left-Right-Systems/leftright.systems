@@ -13,6 +13,9 @@ proof-of-concept plans and engineering handoffs.
 - [`../editorial/questionnaires/AGENT_HANDOFF.md`](../editorial/questionnaires/AGENT_HANDOFF.md)
   - ready-to-use implementation and progress instructions for another agent
 
+- [`website-design-guidelines.md`](./website-design-guidelines.md)
+  - site inventory, practical guidelines, shared token pilot and migration priorities
+
 ## Backlog
 
 - [ ] **Document the website design guidelines and define shared design tokens.**

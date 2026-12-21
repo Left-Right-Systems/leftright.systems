@@ -1,0 +1,89 @@
+:root {
+  --color-surface: #F2F4F1;
+  --color-surface-muted: #E6EBE7;
+  --color-text: #111816;
+  --color-text-muted: #59635F;
+  --color-border: #C8D0CC;
+  --color-action: #165B5F;
+  --color-action-hover: #10474A;
+  --color-on-action: #F1F5F2;
+  --color-accent: #C7E54A;
+  --color-error: #9B2525;
+  --font-body: Onest, Arial, sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+  --space-control-inline: 7px;
+  --language-switch-width: 44px;
+  --language-switch-height: 44px;
+  --language-switch-mobile-width: 44px;
+  --language-switch-mobile-height: 44px;
+  --font-size-control-label: 10px;
+  --radius-control: 2px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+/* Pilot: the language switch is shared by the home and editorial headers. */
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--language-switch-width);
+  height: var(--language-switch-height);
+  padding: 0 var(--space-control-inline);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 400 var(--font-size-control-label)/1 var(--font-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.language-toggle:hover, .language-toggle:focus-visible {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.language-toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-action);
+  outline-offset: var(--focus-offset);
+}
+.site-header.theme-brand .language-toggle:focus-visible,
+.site-header.theme-dark .language-toggle:focus-visible {
+  outline-color: var(--color-on-action);
+}
+@media (max-width: 900px) {
+  .language-toggle { width: var(--language-switch-mobile-width); height: var(--language-switch-mobile-height); min-width: var(--language-switch-mobile-width); padding: 0; }
+}
+
+/* A common fallback for keyboard focus; component-specific outlines may override it. */
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: var(--focus-width) solid var(--color-action);
+  outline-offset: var(--focus-offset);
+}
+.site-header.theme-brand :where(a, button, summary):focus-visible,
+.site-header.theme-dark :where(a, button, summary):focus-visible {
+  outline-color: var(--color-on-action);
+}
+
+/* Disabled controls remain readable and do not retain interactive hover styling. */
+:is(button, input, select, textarea):disabled,
+:is(button, input, select, textarea):disabled:hover {
+  cursor: not-allowed;
+  color: #505B57;
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+  opacity: 1;
+}
+/* Keep header geometry stable when moving between long and short pages. */
+html { scrollbar-gutter: stable; }
+@media (max-width: 900px) {
+  .site-header > a.language-toggle { display: none; }
+  .site-menu nav .mobile-actions { display: flex; align-items: center; padding: 12px 0 4px; }
+  .site-menu .mobile-actions .language-toggle {
+    display: inline-flex;
+    padding: 0;
+    border: 1px solid currentColor;
+    font: 400 var(--font-size-control-label)/1 var(--font-label);
+  }
+}
